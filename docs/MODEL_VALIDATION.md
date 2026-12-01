@@ -1,197 +1,197 @@
-# Scientific model validation
+# اعتبارسنجی علمی مدل‌ها
 
-Run `npm test` for the assertions and `node scripts/validation-report.mjs` to regenerate the reference table and parameter ranges from the checked-out models. The table uses an absolute tolerance of 0.001 in the stated unit. The unit suite includes tighter conservation, direction, timing and scaling checks.
+با `npm test` آزمون‌ها اجرا می‌شوند. فرمان `node scripts/validation-report.mjs` جدول را از خروجی واقعی مدل‌ها بازمی‌سازد. اختلاف مجاز مقدار محاسبه‌شده و مرجع در این جدول ۰٫۰۰۱ واحد است. آزمون‌های مستقل، پایستگی، جهت حرکت، زمان‌بندی و تغییر مقیاس را نیز می‌سنجند.
 
-| Exhibit | Reference configuration | Reading | Expected | Computed |
+| نمایشگاه | تنظیمات مرجع | کمیت | انتظار | محاسبه |
 | --- | --- | --- | ---: | ---: |
-| Gear train | 20:40 teeth, 30 rpm input | Output speed (rpm) | -15 | -15 |
-| Steam engine | 20 kPa, 100% admission, 0.004 m² piston, 0.1 m stroke | Work / revolution (J) | 16 | 16 |
-| Mechanical clock | 1.00 m pendulum at 6°, first corrected half-period | Beat interval (s) | 1.0037208 | 1.003721 |
-| Electric motor | 4 V, 0.025 N·m load, after 10 s | Shaft speed (rpm) | 159.1549 | 159.154894 |
-| Electric generator | Quarter-turn at 60 rpm | Induced voltage (V) | 4.712389 | 4.712389 |
-| Transformer | 40:80 turns with 3 V RMS primary | Secondary voltage (V RMS) | 6 | 6 |
-| Hydraulic press | 40 N on 4 cm² feeding 24 cm² | Output force (N) | 240 | 240 |
-| Bicycle drivetrain | 42:21 teeth, 60 rpm cadence, 0.70 m wheel | Road speed (km/h) | 15.833627 | 15.833627 |
-| Pendulum | 1 m, 60°, 9.81 m/s², undamped. Elliptic-integral reference | Measured period (s) | 2.152875 | 2.152875 |
-| Telescope | 200 mm objective with object at 1 m | Objective image (mm) | 250 | 250 |
-| Camera | f/8 at 40 ms compared with f/4 at 10 ms | Relative exposure (×) | 1 | 1 |
-| Telegraph | EE at 12 WPM, five dot units | Sender duration (s) | 0.5 | 0.5 |
-| Transistor | 5 V, 500 Ω, 0.2 V saturation | Collector current (mA) | 9.6 | 9.6 |
-| Refrigerator & heat pump | 0°C cold, 30°C hot, 40% of Carnot, 100 W work | Heat rejected (W) | 464.2 | 464.2 |
-| Mechanical governor | 10 rad/s target, 1.2 N·m load, after 30 s | Shaft speed (rad/s) | 9.433962 | 9.433962 |
+| مجموعهٔ چرخ‌دنده‌ها | ۲۰ و ۴۰ دندانه، سرعت ورودی ۳۰ دور بر دقیقه | سرعت خروجی (دور بر دقیقه) | ‎−۱۵ | ‎−۱۵ |
+| موتور بخار | فشار ۲۰ کیلوپاسکال، پذیرش کامل، مساحت پیستون ۰٫۰۰۴ متر مربع و کورس ۰٫۱ متر | کار در هر دور (J) | ۱۶ | ۱۶ |
+| ساعت مکانیکی | آونگ یک‌متری با دامنهٔ ۶ درجه، نیم‌دوره با تصحیح مرتبهٔ اول | فاصلهٔ دو تیک (s) | ۱٫۰۰۳۷۲۰۸ | ۱٫۰۰۳۷۲۱ |
+| موتور الکتریکی | ۴ ولت و بار ۰٫۰۲۵ نیوتن‌متر، پس از ۱۰ ثانیه | سرعت محور (دور بر دقیقه) | ۱۵۹٫۱۵۴۹ | ۱۵۹٫۱۵۴۸۹۴ |
+| مولد الکتریکی | یک‌چهارم دور با سرعت ۶۰ دور بر دقیقه | ولتاژ القایی (V) | ۴٫۷۱۲۳۸۹ | ۴٫۷۱۲۳۸۹ |
+| ترانسفورماتور | ۴۰ دور اولیه و ۸۰ دور ثانویه، ولتاژ مؤثر ورودی ۳ ولت | ولتاژ ثانویه (V RMS) | ۶ | ۶ |
+| پرس هیدرولیکی | ۴۰ نیوتن روی پیستون ۴ سانتی‌متر مربعی، مساحت خروجی ۲۴ سانتی‌متر مربع | نیروی خروجی (N) | ۲۴۰ | ۲۴۰ |
+| سامانهٔ انتقال نیروی دوچرخه | نسبت دندانه‌ها ۴۲ به ۲۱، رکاب‌زنی ۶۰ دور بر دقیقه، قطر چرخ ۰٫۷ متر | سرعت دوچرخه (km/h) | ۱۵٫۸۳۳۶۲۷ | ۱۵٫۸۳۳۶۲۷ |
+| آونگ | طول یک متر، زاویه ۶۰ درجه، شتاب گرانش ۹٫۸۱، بدون میرایی؛ مرجع انتگرال بیضوی | دورهٔ اندازه‌گیری‌شده (s) | ۲٫۱۵۲۸۷۵ | ۲٫۱۵۲۸۷۵ |
+| تلسکوپ | فاصلهٔ کانونی شیئی ۲۰۰ میلی‌متر و فاصلهٔ جسم یک متر | فاصلهٔ تصویر شیئی (mm) | ۲۵۰ | ۲۵۰ |
+| دوربین عکاسی | دیافراگم ۸ با نوردهی ۴۰ میلی‌ثانیه در برابر دیافراگم ۴ و ۱۰ میلی‌ثانیه | نوردهی نسبی (×) | ۱ | ۱ |
+| تلگراف | ارسال EE با سرعت ۱۲ واژه بر دقیقه، پنج واحد نقطه | زمان ارسال پیام (s) | ۰٫۵ | ۰٫۵ |
+| ترانزیستور | ۵ ولت، ۵۰۰ اهم و ولتاژ اشباع ۰٫۲ ولت | جریان کلکتور (mA) | ۹٫۶ | ۹٫۶ |
+| یخچال و پمپ حرارتی | مخزن سرد صفر و مخزن گرم ۳۰ درجهٔ سلسیوس، ۴۰ درصد کارنو و توان ورودی ۱۰۰ وات | آهنگ دفع گرما (W) | ۴۶۴٫۲ | ۴۶۴٫۲ |
+| تنظیم‌کنندهٔ گریز از مرکز | سرعت هدف ۱۰ رادیان بر ثانیه و بار ۱٫۲ نیوتن‌متر، پس از ۳۰ ثانیه | سرعت محور (rad/s) | ۹٫۴۳۳۹۶۲ | ۹٫۴۳۳۹۶۲ |
 
-## Units and integration
+## یکاها و حل زمانی
 
-Scientific calculations convert rpm to radians per second, areas from cm² to m², and microamps to amperes. Ray calculations use millimetres throughout. The thermal model adds 273.15 to Celsius temperatures before forming a Carnot ratio. Power is work per second and moment times angular speed. The simulation clock uses seconds.
+در محاسبات، دور بر دقیقه به رادیان بر ثانیه، سانتی‌متر مربع به متر مربع و میکروآمپر به آمپر تبدیل می‌شود. در ردیابی پرتو، همهٔ طول‌ها بر حسب میلی‌مترند. برای نسبت کارنو، دماها ابتدا از سلسیوس به کلوین تبدیل می‌شوند. توان مکانیکی برابر کار در واحد زمان یا حاصل‌ضرب گشتاور در سرعت زاویه‌ای است.
 
-The pendulum and governor integrate two first-order states using RK4 with steps of at most 1/120 s. Pendulum periods use interpolated same-direction zero crossings. The reference suite independently evaluates the elliptic integral for release angles of 5°, 60° and 95°, with a time tolerance of 0.0001 s. The motor integrates its linear shaft equation exactly over each time interval and holds a stalled shaft stationary after a finite zero-speed crossing.
+آونگ و تنظیم‌گر گریز از مرکز با روش رانگه–کوتای مرتبهٔ چهار و گام حداکثر یک‌صدوبیستم ثانیه حل می‌شوند. دورهٔ آونگ از دو عبور هم‌جهتِ درون‌یابی‌شده از نقطهٔ تعادل به دست می‌آید. برای زاویه‌های ۵، ۶۰ و ۹۵ درجه، دوره با انتگرال بیضوی مستقل و رواداری ۰٫۰۰۰۱ ثانیه مقایسه شده است. مدل موتور معادلهٔ خطی محور را در هر بازه به‌صورت تحلیلی حل می‌کند و زمان رسیدن به توقف را حساب می‌کند.
 
-All combinations of minimum and maximum parameter values are exercised for finite dynamic state. A separate sensitivity test changes each control and checks the observable solution under a relevant disturbance. An ideal focal image can be at infinity and appears as ∞.
+همهٔ ترکیب‌های کران بالا و پایین پارامترها آزمایش می‌شوند تا حالت دینامیکی متناهی بماند. آزمون حساسیت، اثر هر کنترل را در شرایطی می‌سنجد که کمیت موردنظر امکان تغییر داشته باشد. تصویر کانونی آرمانی می‌تواند در بی‌نهایت تشکیل شود و در آن حالت با ∞ نمایش داده می‌شود.
 
-## Governing rules, valid ranges and omissions
+## قوانین مدل، بازه‌های معتبر و محدودیت‌ها
 
-### Gear train
+### مجموعهٔ چرخ‌دنده‌ها
 
 ω₂ / ω₁ = −N₁ / N₂     |τ₂ / τ₁| = N₂ / N₁
 
-Rigid external gears share one tooth pitch. The model omits backlash, bearing friction, inertia and tooth deformation. Torque is the magnitude delivered at steady speed.
+چرخ‌دنده‌ها صلب‌اند، دندانه‌های بیرونی دارند و گام دندانه‌هایشان یکسان است. مدل از لقی، اصطکاک یاتاقان، لَختی و تغییر شکل دندانه‌ها صرف‌نظر می‌کند. مقدار گشتاور برای چرخش با سرعت ثابت گزارش می‌شود.
 
-- Arrangement — Pair, Add idler, Compound
-- Driver teeth — 12–48 teeth (step 1)
-- Driven teeth — 12–64 teeth (step 1)
-- Intermediate teeth — 12–48 teeth (step 1)
-- Coaxial pinion teeth — 10–32 teeth (step 1)
-- Driving speed — 5–120 rpm (step 1)
-- Input torque — 0.1–3 N·m (step 0.1)
+- آرایش چرخ‌دنده‌ها — دو چرخ‌دنده، با چرخ‌دندهٔ هرزگرد، قطار مرکب
+- تعداد دندانه‌های محرک — 12–48 دندانه (گام 1)
+- تعداد دندانه‌های متحرک — 12–64 دندانه (گام 1)
+- تعداد دندانه‌های چرخ میانی — 12–48 دندانه (گام 1)
+- تعداد دندانه‌های پینیون هم‌محور — 10–32 دندانه (گام 1)
+- سرعت محرک — 5–120 دور بر دقیقه (گام 1)
+- گشتاور ورودی — 0.1–3 N·m (گام 0.1)
 
-### Bicycle drivetrain
+### سامانهٔ انتقال نیروی دوچرخه
 
-wheel rpm = cadence × Nfront / Nrear     v = πD × wheel rpm / 60
+nwheel = ncadence × Nfront / Nrear     v = πD × nwheel / 60
 
-Rigid, no-slip chain in one gear, freewheel engaged, rolling without tire slip. Wheel speed is kinematic. Air drag, chain stretch, rider power and rolling resistance are omitted.
+زنجیر در یک دنده درگیر است، کش نمی‌آید و نمی‌لغزد. ضامن هرزگرد درگیر است و لاستیک بدون لغزش می‌غلتد. سرعت از هندسهٔ سازوکار به‌دست می‌آید. مقاومت هوا، توان دوچرخه‌سوار و مقاومت غلتشی در مدل وارد نمی‌شوند.
 
-- Chainring teeth — 28–56 teeth (step 1)
-- Sprocket teeth — 12–36 teeth (step 1)
-- Pedal cadence — 20–120 rpm (step 1)
-- Wheel diameter — 0.5–0.8 m (step 0.01)
+- تعداد دندانه‌های طبق جلو — 28–56 دندانه (گام 1)
+- تعداد دندانه‌های خورشیدی عقب — 12–36 دندانه (گام 1)
+- آهنگ رکاب‌زدن — 20–120 دور بر دقیقه (گام 1)
+- قطر چرخ — 0.5–0.8 m (گام 0.01)
 
-### Mechanical clock
+### ساعت مکانیکی
 
-T ≈ 2π√(L/g)     time between beats ≈ T/2     E = mgh
+T ≈ 2π√(L/g)     Δtbeat ≈ T/2     E = mgh
 
-One kilogram driving weight, 0.5 mm descent per beat, ideal escapement and fixed swing amplitude. The leading finite-amplitude correction applies over the restricted angle range. The dial counts one second per beat.
+وزنهٔ محرک یک کیلوگرم است و در هر تیک ۰٫۵ میلی‌متر پایین می‌آید. سازوکار گریز آرمانی است و دامنهٔ نوسان ثابت می‌ماند. برای زاویه‌های محدود این مدل، نخستین جملهٔ تصحیح دوره برحسب دامنه لحاظ شده است. هر تیک روی صفحه یک ثانیه شمرده می‌شود.
 
-- Pendulum length — 0.25–1.5 m (step 0.01)
-- Swing amplitude — 2–14 ° (step 1)
-- Starting weight height — 0.2–2 m (step 0.1)
+- طول آونگ — 0.25–1.5 m (گام 0.01)
+- دامنهٔ نوسان — 2–14 ° (گام 1)
+- ارتفاع آغازین وزنه — 0.2–2 m (گام 0.1)
 
-### Mechanical governor
+### تنظیم‌کنندهٔ گریز از مرکز
 
-J dω/dt = drive torque − load torque − drag
+J dω/dt = τdrive − τload − τdrag
 
-A lumped inertia of 0.35 kg·m², first-order actuator lag of 0.65 s and a proportional speed regulator represent governor feedback. Flyweight position illustrates sensed speed. It is not a full linkage solution.
+ممان لختی معادل محور ۰٫۳۵ کیلوگرم متر مربع است. مدل از تنظیم‌کنندهٔ تناسبی سرعت و محرک مرتبهٔ اول با ثابت زمانی ۰٫۶۵ ثانیه استفاده می‌کند. موقعیت وزنه‌ها نمایش تقریبی سرعت اندازه‌گیری‌شده است و از حل معادلات کامل اتصال‌ها به‌دست نمی‌آید.
 
-- Opposing load — 0.1–1.5 N·m (step 0.05)
-- Feedback gain — 0.1–3 N·m·s/rad (step 0.1)
-- Shaft drag — 0.02–0.16 N·m·s/rad (step 0.01)
+- گشتاور بار مقاوم — 0.1–1.5 N·m (گام 0.05)
+- بهرهٔ بازخورد — 0.1–3 N·m·s/rad (گام 0.1)
+- ضریب اصطکاک لزج محور — 0.02–0.16 N·m·s/rad (گام 0.01)
 
-### Hydraulic press
+### پرس هیدرولیکی
 
 Δp = F₁/A₁     F₂ = Δp A₂     A₁x₁ = A₂x₂
 
-Incompressible fluid, equal piston elevations, rigid seals and matched external load. The prescribed stroke illustrates displacement. Readouts give the force and full-stroke distance, with no pump or pressure transients.
+مایع تراکم‌ناپذیر و پیستون‌ها هم‌ترازند. آب‌بندها صلب‌اند و بار بیرونی با نیروی خروجی در تعادل است. جابه‌جایی بر پایهٔ کورس تعیین‌شده محاسبه می‌شود. اعداد، نیرو و مسافت کل کورس را نشان می‌دهند. پمپ و تغییرات گذرای فشار مدل نشده‌اند.
 
-- Input piston area — 1–12 cm² (step 1)
-- Output piston area — 12–60 cm² (step 1)
-- Applied force — 5–100 N (step 5)
-- Input stroke — 1–10 cm (step 0.5)
+- مساحت پیستون ورودی — 1–12 cm² (گام 1)
+- مساحت پیستون خروجی — 12–60 cm² (گام 1)
+- نیروی اعمال‌شده — 5–100 N (گام 5)
+- کورس پیستون ورودی — 1–10 cm (گام 0.5)
 
-### Pendulum
+### آونگ
 
-θ̈ + bθ̇ + (g/L) sin θ = 0     Tsmall = 2π√(L/g)
+θ̈ + bθ̇ + (g/L) sin θ = 0     T₀ = 2π√(L/g)
 
-Point mass on a rigid massless rod. Linear angular damping. RK4 integration with steps no larger than 1/120 s. A measured period appears after two crossings in the same direction.
+وزنه جرمی نقطه‌ای است و میله صلب و بی‌جرم است. میرایی با سرعت زاویه‌ای متناسب است. حل عددی به روش رونگه–کوتای مرتبهٔ چهار و با گام حداکثر یک‌صدوبیستم ثانیه انجام می‌شود. دوره پس از دو عبور هم‌جهت از نقطهٔ تعادل نمایش داده می‌شود.
 
-- Length — 0.25–2 m (step 0.05)
-- Gravity — 1.6–15 m/s² (step 0.01)
-- Release angle — 2–100 ° (step 1)
-- Damping — 0–1.5 s⁻¹ (step 0.05)
+- طول آونگ — 0.25–2 m (گام 0.05)
+- شتاب گرانش — 1.6–15 m/s² (گام 0.01)
+- زاویهٔ رهاسازی — 2–100 ° (گام 1)
+- ضریب میرایی — 0–1.5 s⁻¹ (گام 0.05)
 
-### Steam engine
+### موتور بخار
 
-F = Δp A     W = ∫ F dx     P = W per revolution × revolutions per second
+F = Δp A     W = ∫ F dx     P = Wrev × rpm / 60
 
-Illustrative double-acting cylinder with a 0.004 m² piston and 0.10 m stroke. Full pressure during admission, zero net pressure afterwards. Crank speed is imposed. Expansion, heat loss and flywheel dynamics are omitted.
+سطح پیستون در این سیلندر دوطرفه ۰٫۰۰۴ متر مربع و طول کورس آن ۰٫۱ متر است. اختلاف فشار تا لحظهٔ قطع بخار ثابت می‌ماند و پس از آن صفر فرض می‌شود. سرعت چرخش را کاربر تعیین می‌کند. انبساط بخار، اتلاف گرما و دینامیک چرخ طیار در محاسبه وارد نمی‌شوند.
 
-- Model pressure difference — 5–60 kPa (step 1)
-- Admission cutoff — 20–100 % stroke (step 5)
-- Crank speed — 5–90 rpm (step 1)
-- Shaft load — 0–8 N·m (step 0.1)
+- اختلاف فشار در مدل — 5–60 kPa (گام 1)
+- نقطهٔ قطع ورود بخار — 20–100 ٪ از کورس (گام 5)
+- سرعت میل‌لنگ — 5–90 دور بر دقیقه (گام 1)
+- گشتاور بار روی محور — 0–8 N·m (گام 0.1)
 
-### Electric generator
+### مولد الکتریکی
 
 Φ = BA cos θ     ε = −N dΦ/dt = NBAω sin θ
 
-Open-circuit sinusoidal emf in a uniform magnetic field. Coil area 0.015 m². Ideal slip rings. Wire resistance, electrical loading and field distortion are omitted.
+نیروی محرکهٔ الکتریکیِ مدار باز در میدان یکنواخت، سینوسی است. مساحت هر دور سیم‌پیچ ۰٫۰۱۵ متر مربع است و حلقه‌های لغزان آرمانی‌اند. مدل از مقاومت سیم، بار الکتریکی و تغییر شکل میدان صرف‌نظر می‌کند.
 
-- Rotation speed — 5–120 rpm (step 1)
-- Coil turns — 10–200 turns (step 5)
-- Field strength — 0.1–1 T (step 0.05)
-- Starting coil angle — 0–355 ° (step 5)
+- سرعت چرخش — 5–120 دور بر دقیقه (گام 1)
+- تعداد دور سیم‌پیچ — 10–200 دور (گام 5)
+- شدت میدان مغناطیسی — 0.1–1 T (گام 0.05)
+- زاویهٔ آغازین سیم‌پیچ — 0–355 ° (گام 5)
 
-### Electric motor
+### موتور الکتریکی
 
 V = IR + kₑω     τ = kₜI
 
-Average DC motor with kₜ = kₑ = NBA, 100 turns, 0.002 m² coil, 4 Ω winding and linear viscous drag. Ideal commutation, no inductance or cogging. Opposing load can stall the shaft. Diagram shows a representative turn.
+موتور جریان مستقیم با رابطهٔ میانگین kₜ = kₑ = NBA مدل می‌شود. سیم‌پیچ ۱۰۰ دور دارد، مساحت هر دور ۰٫۰۰۲ متر مربع و مقاومت آن ۴ اهم است. اصطکاک لزج خطی و کموتاسیون آرمانی‌اند. خودالقایی و گشتاور دندانه‌ای در مدل وارد نمی‌شوند. بارِ مقاوم می‌تواند محور را متوقف کند. شکل یک دور نماینده از سیم‌پیچ را نشان می‌دهد.
 
-- Supply voltage — 1–9 V (step 0.5)
-- Load torque — 0–0.12 N·m (step 0.005)
-- Magnetic field — 0.2–0.8 T (step 0.05)
+- ولتاژ تغذیه — 1–9 V (گام 0.5)
+- گشتاور بار — 0–0.12 N·m (گام 0.005)
+- میدان مغناطیسی — 0.2–0.8 T (گام 0.05)
 
-### Transformer
+### ترانسفورماتور
 
 Vₛ / Vₚ = Nₛ / Nₚ     VₚIₚ = VₛIₛ
 
-Ideal coupling, resistive load and sinusoidal 1 Hz input for viewing. No winding resistance, core saturation, magnetizing current or eddy-current losses. Winding drawing is schematic.
+سیم‌پیچ‌ها کوپل مغناطیسی کامل دارند و بار کاملاً مقاومتی است. برای دیده شدن تغییرات، ورودی سینوسی با بسامد یک هرتز انتخاب شده است. مقاومت سیم‌پیچ‌ها، اشباع هسته، جریان مغناطیس‌کننده و تلفات جریان گردابی لحاظ نمی‌شوند. شکل سیم‌پیچ‌ها شماتیک است.
 
-- Primary turns — 10–100 turns (step 5)
-- Secondary turns — 10–150 turns (step 5)
-- Primary AC voltage — 1–6 V RMS (step 0.5)
-- Load resistance — 10–100 Ω (step 5)
+- تعداد دور سیم‌پیچ اولیه — 10–100 دور (گام 5)
+- تعداد دور سیم‌پیچ ثانویه — 10–150 دور (گام 5)
+- ولتاژ متناوب اولیه — 1–6 V RMS (گام 0.5)
+- مقاومت بار — 10–100 Ω (گام 5)
 
-### Transistor
+### ترانزیستور
 
-Ic ≈ β × Ib in the active region     Vce = Vcc − Ic × Rc
+Ic ≈ β × Ib     Vce = Vcc − Ic × Rc
 
-A static piecewise NPN approximation with constant gain and 0.2 V saturation voltage. The load line and characteristic family are schematic DC solutions. No charge storage, leakage or thermal effects.
+این تقریب ایستا برای ترانزیستور NPN، بهره را ثابت و ولتاژ اشباع را ۰٫۲ ولت می‌گیرد. خط بار و خانوادهٔ منحنی‌های مشخصه از حل تقریبی مدار جریان مستقیم به دست می‌آیند. ذخیرهٔ بار، نشتی و اثر دما در نظر گرفته نمی‌شوند.
 
-- Base current — 0–250 µA (step 1)
-- Current gain β — 40–200  (step 5)
-- Collector supply — 2–9 V (step 0.5)
-- Collector resistance — 100–2000 Ω (step 50)
+- جریان بیس — 0–250 µA (گام 1)
+- بهرهٔ جریان β — 40–200  (گام 5)
+- ولتاژ تغذیهٔ کلکتور — 2–9 V (گام 0.5)
+- مقاومت کلکتور — 100–2000 Ω (گام 50)
 
-### Camera
+### دوربین عکاسی
 
-1/f = 1/u + 1/v     N = f/D     relative exposure ∝ t/N²
+1/f = 1/u + 1/v     N = f/D     H ∝ t/N²
 
-Thin lens, monochromatic rays and a stationary subject. Exposure is relative to f/4 at 10 ms. Blur excludes diffraction, aberrations and motion. The ray inset magnifies plane separation for visibility.
+عدسی نازک، پرتوها تک‌رنگ و سوژه ساکن است. مبنای مقایسهٔ نوردهی، عدد دیافراگم ۴ و زمان شاتر ۱۰ میلی‌ثانیه است. پراش، ابیراهی و حرکت در محاسبهٔ تاری منظور نمی‌شوند. فاصلهٔ بین صفحه‌ها در نمودار بزرگ‌نمایی شده تا دیده شود.
 
-- Lens focal length — 25–100 mm (step 5)
-- Aperture f-number — 2–16  (step 0.5)
-- Shutter duration — 1–100 ms (step 1)
-- Subject distance — 0.5–10 m (step 0.1)
-- Focus distance — 0.5–10 m (step 0.1)
+- فاصلهٔ کانونی عدسی — 25–100 mm (گام 5)
+- عدد دیافراگم — 2–16  (گام 0.5)
+- زمان باز بودن شاتر — 1–100 ms (گام 1)
+- فاصلهٔ سوژه — 0.5–10 m (گام 0.1)
+- فاصلهٔ تنظیم فوکوس — 0.5–10 m (گام 0.1)
 
-### Telescope
+### تلسکوپ
 
-1/f = 1/u + 1/v     M∞ = −fobjective / feyepiece
+1/f = 1/u + 1/v     M∞ = −fobj / feye
 
-Paraxial, ideal converging thin lenses. Diagram traces an off-axis object point and clips rays at the drawing boundary. The afocal gain is the distant-object, collimated reference. Positive final image distance is downstream of the eyepiece.
+عدسی‌ها نازک، همگرا و آرمانی‌اند و پرتوها زاویهٔ کوچکی با محور دارند. شکل، پرتوهای یک نقطهٔ خارج از محور را تا لبهٔ نمودار دنبال می‌کند. بزرگ‌نمایی زاویه‌ایِ مرجع برای جسم بسیار دور و پرتوهای خروجی موازی است. فاصلهٔ مثبتِ تصویر نهایی یعنی تصویر در سمت خروجی عدسی چشمی تشکیل می‌شود.
 
-- Objective focal length — 100–300 mm (step 5)
-- Eyepiece focal length — 20–80 mm (step 5)
-- Lens spacing — 120–550 mm (step 1)
-- Object distance — Distant (∞), 1 m, 2 m, 5 m, 10 m
+- فاصلهٔ کانونی عدسی شیئی — 100–300 mm (گام 5)
+- فاصلهٔ کانونی عدسی چشمی — 20–80 mm (گام 5)
+- فاصلهٔ دو عدسی — 120–550 mm (گام 1)
+- فاصلهٔ جسم — بسیار دور (∞)، ۱ متر، ۲ متر، ۵ متر، ۱۰ متر
 
-### Telegraph
+### تلگراف
 
-dot = 1 unit     dash = 3     gaps within letter / between letters / between words = 1 / 3 / 7
+· = 1u     − = 3u     Δtintra = 1u     Δtletter = 3u     Δtword = 7u
 
-International Morse letters and digits, PARIS speed convention. Unsupported characters are omitted. Fixed one-way delay, ideal relay, no noise. Receiver commits a letter after two quiet units, between the one- and three-unit gaps.
+مدل از حروف و ارقام مورس بین‌المللی و قرارداد سرعت بر پایهٔ واژهٔ PARIS استفاده می‌کند. برای متن فارسی و نشانه‌های ویژه، موزه یک لایهٔ آموزشی UTF-8 روی مورس به کار می‌برد. این روش بازسازی خط تلگراف تاریخی ایران نیست. تأخیر یک‌طرفه ثابت است، رله آرمانی است و خط نویز ندارد. گیرنده پس از دو واحد سکوت حرف را ثبت می‌کند؛ فاصلهٔ بین دو نشانه یک واحد و فاصلهٔ بین دو حرف سه واحد است.
 
-- Message (A–Z, 0–9) — up to 24 input characters, letters A–Z and digits 0–9
-- Sending speed — 5–30 WPM (step 1)
-- Line delay — 0–1 s (step 0.05)
+- پیام فارسی یا لاتین — تا ۲۴ واحد متنی؛ پشتیبانی از متن فارسی و مورس بین‌المللی
+- سرعت ارسال — 5–30 واژه بر دقیقه (گام 1)
+- تأخیر خط — 0–1 s (گام 0.05)
 
-### Refrigerator & heat pump
+### یخچال و پمپ حرارتی
 
-COPcool,ideal = Tcold / (Thot − Tcold)     Q̇hot = Q̇cold + Ẇin
+COPcold,ideal = Tcold / (Thot − Tcold)     Q̇hot = Q̇cold + Ẇin
 
-Steady heat flows use a chosen fraction of reversible cooling COP. The four-stage marker advances one stage per display second for inspection. It indicates sequence only. Refrigerant properties and cycle timing are omitted.
+محاسبهٔ جریان پایای گرما بر پایهٔ درصد تعیین‌شده از ضریب عملکرد سرمایشیِ چرخهٔ برگشت‌پذیر است. نشانگر برای دیدن ترتیب چهار مرحله، هر ثانیه یک مرحله جلو می‌رود. مدل، خواص مبرد و زمان واقعی مرحله‌ها را محاسبه نمی‌کند.
 
-- Cold reservoir — -20–10 °C (step 1)
-- Warm reservoir — 20–55 °C (step 1)
-- Fraction of Carnot COP — 15–65 % (step 1)
-- Work input — 20–250 W (step 5)
+- مخزن سرد — -20–10 °C (گام 1)
+- مخزن گرم — 20–55 °C (گام 1)
+- درصدی از ضریب عملکرد کارنو — 15–65 ٪ (گام 1)
+- توان ورودی — 20–250 W (گام 5)
 

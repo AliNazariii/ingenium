@@ -1,8 +1,10 @@
+import { fmt } from "./html.mjs";
 import {
   angularSpeed,
   angleAt,
   sliderCrank,
   pressure,
+  flowRate,
   potential,
   period,
   radians,
@@ -16,15 +18,15 @@ import {
 } from "./physics.mjs";
 export const steam = {
   controls: [
-    ["dp", "Model pressure difference", 5, 60, 1, 20, "kPa"],
-    ["cutoff", "Admission cutoff", 20, 100, 5, 60, "% stroke"],
-    ["rpm", "Crank speed", 5, 90, 1, 30, "rpm"],
-    ["load", "Shaft load", 0, 8, 0.1, 1, "N·m"],
+    ["dp", "اختلاف فشار در مدل", 5, 60, 1, 20, "kPa"],
+    ["cutoff", "نقطهٔ قطع ورود بخار", 20, 100, 5, 60, "٪ از کورس"],
+    ["rpm", "سرعت میل‌لنگ", 5, 90, 1, 30, "دور بر دقیقه"],
+    ["load", "گشتاور بار روی محور", 0, 8, 0.1, 1, "N·m"],
   ],
   presets: [
-    ["Early cutoff", { cutoff: 30 }],
-    ["Long admission", { cutoff: 90 }],
-    ["Heavy load", { load: 7 }],
+    ["قطع زودهنگام بخار", { cutoff: 30 }],
+    ["ورود طولانی‌تر بخار", { cutoff: 90 }],
+    ["بار سنگین", { load: 7 }],
   ],
   read(p, s) {
     const angle = angleAt(p.rpm, s.t),
@@ -46,22 +48,24 @@ export const steam = {
       rightward,
       admission,
       metrics: [
-        ["Work / revolution", work, "J"],
-        ["Indicated power", power, "W"],
-        ["Power after load", margin, "W"],
+        ["کار در هر دور", work, "J"],
+        ["توان تولیدی سیلندر", power, "W"],
+        ["توان مازاد پس از تأمین بار", margin, "W"],
       ],
       cause:
-        "The " +
-        (rightward ? "left" : "right") +
-        " chamber is on its working stroke. " +
-        (admission ? "Admission is open." : "Admission has closed.") +
+        "محفظهٔ " +
+        (rightward ? "چپ" : "راست") +
+        " در مرحلهٔ کار است. " +
+        (admission
+          ? "مجرای ورود بخار باز است."
+          : "مجرای ورود بخار بسته شده است.") +
         (margin < 0
-          ? " The imposed speed requires external power at this load."
-          : " The pressure difference supplies the shaft load at this speed."),
+          ? " در این بار، حفظ سرعت تعیین‌شده به توان خارجی نیاز دارد."
+          : " در این سرعت، اختلاف فشار توان مورد نیاز بار روی محور را تأمین می‌کند."),
     };
   },
   limits:
-    "Illustrative double-acting cylinder with a 0.004 m² piston and 0.10 m stroke. Full pressure during admission, zero net pressure afterwards. Crank speed is imposed. Expansion, heat loss and flywheel dynamics are omitted.",
+    "سطح پیستون در این سیلندر دوطرفه ۰٫۰۰۴ متر مربع و طول کورس آن ۰٫۱ متر است. اختلاف فشار تا لحظهٔ قطع بخار ثابت می‌ماند و پس از آن صفر فرض می‌شود. سرعت چرخش را کاربر تعیین می‌کند. انبساط بخار، اتلاف گرما و دینامیک چرخ طیار در محاسبه وارد نمی‌شوند.",
   trials: [
     [{ dp: 15 }, { dp: 30 }],
     [{ cutoff: 30 }, { cutoff: 70 }],
@@ -69,14 +73,14 @@ export const steam = {
 };
 export const clock = {
   controls: [
-    ["length", "Pendulum length", 0.25, 1.5, 0.01, 1, "m"],
-    ["amplitude", "Swing amplitude", 2, 14, 1, 6, "°"],
-    ["height", "Starting weight height", 0.2, 2, 0.1, 1, "m"],
+    ["length", "طول آونگ", 0.25, 1.5, 0.01, 1, "m"],
+    ["amplitude", "دامنهٔ نوسان", 2, 14, 1, 6, "°"],
+    ["height", "ارتفاع آغازین وزنه", 0.2, 2, 0.1, 1, "m"],
   ],
   presets: [
-    ["Seconds pendulum", { length: 0.99 }],
-    ["Short regulator", { length: 0.5 }],
-    ["Fully wound", { height: 2 }],
+    ["آونگ ثانیه‌شمار", { length: 0.99 }],
+    ["آونگ کوتاه", { length: 0.5 }],
+    ["کوک کامل", { height: 2 }],
   ],
   read(p, s) {
     const T = period(p.length, 9.81) * (1 + radians(p.amplitude) ** 2 / 16),
@@ -91,18 +95,18 @@ export const clock = {
       beats,
       height,
       metrics: [
-        ["Beat interval", T / 2, "s"],
-        ["Indicated time", beats, "s"],
-        ["Weight reserve", potential(1, height), "J"],
+        ["فاصلهٔ دو تیک", T / 2, "s"],
+        ["زمان روی صفحهٔ ساعت", beats, "s"],
+        ["انرژی باقی‌ماندهٔ وزنه", potential(1, height), "J"],
       ],
       cause:
         beats === max
-          ? "The weight has finished its modeled descent. Reset to wind the clock."
-          : "The escapement releases one tooth per half swing. A dial calibrated to one second per beat counts those releases.",
+          ? "وزنه به پایین‌ترین نقطه رسیده است. برای کوک کردن ساعت، مدل را بازنشانی کنید."
+          : "سازوکار گریز در هر نیم‌نوسان یک دندانه را آزاد می‌کند. عقربهٔ ساعت به‌ازای هر بار آزاد شدن دندانه، یک ثانیه جلو می‌رود.",
     };
   },
   limits:
-    "One kilogram driving weight, 0.5 mm descent per beat, ideal escapement and fixed swing amplitude. The leading finite-amplitude correction applies over the restricted angle range. The dial counts one second per beat.",
+    "وزنهٔ محرک یک کیلوگرم است و در هر تیک ۰٫۵ میلی‌متر پایین می‌آید. سازوکار گریز آرمانی است و دامنهٔ نوسان ثابت می‌ماند. برای زاویه‌های محدود این مدل، نخستین جملهٔ تصحیح دوره برحسب دامنه لحاظ شده است. هر تیک روی صفحه یک ثانیه شمرده می‌شود.",
   trials: [
     [{ length: 0.5 }, { length: 1.2 }, 10],
     [{ height: 0.5 }, { height: 1 }, 2],
@@ -110,14 +114,14 @@ export const clock = {
 };
 export const hydraulic = {
   controls: [
-    ["a1", "Input piston area", 1, 12, 1, 4, "cm²"],
-    ["a2", "Output piston area", 12, 60, 1, 24, "cm²"],
-    ["force", "Applied force", 5, 100, 5, 40, "N"],
-    ["stroke", "Input stroke", 1, 10, 0.5, 6, "cm"],
+    ["a1", "مساحت پیستون ورودی", 1, 12, 1, 4, "cm²"],
+    ["a2", "مساحت پیستون خروجی", 12, 60, 1, 24, "cm²"],
+    ["force", "نیروی اعمال‌شده", 5, 100, 5, 40, "N"],
+    ["stroke", "کورس پیستون ورودی", 1, 10, 0.5, 6, "cm"],
   ],
   presets: [
-    ["Balanced areas", { a1: 12, a2: 12 }],
-    ["High advantage", { a1: 2, a2: 40 }],
+    ["پیستون‌های هم‌مساحت", { a1: 12, a2: 12 }],
+    ["مزیت مکانیکی زیاد", { a1: 2, a2: 40 }],
   ],
   read(p, s) {
     const pa = pressure(p.force, p.a1 * 1e-4),
@@ -127,18 +131,19 @@ export const hydraulic = {
       travel,
       fraction: Math.min(1, s.t / 2),
       metrics: [
-        ["Pressure", pa / 1000, "kPa"],
-        ["Output force", out, "N"],
-        ["Full output travel", travel, "cm"],
+        ["فشار", pa / 1000, "kPa"],
+        ["نیروی خروجی", out, "N"],
+        ["کورس کامل پیستون خروجی", travel, "cm"],
+        ["دبی سیال", s.t < 2 ? flowRate(p.a1, p.stroke / 2) : 0, "cm³/s"],
       ],
       cause:
-        "Each piston sweeps the same volume. Over the full stroke, the output moves " +
-        ((travel / p.stroke) * 100).toFixed(1) +
-        "% of the input travel. The drawing follows one stroke over two seconds.",
+        "هر دو پیستون حجم یکسانی از مایع را جابه‌جا می‌کنند. در یک کورس کامل، پیستون خروجی به اندازهٔ " +
+        fmt(Number(((travel / p.stroke) * 100).toFixed(1))) +
+        "٪ از مسیر پیستون ورودی حرکت می‌کند. در شکل، یک کورس کامل دو ثانیه طول می‌کشد.",
     };
   },
   limits:
-    "Incompressible fluid, equal piston elevations, rigid seals and matched external load. The prescribed stroke illustrates displacement. Readouts give the force and full-stroke distance, with no pump or pressure transients.",
+    "مایع تراکم‌ناپذیر و پیستون‌ها هم‌ترازند. آب‌بندها صلب‌اند و بار بیرونی با نیروی خروجی در تعادل است. جابه‌جایی بر پایهٔ کورس تعیین‌شده محاسبه می‌شود. اعداد، نیرو و مسافت کل کورس را نشان می‌دهند. پمپ و تغییرات گذرای فشار مدل نشده‌اند.",
   trials: [
     [{ a2: 20 }, { a2: 40 }, 2],
     [{ stroke: 3 }, { stroke: 6 }, 2],
@@ -146,14 +151,14 @@ export const hydraulic = {
 };
 export const bicycle = {
   controls: [
-    ["front", "Chainring teeth", 28, 56, 1, 42, "teeth"],
-    ["rear", "Sprocket teeth", 12, 36, 1, 21, "teeth"],
-    ["cadence", "Pedal cadence", 20, 120, 1, 60, "rpm"],
-    ["diameter", "Wheel diameter", 0.5, 0.8, 0.01, 0.7, "m"],
+    ["front", "تعداد دندانه‌های طبق جلو", 28, 56, 1, 42, "دندانه"],
+    ["rear", "تعداد دندانه‌های خورشیدی عقب", 12, 36, 1, 21, "دندانه"],
+    ["cadence", "آهنگ رکاب‌زدن", 20, 120, 1, 60, "دور بر دقیقه"],
+    ["diameter", "قطر چرخ", 0.5, 0.8, 0.01, 0.7, "m"],
   ],
   presets: [
-    ["Hill climb", { front: 30, rear: 34 }],
-    ["Fast road", { front: 52, rear: 13 }],
+    ["سربالایی", { front: 30, rear: 34 }],
+    ["حرکت سریع در جاده", { front: 52, rear: 13 }],
   ],
   read(p, s) {
     const ratio = p.front / p.rear,
@@ -162,22 +167,22 @@ export const bicycle = {
       angle: angleAt(p.cadence, s.t),
       rearAngle: angleAt(rpm, s.t),
       metrics: [
-        ["Wheel speed", rpm, "rpm"],
-        ["Road speed", ((Math.PI * p.diameter * rpm) / 60) * 3.6, "km/h"],
-        ["Torque ratio", 1 / ratio, ":1"],
+        ["سرعت چرخش چرخ", rpm, "دور بر دقیقه"],
+        ["سرعت دوچرخه", ((Math.PI * p.diameter * rpm) / 60) * 3.6, "km/h"],
+        ["نسبت گشتاور", 1 / ratio, "به ۱"],
       ],
       cause:
-        "Each pedal revolution pulls " +
-        p.front +
-        " teeth of chain past both wheels. With " +
-        p.rear +
-        " rear teeth, the wheel turns " +
-        ratio.toFixed(2) +
-        " times per crank revolution.",
+        "در هر دور رکاب، زنجیر به اندازهٔ " +
+        fmt(p.front) +
+        " گام روی هر دو چرخ‌زنجیر حرکت می‌کند. اگر خورشیدی عقب " +
+        fmt(p.rear) +
+        " دندانه داشته باشد، چرخ دوچرخه در هر دور رکاب " +
+        fmt(ratio) +
+        " دور می‌زند.",
     };
   },
   limits:
-    "Rigid, no-slip chain in one gear, freewheel engaged, rolling without tire slip. Wheel speed is kinematic. Air drag, chain stretch, rider power and rolling resistance are omitted.",
+    "زنجیر در یک دنده درگیر است، کش نمی‌آید و نمی‌لغزد. ضامن هرزگرد درگیر است و لاستیک بدون لغزش می‌غلتد. سرعت از هندسهٔ سازوکار به‌دست می‌آید. مقاومت هوا، توان دوچرخه‌سوار و مقاومت غلتشی در مدل وارد نمی‌شوند.",
   trials: [
     [{ rear: 16 }, { rear: 32 }],
     [{ cadence: 40 }, { cadence: 80 }],
@@ -185,15 +190,15 @@ export const bicycle = {
 };
 export const pendulum = {
   controls: [
-    ["length", "Length", 0.25, 2, 0.05, 1, "m"],
-    ["gravity", "Gravity", 1.6, 15, 0.01, 9.81, "m/s²"],
-    ["angle", "Release angle", 2, 100, 1, 12, "°"],
-    ["damping", "Damping", 0, 1.5, 0.05, 0, "s⁻¹"],
+    ["length", "طول آونگ", 0.25, 2, 0.05, 1, "m"],
+    ["gravity", "شتاب گرانش", 1.6, 15, 0.01, 9.81, "m/s²"],
+    ["angle", "زاویهٔ رهاسازی", 2, 100, 1, 12, "°"],
+    ["damping", "ضریب میرایی", 0, 1.5, 0.05, 0, "s⁻¹"],
   ],
   presets: [
-    ["Small swing", { angle: 5 }],
-    ["Wide swing", { angle: 85 }],
-    ["Lunar gravity", { gravity: 1.62 }],
+    ["نوسان کوچک", { angle: 5 }],
+    ["نوسان بزرگ", { angle: 85 }],
+    ["گرانش ماه", { gravity: 1.62 }],
   ],
   init: (p) => ({
     theta: radians(p.angle),
@@ -217,16 +222,16 @@ export const pendulum = {
   read(p, s) {
     return {
       metrics: [
-        ["Angle", degrees(s.theta), "°"],
-        ["Small-angle period", period(p.length, p.gravity), "s"],
-        ["Measured period", s.measured ?? "Pending", "s"],
+        ["زاویه", degrees(s.theta), "°"],
+        ["دوره در تقریب زاویهٔ کوچک", period(p.length, p.gravity), "s"],
+        ["دورهٔ اندازه‌گیری‌شده", s.measured ?? "در انتظار اندازه‌گیری", "s"],
       ],
       cause:
-        "The solid bob follows the nonlinear equation. The outline shows the undamped small-angle solution. A timer measures the interval between consecutive downward zero crossings.",
+        "وزنهٔ توپر از معادلهٔ غیرخطی پیروی می‌کند. دورخط، حل زاویهٔ کوچک و بدون میرایی را نشان می‌دهد. زمان‌سنج فاصلهٔ بین دو عبور متوالی از زاویهٔ صفر در جهت کاهش زاویه را می‌سنجد.",
     };
   },
   limits:
-    "Point mass on a rigid massless rod. Linear angular damping. RK4 integration with steps no larger than 1/120 s. A measured period appears after two crossings in the same direction.",
+    "وزنه جرمی نقطه‌ای است و میله صلب و بی‌جرم است. میرایی با سرعت زاویه‌ای متناسب است. حل عددی به روش رونگه–کوتای مرتبهٔ چهار و با گام حداکثر یک‌صدوبیستم ثانیه انجام می‌شود. دوره پس از دو عبور هم‌جهت از نقطهٔ تعادل نمایش داده می‌شود.",
   trials: [
     [{ angle: 5 }, { angle: 85 }, 6],
     [{ angle: 5, length: 0.4 }, { length: 1.6 }, 8],
@@ -234,13 +239,13 @@ export const pendulum = {
 };
 export const governor = {
   controls: [
-    ["load", "Opposing load", 0.1, 1.5, 0.05, 0.6, "N·m"],
-    ["gain", "Feedback gain", 0.1, 3, 0.1, 1, "N·m·s/rad"],
-    ["damping", "Shaft drag", 0.02, 0.16, 0.01, 0.06, "N·m·s/rad"],
+    ["load", "گشتاور بار مقاوم", 0.1, 1.5, 0.05, 0.6, "N·m"],
+    ["gain", "بهرهٔ بازخورد", 0.1, 3, 0.1, 1, "N·m·s/rad"],
+    ["damping", "ضریب اصطکاک لزج محور", 0.02, 0.16, 0.01, 0.06, "N·m·s/rad"],
   ],
   presets: [
-    ["Gentle regulation", { gain: 0.3 }],
-    ["Fast correction", { gain: 2.8, damping: 0.03 }],
+    ["تنظیم ملایم", { gain: 0.3 }],
+    ["اصلاح سریع", { gain: 2.8, damping: 0.03 }],
   ],
   live: ["load", "gain", "damping"],
   init: () => ({
@@ -271,18 +276,18 @@ export const governor = {
   read(p, s) {
     return {
       metrics: [
-        ["Shaft speed", s.omega, "rad/s"],
-        ["Drive torque", s.drive, "N·m"],
-        ["Speed error", 10 - s.omega, "rad/s"],
+        ["سرعت محور", s.omega, "rad/s"],
+        ["گشتاور محرک", s.drive, "N·m"],
+        ["خطای سرعت", 10 - s.omega, "rad/s"],
       ],
       cause:
         s.omega < 10
-          ? "The shaft is below the target of 10 rad/s. The governor requests more drive torque as the regulator follows with a lag."
-          : "At or above the target of 10 rad/s, outward flyweight motion trims the drive. The trace retains the last eight seconds.",
+          ? "سرعت محور از مقدار هدف، یعنی ۱۰ رادیان بر ثانیه، کمتر است. گاورنر گشتاور بیشتری درخواست می‌کند و محرک با کمی تأخیر پاسخ می‌دهد."
+          : "در سرعت هدف ۱۰ رادیان بر ثانیه یا بالاتر از آن، وزنه‌ها به سمت بیرون می‌روند و گشتاور محرک را محدود می‌کنند. نمودار هشت ثانیهٔ اخیر را نشان می‌دهد.",
     };
   },
   limits:
-    "A lumped inertia of 0.35 kg·m², first-order actuator lag of 0.65 s and a proportional speed regulator represent governor feedback. Flyweight position illustrates sensed speed. It is not a full linkage solution.",
+    "ممان لختی معادل محور ۰٫۳۵ کیلوگرم متر مربع است. مدل از تنظیم‌کنندهٔ تناسبی سرعت و محرک مرتبهٔ اول با ثابت زمانی ۰٫۶۵ ثانیه استفاده می‌کند. موقعیت وزنه‌ها نمایش تقریبی سرعت اندازه‌گیری‌شده است و از حل معادلات کامل اتصال‌ها به‌دست نمی‌آید.",
   trials: [
     [{ load: 0.6 }, { load: 1.2 }, 3],
     [{ load: 1.15, gain: 0.3 }, { gain: 2.8 }, 3],

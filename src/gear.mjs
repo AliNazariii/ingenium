@@ -1,54 +1,63 @@
+import { fmt } from "./html.mjs";
 import { gearTrain, angleAt, degrees } from "./physics.mjs";
 export const gearLab = {
   controls: [
-    ["train", "Arrangement", 0, 2, 1, 0, ["Pair", "Add idler", "Compound"]],
-    ["driver", "Driver teeth", 12, 48, 1, 20, "teeth"],
-    ["output", "Driven teeth", 12, 64, 1, 40, "teeth"],
+    [
+      "train",
+      "آرایش چرخ‌دنده‌ها",
+      0,
+      2,
+      1,
+      0,
+      ["دو چرخ‌دنده", "با چرخ‌دندهٔ هرزگرد", "قطار مرکب"],
+    ],
+    ["driver", "تعداد دندانه‌های محرک", 12, 48, 1, 20, "دندانه"],
+    ["output", "تعداد دندانه‌های متحرک", 12, 64, 1, 40, "دندانه"],
     [
       "middle",
-      "Intermediate teeth",
+      "تعداد دندانه‌های چرخ میانی",
       12,
       48,
       1,
       30,
-      "teeth",
+      "دندانه",
       (p) => p.train > 0,
     ],
     [
       "pinion",
-      "Coaxial pinion teeth",
+      "تعداد دندانه‌های پینیون هم‌محور",
       10,
       32,
       1,
       12,
-      "teeth",
+      "دندانه",
       (p) => p.train === 2,
     ],
-    ["rpm", "Driving speed", 5, 120, 1, 30, "rpm"],
-    ["torque", "Input torque", 0.1, 3, 0.1, 1, "N·m"],
+    ["rpm", "سرعت محرک", 5, 120, 1, 30, "دور بر دقیقه"],
+    ["torque", "گشتاور ورودی", 0.1, 3, 0.1, 1, "N·m"],
   ],
   presets: [
-    ["Reduction", { driver: 20, output: 40 }],
-    ["Speed increase", { driver: 40, output: 20 }],
-    ["Compound", { train: 2 }],
+    ["کاهش سرعت", { driver: 20, output: 40 }],
+    ["افزایش سرعت", { driver: 40, output: 20 }],
+    ["قطار مرکب", { train: 2 }],
   ],
   read(p, s) {
     const m = gearTrain(p);
     return {
       ...m,
       metrics: [
-        ["Output speed", m.output, "rpm"],
-        ["Output torque", m.torque, "N·m"],
-        ["Reduction ratio", m.ratio, ":1"],
+        ["سرعت خروجی", m.output, "دور بر دقیقه"],
+        ["گشتاور خروجی", m.torque, "N·m"],
+        ["نسبت کاهش سرعت", m.ratio, "به ۱"],
       ],
       cause:
-        "The output rotates " +
-        (m.output < 0 ? "opposite to" : "in the same direction as") +
-        " the driver. Each external mesh reverses direction. For the same power, a slower shaft delivers proportionally more torque.",
+        "چرخ‌دندهٔ خروجی " +
+        (m.output < 0 ? "خلاف جهت" : "هم‌جهت با") +
+        " محرک می‌چرخد. هر جفت چرخ‌دنده با درگیری خارجی، جهت چرخش را وارونه می‌کند. در توان برابر، به همان نسبت که سرعت محور کم می‌شود، گشتاور آن افزایش می‌یابد.",
     };
   },
   limits:
-    "Rigid external gears share one tooth pitch. The model omits backlash, bearing friction, inertia and tooth deformation. Torque is the magnitude delivered at steady speed.",
+    "چرخ‌دنده‌ها صلب‌اند، دندانه‌های بیرونی دارند و گام دندانه‌هایشان یکسان است. مدل از لقی، اصطکاک یاتاقان، لَختی و تغییر شکل دندانه‌ها صرف‌نظر می‌کند. مقدار گشتاور برای چرخش با سرعت ثابت گزارش می‌شود.",
   trials: [
     [{ driver: 20, output: 20 }, { output: 40 }],
     [{ train: 0 }, { train: 1 }],
@@ -153,12 +162,12 @@ export function gearDiagram(p, s, m) {
           angle = degrees(angleAt(speeds[i], s.t)) + phases[i];
         const role =
           i === 0
-            ? "Driver"
+            ? "محرک"
             : i === n.length - 1
-              ? "Output"
+              ? "خروجی"
               : p.train === 2
-                ? "Shared shaft"
-                : "Idler";
+                ? "محور مشترک"
+                : "هرزگرد";
         return (
           '<g data-part="' +
           role +
@@ -170,16 +179,12 @@ export function gearDiagram(p, s, m) {
           '<text x="' +
           x +
           '" y="224" text-anchor="middle">' +
-          (i === 0
-            ? "Driver"
-            : i === n.length - 1
-              ? "Output"
-              : p.train === 2
-                ? "Shared shaft"
-                : "Idler") +
-          " · " +
-          t +
-          "T</text></g>"
+          role +
+          '</text><text x="' +
+          x +
+          '" y="242" text-anchor="middle">' +
+          fmt(t) +
+          " دندانه</text></g>"
         );
       })
       .join("")
@@ -189,17 +194,56 @@ export function gearDiagram(p, s, m) {
 // A parts tray retains the model's tooth counts and shaft angles when the
 // train is paused. The compound shaft exposes its separate wheel and pinion.
 export function gearParts(p, s, m) {
-  const parts = [{name:'Driver', teeth:p.driver, speed:p.rpm}];
-  if (p.train) parts.push({name:p.train===2?'Shared wheel':'Idler', teeth:p.middle, speed:m.intermediate});
-  if (p.train===2) parts.push({name:'Coaxial pinion', teeth:p.pinion, speed:m.intermediate});
-  parts.push({name:'Output', teeth:p.output, speed:m.output});
-  const spacing=480/parts.length;
-  const scale=Math.min(1.6,(spacing*.40)/Math.max(...parts.map(part=>part.teeth)));
-  return '<text x="270" y="33" text-anchor="middle">Parts tray · paused · readings describe the assembled train</text>'+
-    parts.map(({name,teeth,speed},i)=>{
-      const x=30+(i+.5)*spacing, y=121;
-      return '<g data-part="'+name+'"><path class="axis" d="M'+x+' 60 V185"/>'+
-        wheel(x,y,teeth*scale,teeth,degrees(angleAt(speed,s.t)),i===0?'#d89a64':'#93ad99')+
-        '<text x="'+x+'" y="208" text-anchor="middle">'+name+'</text><text x="'+x+'" y="229" text-anchor="middle">'+teeth+' teeth</text></g>';
-    }).join('');
+  const parts = [{ name: "محرک", teeth: p.driver, speed: p.rpm }];
+  if (p.train)
+    parts.push({
+      name: p.train === 2 ? "چرخ هم‌محور" : "هرزگرد",
+      teeth: p.middle,
+      speed: m.intermediate,
+    });
+  if (p.train === 2)
+    parts.push({
+      name: "پینیون هم‌محور",
+      teeth: p.pinion,
+      speed: m.intermediate,
+    });
+  parts.push({ name: "خروجی", teeth: p.output, speed: m.output });
+  const spacing = 480 / parts.length;
+  const scale = Math.min(
+    1.6,
+    (spacing * 0.4) / Math.max(...parts.map((part) => part.teeth)),
+  );
+  return (
+    '<text x="270" y="33" text-anchor="middle">قطعات جداشده · حرکت متوقف است · مقادیر برای قطعات درگیر محاسبه شده‌اند</text>' +
+    parts
+      .map(({ name, teeth, speed }, i) => {
+        const x = 30 + (i + 0.5) * spacing,
+          y = 121;
+        return (
+          '<g data-part="' +
+          name +
+          '"><path class="axis" d="M' +
+          x +
+          ' 60 V185"/>' +
+          wheel(
+            x,
+            y,
+            teeth * scale,
+            teeth,
+            degrees(angleAt(speed, s.t)),
+            i === 0 ? "#d89a64" : "#93ad99",
+          ) +
+          '<text x="' +
+          x +
+          '" y="208" text-anchor="middle">' +
+          name +
+          '</text><text x="' +
+          x +
+          '" y="229" text-anchor="middle">' +
+          fmt(teeth) +
+          " دندانه</text></g>"
+        );
+      })
+      .join("")
+  );
 }

@@ -211,3 +211,12 @@ test("all supported parameter-range corners keep dynamic states finite", () => {
     }
   }
 });
+
+test("Morse delivers Persian and mixed Unicode messages from the received pulse train", () => {
+  for (const message of ["سلام", "چرخ‌دنده ۲", "ایران SOS!"]) {
+    const signal = encode(message, 30);
+    assert.equal(receive(signal, signal.duration + 3 * signal.unit), message);
+    assert.equal(receive(signal, 0.01), "");
+    assert.equal(receive(signal, signal.duration / 2).includes("�"), false);
+  }
+});

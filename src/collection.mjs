@@ -3,12 +3,12 @@ import { models } from "./labs.mjs";
 import { esc, sources } from "./html.mjs";
 export const byId = new Map(catalog.map((e) => [e.id, e]));
 export const categories = {
-  "Mechanical systems": ["Mechanics", "cog"],
-  "Energy and thermodynamics": ["Energy", "flame"],
-  "Electricity and magnetism": ["Electricity", "bolt"],
-  "Optics and measurement": ["Optics", "lens"],
-  "Communication and information": ["Information", "signal"],
-  "Infrastructure and manufacturing": ["Infrastructure", "arch"],
+  "سامانه‌های مکانیکی": ["مکانیک", "cog"],
+  "انرژی و ترمودینامیک": ["انرژی", "flame"],
+  "الکتریسیته و مغناطیس": ["الکتریسیته", "bolt"],
+  "نور و اندازه‌گیری": ["نورشناسی", "lens"],
+  "ارتباطات و اطلاعات": ["ارتباطات", "signal"],
+  "زیرساخت و ساخت‌وتولید": ["زیرساخت", "arch"],
 };
 const icons = {
   cog: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',
@@ -35,8 +35,6 @@ export const icon = (name, size = 18) =>
   "</svg>";
 export const exhibitLink = (id) =>
   '<a href="#exhibit/' + id + '">' + esc(byId.get(id)?.name || id) + "</a>";
-export const yearLabel = (e) =>
-  e.year < 0 ? Math.abs(e.year) + " BCE" : String(e.year);
 const featured = [
   "steam",
   "gears",
@@ -55,22 +53,33 @@ const featured = [
   "transformer",
 ];
 const teaser = {
-  steam: "Trace the stroke that turns steam pressure into rotary motion.",
-  gears: "Change a tooth count and trade speed for torque.",
-  generator: "Spin a coil and watch motion become a voltage.",
-  telescope: "Bend a bundle of light through two lenses.",
-  clock: "Follow a single beat from the pendulum to the dial.",
-  telegraph: "Send a message across a line with timed pulses.",
+  steam: "ببینید رفت‌وبرگشت پیستون چگونه چرخ لنگر را می‌گرداند.",
+  gears: "تعداد دندانه‌ها را عوض کنید و تغییر سرعت و گشتاور را ببینید.",
+  generator: "سیم‌پیچ را بچرخانید و ولتاژ القاشده را روی نمودار ببینید.",
+  telescope: "مسیر یک دسته پرتو را از دو عدسی دنبال کنید.",
+  clock: "مسیر هر تیک را از آونگ تا صفحهٔ ساعت دنبال کنید.",
+  telegraph: "با ضربه‌های کوتاه و بلند، پیامی را روی خط بفرستید.",
 };
-export const matches = (e, q) =>
-  q
-    .toLocaleLowerCase()
-    .trim()
-    .split(/\s+/)
-    .every((word) =>
+function searchText(value) {
+  return String(value)
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/فاراد[یي]/g, "فاراده")
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[ۀة]/g, "ه")
+    .replace(/[ًٌٍَُِّْٰـ‌]/g, "")
+    .replace(/[۰-۹]/g, (c) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(c)))
+    .replace(/[٠-٩]/g, (c) => String("٠١٢٣٤٥٦٧٨٩".indexOf(c)));
+}
+const index = new Map(
+  catalog.map((e) => [
+    e.id,
+    searchText(
       [
         e.name,
         ...e.aliases,
+        ...(e.englishNames || []),
         e.period,
         e.year,
         e.category,
@@ -78,11 +87,16 @@ export const matches = (e, q) =>
         ...e.principles,
         e.problem,
         e.history,
-      ]
-        .join(" ")
-        .toLocaleLowerCase()
-        .includes(word),
-    );
+      ].join(" "),
+    ),
+  ]),
+);
+export function matches(e, q) {
+  return searchText(q)
+    .trim()
+    .split(/\s+/)
+    .every((word) => index.get(e.id).includes(word));
+}
 export function cards(entries) {
   return entries
     .map((e) => {
@@ -101,7 +115,7 @@ export function cards(entries) {
             e.id +
             '.svg" alt=""><span class="plate-label">' +
             icon("play", 12) +
-            " Interactive</span></div>"
+            " تعاملی</span></div>"
           : "") +
         '<div class="card-copy"><span class="discipline">' +
         icon(symbol, 16) +
@@ -111,7 +125,7 @@ export function cards(entries) {
         "</h3><p>" +
         esc(teaser[e.id] || e.problem) +
         "</p>" +
-        (!live ? "<small>Catalog record</small>" : "") +
+        (!live ? "<small>معرفی تاریخی</small>" : "") +
         "</div></a>"
       );
     })
@@ -122,27 +136,27 @@ export function collection(root, home) {
     q = "",
     kind = home ? "working" : "all";
   const top = home
-    ? '<section class="hero"><div class="hero-copy"><div class="eyebrow"><span></span> Interactive science museum</div><h1>The mechanics<br><em>of invention.</em></h1><p>Turn a gear. Trace a ray of light. Experiment with the machines that changed how we live.</p><a class="hero-button" href="#collection">' +
+    ? '<section class="hero"><div class="hero-copy"><div class="eyebrow"><span></span> موزهٔ تعاملی علم و فناوری</div><h1>اختراع‌ها چگونه<br><em>کار می‌کنند؟</em></h1><p>دنده‌ای را بچرخانید، مسیر پرتو نوری را دنبال کنید و با ماشین‌هایی آزمایش کنید که زندگی ما را تغییر دادند.</p><a class="hero-button" href="#collection">' +
       icon("grid", 17) +
-      ' Explore the collection</a></div><a class="hero-plate" href="#exhibit/steam" aria-label="Open the steam engine exhibit"><div class="drawing-grid"></div><img src="./public/plates/hero.svg" width="544" height="347" fetchpriority="high" alt="Engraved sectional illustration of a stationary steam engine with a large spoked flywheel"><span class="plate-caption"><i></i> Stationary steam engine</span></a></section>'
-    : '<div class="page-head"><span class="eyebrow">Museum catalog</span><h1>The collection</h1><p>Explore 15 working exhibits and 33 historical records across six disciplines.</p></div>';
+      ' ورود به گنجینه</a></div><a class="hero-plate" href="#exhibit/steam" aria-label="باز کردن نمایشگاه ماشین بخار"><div class="drawing-grid"></div><img src="./public/plates/hero.svg" width="544" height="347" fetchpriority="high" alt="طرح فنی یک ماشین بخار ثابت با چرخ لنگر پره‌دار"><span class="plate-caption"><i></i> ماشین بخار ثابت</span></a></section>'
+    : '<div class="page-head"><span class="eyebrow">فهرست آثار موزه</span><h1>گنجینهٔ اختراع‌ها</h1><p>۱۵ نمایشگاه تعاملی و ۳۳ معرفی تاریخی را در شش رشته کاوش کنید.</p></div>';
   root.innerHTML =
     top +
-    '<section class="hall" aria-label="Exhibit collection"><div class="section-head"><div>' +
+    '<section class="hall" aria-label="گنجینهٔ آثار"><div class="section-head"><div>' +
     (home
-      ? '<div class="eyebrow warm"><span></span> On the museum floor</div><h2>The exhibit hall</h2>'
-      : '<h2 class="sr">Browse the catalog</h2>') +
+      ? '<div class="eyebrow warm"><span></span> گلچین آثار تعاملی</div><h2>تالار نمایشگاه‌ها</h2>'
+      : '<h2 class="sr">مرور فهرست آثار</h2>') +
     "</div>" +
     (home
-      ? '<a class="text-link" href="#collection">View full catalog <span>48</span></a>'
+      ? '<a class="text-link" href="#collection">همهٔ آثار <span>۴۸</span></a>'
       : "") +
     "</div>" +
     (!home
       ? '<div class="catalog-tools"><label>' +
         icon("search") +
-        '<input id="catalog-q" aria-label="Search catalog" type="search" placeholder="Search inventions, people or principles"></label><select aria-label="Record type" id="catalog-kind"><option value="all">All records</option><option value="working">Working exhibits</option><option value="archive">Historical records</option></select></div>'
+        '<input id="catalog-q" aria-label="جست‌وجو در گنجینه" type="search" placeholder="جست‌وجوی اختراع، شخص یا اصل علمی"></label><select aria-label="نوع اثر" id="catalog-kind"><option value="all">همهٔ آثار</option><option value="working">نمایشگاه‌های تعاملی</option><option value="archive">معرفی‌های تاریخی</option></select></div>'
       : "") +
-    '<div class="filters" aria-label="Filter by discipline"></div><p class="result-count ' +
+    '<div class="filters" aria-label="انتخاب رشته"></div><p class="result-count ' +
     (home ? "sr" : "") +
     '" role="status"></p><div class="cards"></div></section>';
   const options = Object.keys(categories).filter(
@@ -165,18 +179,16 @@ export function collection(root, home) {
           (cat === k) +
           '">' +
           icon(k ? categories[k][1] : "grid", 15) +
-          (k ? categories[k][0] : "All disciplines") +
+          (k ? categories[k][0] : "همهٔ رشته‌ها") +
           "</button>",
       )
       .join("");
     const subset = home && !cat ? results.slice(0, 6) : results;
     root.querySelector(".cards").innerHTML =
       cards(subset) ||
-      '<p class="empty">No records match these filters. Try another discipline or search term.</p>';
+      '<p class="empty">اثری با این مشخصات پیدا نشد. رشته یا واژهٔ جست‌وجو را تغییر دهید.</p>';
     root.querySelector(".result-count").textContent =
-      results.length +
-      " matching " +
-      (results.length === 1 ? "record" : "records");
+      results.length.toLocaleString("fa-IR") + " اثر پیدا شد";
   }
   root.querySelector(".filters").onclick = (e) => {
     const btn = e.target.closest("button");
@@ -200,33 +212,33 @@ export function collection(root, home) {
 }
 export function record(root, e) {
   root.innerHTML =
-    '<header class="lab-title"><a href="#collection">Collection</a> / Historical record<h1>' +
+    '<header class="lab-title"><a href="#collection">گنجینه</a> / معرفی تاریخی<h1>' +
     esc(e.name) +
     "</h1><p>" +
     esc(e.problem) +
     '</p></header><div class="record">' +
-    "<section><h2>Historical context</h2><strong>" +
+    "<section><h2>پیشینهٔ تاریخی</h2><strong>" +
     esc(e.period) +
     "</strong><p>" +
     esc(e.history) +
     "</p><p>" +
     esc(e.variants) +
-    "</p><h3>Contributors</h3><p>" +
-    esc(e.contributors.join(", ")) +
-    "</p><h2>How it works</h2><p>" +
+    "</p><h3>سهم افراد و گروه‌ها</h3><p>" +
+    esc(e.contributors.join("، ")) +
+    "</p><h2>چگونه کار می‌کند؟</h2><p>" +
     esc(e.flow) +
     "</p><ol>" +
     e.sequence.map((v) => "<li>" + esc(v) + "</li>").join("") +
-    "</ol><h3>Limitations</h3><p>" +
+    "</ol><h3>محدودیت‌ها</h3><p>" +
     esc(e.limitations) +
     "</p></section>" +
-    "<aside><h3>Components</h3><p>" +
+    "<aside><h3>اجزا</h3><p>" +
     esc(e.components.join(" · ")) +
-    "</p><h3>Enabling materials</h3><p>" +
+    "</p><h3>مواد و فناوری‌های لازم</h3><p>" +
     esc(e.materials.join(" · ")) +
-    "</p><h3>Design parameters</h3><p>" +
+    "</p><h3>متغیرهای طراحی</h3><p>" +
     esc(e.parameters.join(" · ")) +
-    '</p><h3>Scientific principles</h3><div class="chips">' +
+    '</p><h3>اصول علمی</h3><div class="chips">' +
     e.principles
       .map(
         (c) =>
@@ -237,9 +249,9 @@ export function record(root, e) {
           "</a>",
       )
       .join("") +
-    '</div><h3>Related inventions</h3><div class="chips">' +
+    '</div><h3>اختراع‌های مرتبط</h3><div class="chips">' +
     e.related.map(exhibitLink).join("") +
-    "</div><h3>Sources</h3>" +
+    "</div><h3>منابع</h3>" +
     sources(e.sources) +
     "</aside></div>";
 }

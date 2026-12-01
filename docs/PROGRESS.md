@@ -1,28 +1,31 @@
-# Progress and roadmap
+# گزارش پیشرفت و نقشهٔ راه
 
-## Milestones
+## ایستگاه‌های قابل بازتولید
 
-1. Establish a complete gear workbench with an analytical model, controls, a live sectional diagram, guided comparisons and reference cases.
-2. Extend the same workbench across mechanical, electrical, optical, thermal and information exhibits.
-3. Connect the sourced catalog, timeline, concept index and typed relationship graph.
-4. Review the product from the architecture, science, code, QA, design and first-visit perspectives. Verify the production build on GitHub Pages.
+| مرحله | نتیجه |
+| --- | --- |
+| `eb4f800` | میز آزمایش چرخ‌دنده با سه آزمون تحلیلی و یک آزمایش مرورگریِ پیش‌بینی، تنظیم، مقایسه و بازنشانی به پایان رسید. |
+| `4e90069` | ۱۵ نمایشگاه، ۳۰ آزمایش، ۴۸ اثر، خط زمان، جست‌وجو، نمای مفاهیم و نقشهٔ پیوندها یکپارچه شدند. |
+| `9dc0f84` | بازبینی تجربهٔ نمایشگاه، جداسازی چرخ‌ها، مقایسه با تنظیمات دلخواه، آزمون تمام مسیرها و انتشار خودکار آماده شد. این نسخهٔ پیش از فارسی‌سازی ۲۲ آزمون علمی و ۲۱ آزمون مرورگری را گذراند. |
+| نسخهٔ فارسی | زبان و جهت سند، گنجینهٔ تاریخی، شکل‌ها، ۳۰ آزمایش، دسترس‌پذیری صفحه‌کلید، جست‌وجو، اعداد و متن‌های رابط به فارسی منتقل شدند. پشتیبانی از پیام فارسی به آزمایش تلگراف اضافه شد. |
 
-The release history in Git records reproducible checkpoints. Priorities after the initial release are recorded here as review findings arrive.
+## تغییرات حاصل از بازبینی
 
-### First working exhibit
+- **معماری.** هندسهٔ دندانه‌ها در حافظهٔ محدود نگه داشته می‌شود. مدل‌های تحلیلی مستقیم به زمان درخواستی می‌رسند و تنها مدل‌های دینامیکی از گام‌های کوچک استفاده می‌کنند.
+- **مدل علمی.** یکای بهرهٔ تنظیم‌گر، جهت نمایش سیم‌پیچ مولد و زمان توقف موتور زیر بار سنگین اصلاح شد. برای آونگ، دورهٔ اندازه‌گیری‌شده با محاسبهٔ مستقل انتگرال بیضوی مقایسه می‌شود.
+- **بازبینی کد.** شروع آزمایش در مدل‌های ایستا و بستن پنجرهٔ جست‌وجو با کلید ورود اصلاح شدند. مکان نشانگرهای خط تلگراف به زمان رسیدن پالس در همان نقطه وابسته است.
+- **تضمین کیفیت.** آزمون‌ها تمام کنترل‌ها، دو آزمایش هر نمایشگاه، کران‌های پارامترها و منبع هر ۴۸ مسیر آثار را پوشش می‌دهند.
+- **طراحی و بازدید اول.** برش تصویر ماشین بخار در موبایل اصلاح شد. بازدیدکننده می‌تواند شکل را بزرگ کند و بین آزمایش پیشنهادی و تنظیمات خودش انتخاب کند. نمای جداسازی چرخ‌دنده‌ها حرکت را متوقف می‌کند و قطعات همان آرایش را نشان می‌دهد.
+- **فارسی‌سازی.** قلم‌های وزیرمتن و امیری همراه سایت عرضه می‌شوند. جست‌وجو تفاوت ارقام فارسی و لاتین، ی و ک عربی و فارسی، نیم‌فاصله و اعراب را مدیریت می‌کند. فرمول‌ها و دستگاه مختصات شکل‌ها جهت علمی خود را دارند.
 
-The gear workbench passed three analytical reference cases and a Chromium test covering stepping, prediction, comparison and reset. The production copy build succeeded. The next priority is completing the other fourteen labs.
+در نسخهٔ فارسی، ۲۳ آزمون واحد و ۱۵ حالت مرجع مستقل موفق شدند. ۲۲ آزمون مرورگری در کرومیوم، از جمله مسیر هر ۴۸ اثر، ۳۰ آزمایش، جداسازی چرخ‌ها، جست‌وجوی فارسی و نمایش روی عرض ۳۹۰ پیکسل موفق بودند. در نمونه‌برداری کوتاه میز چرخ‌دنده، صدک ۹۵ فاصلهٔ فریم‌های نمایشگر محلی ۱۶٫۸ میلی‌ثانیه بود. این عدد مربوط به همان دستگاه و اجراست.
 
-### Full collection
+## اولویت‌های بعدی
 
-Fifteen working exhibits, thirty guided comparisons and 48 sourced records now share one static application. Twenty Node tests passed, including large-angle period validation against an independent elliptic-integral calculation. The catalog, timeline, concept index and evidence-linked graph are integrated. The next priority is a browser pass across every control, all comparisons and both screen sizes.
+1. **آزمون با بازدیدکنندگان فارسی‌زبان.** در یک نوبت کلاسی، از دانش‌آموزان بخواهیم پیش از تغییر نسبت چرخ‌دنده و طول آونگ نتیجه را پیش‌بینی کنند. مواردی که بدون راهنمایی دشوارند مبنای ویرایش آزمایش‌ها باشند.
+2. **تکمیل اثربخشی آموزشی.** در نمایشگاه‌هایی که فهم مونتاژ برای یادگیری اهمیت دارد، هندسهٔ واقعی قطعات و نمای جداسازی اضافه شود. اکنون این قابلیت برای قطار چرخ‌دنده کامل است.
+3. **گسترش گنجینه.** هدف بلندمدت حدود ۱۰۰ اثر است. اضافه کردن هر اثر مستلزم شواهد تاریخی و برای هر مدل جدید مستلزم معادلات، آزمایش و اعتبارسنجی مستقل است.
 
-### Review and interaction hardening
+## حدود راستی‌آزمایی
 
-- Architecture review bounded the gear geometry cache, avoided repeated measurement DOM writes, and let analytical models advance without numerical substeps.
-- Domain review corrected the governor gain units, the DC motor's finite stopping time under overload, and generator coil orientation. Signal travel on the telegraph wire now uses delayed pulse timing at each position.
-- Code and QA review fixed a static-exhibit reset/prediction exception and Enter-key search focus. Added parameter sensitivity, corner combinations, all record routes, manual comparisons and part-inspection checks.
-- Product and first-visit review corrected clipping of the steam plate on mobile, added a scrollable enlarged diagram, and made suggested and self-chosen experiments available side by side.
-- The release candidate passed 22 Node tests, 15 reference configurations and 21 Chromium tests. A desktop gear run observed a 16.8 ms 95th-percentile display-frame interval over 73 samples. This is one local measurement.
-
-The next release priority is the newly requested Persian visitor experience, followed by RTL browser verification and GitHub Pages deployment.
+در بررسی اولیهٔ ۷۴ نشانی تاریخی، ۵۳ نشانی پاسخ HTTP 200 دادند. ۲۱ نشانی به درخواست خودکار پاسخ 403 دادند. برای هر ۴۸ اثر دست‌کم یک منبع با پاسخ موفق وجود داشت. منابع آموزشی تکمیلی در سند پژوهش آمده‌اند. عملکرد مدل‌ها برای آموزش بررسی شده است؛ سنجش اثربخشی آموزشی با کاربران واقعی در برنامهٔ بعدی قرار دارد.

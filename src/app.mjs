@@ -30,7 +30,7 @@ function route() {
         model: models[key],
         lesson: education[key],
         draw: diagrams[key],
-        inspectDiagram: key==="gears"?gearParts:undefined,
+        inspectDiagram: key === "gears" ? gearParts : undefined,
         related: entry.related.map(exhibitLink).join(""),
       });
     else record(main, entry);
@@ -39,11 +39,11 @@ function route() {
   else if (view === "connections") connections(main, key);
   else
     main.innerHTML =
-      '<header class="page-head"><h1>Record unavailable</h1><a href="#collection">Browse the collection</a></header>';
+      '<header class="page-head"><h1>این اثر پیدا نشد</h1><a href="#collection">بازگشت به گنجینه</a></header>';
   const title = main.querySelector("h1")?.textContent;
   document.title =
-    (!view || view === "home" ? "Museum of Human Invention" : title) +
-    " · Ingenium";
+    (!view || view === "home" ? "موزهٔ تعاملی اختراع‌های بشر" : title) +
+    " | اینجینیوم";
   if (navigated) {
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);

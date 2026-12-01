@@ -3,12 +3,12 @@ test("investigate a gear reduction from prediction to measurements", async ({
   page,
 }) => {
   await page.goto("./#exhibit/gears");
-  await page.getByRole("button", { name: "Step", exact: true }).click();
-  await expect(page.locator("#sim-time")).toHaveText("0.03 s");
-  await page.getByRole("button", { name: "Start experiment" }).first().click();
-  await page.locator("textarea").fill("The output speed should halve.");
-  await page.getByText("Run comparison").click();
-  await expect(page.locator(".observation")).toContainText("15 rpm");
-  await page.getByText("Reset", { exact: true }).click();
-  await expect(page.locator("#sim-time")).toHaveText("0.00 s");
+  await page.getByRole("button", { name: "یک گام", exact: true }).click();
+  await expect(page.locator("#sim-time")).toHaveText("۰٫۰۳ ثانیه");
+  await page.getByRole("button", { name: "شروع آزمایش" }).first().click();
+  await page.locator("textarea").fill("سرعت خروجی نصف می‌شود.");
+  await page.getByText("اجرای مقایسه").click();
+  await expect(page.locator(".observation")).toContainText("۱۵ دور بر دقیقه");
+  await page.getByText("بازنشانی", { exact: true }).click();
+  await expect(page.locator("#sim-time")).toHaveText("۰٫۰۰ ثانیه");
 });

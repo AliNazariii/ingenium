@@ -1,287 +1,306 @@
-// Named concept and historical nodes supplement the invention records in the graph.
-// Dates identify a documented milestone. Conceptual relationships have no implied chronology.
 export const knowledgeNodes = [
   {
     id: "electromagnetic-force",
-    name: "Current and magnetic force",
-    kind: "Discovery",
+    name: "جریان و نیروی مغناطیسی",
+    kind: "کشف علمی",
     year: 1820,
-    period: "1820 · Ørsted’s current and compass experiment",
+    period: "۱۸۲۰ میلادی · آزمایش اورستد با جریان برق و قطب‌نما",
   },
   {
     id: "induction",
-    name: "Electromagnetic induction",
-    kind: "Discovery",
+    name: "القای الکترومغناطیسی",
+    kind: "کشف علمی",
     year: 1831,
-    period: "1831 · Faraday’s induction ring",
+    period: "۱۸۳۱ میلادی · حلقهٔ القای فارادی",
   },
   {
     id: "ray-optics",
-    name: "Ray optics",
-    kind: "Concept",
+    name: "نورشناسی هندسی",
+    kind: "مفهوم علمی",
     year: 1020,
-    period: "11th century · Ibn al-Haytham’s optical studies",
+    period: "سدهٔ یازدهم میلادی · پژوهش‌های ابن هیثم دربارهٔ نور",
   },
   {
     id: "boolean-algebra",
-    name: "Boolean algebra",
-    kind: "Concept",
+    name: "جبر بولی",
+    kind: "مفهوم علمی",
     year: 1847,
-    period: "1847 · Boole’s The Mathematical Analysis of Logic",
+    period: "۱۸۴۷ میلادی · انتشار «تحلیل ریاضی منطق» اثر بول",
   },
   {
     id: "analytical-engine",
-    name: "Analytical Engine",
-    kind: "Historical design",
+    name: "ماشین تحلیلی",
+    kind: "طرح تاریخی",
     year: 1837,
-    period: "1830s · Babbage’s designs",
+    period: "دههٔ ۱۸۳۰ میلادی · طرح‌های چارلز ببیج",
   },
   {
     id: "computer",
-    name: "Digital computer",
-    kind: "Technology",
+    name: "رایانهٔ دیجیتال",
+    kind: "فناوری",
     year: 1940,
-    period: "1940s · early digital machines",
+    period: "دههٔ ۱۹۴۰ میلادی · رایانه‌های دیجیتال اولیه",
   },
   {
     id: "feedback",
-    name: "Negative feedback",
-    kind: "Concept",
+    name: "بازخورد منفی",
+    kind: "مفهوم علمی",
     year: 1788,
-    period: "1788 · a mechanical feedback example",
+    period: "۱۷۸۸ میلادی · نمونه‌ای از بازخورد مکانیکی",
   },
 ];
 
-const source = {
-  motor: [
-    "Royal Institution · Electromagnetic rotation",
-    "https://www.rigb.org/explore-science/explore/collection/michael-faradays-electric-magnetic-rotation-apparatus-motor",
-  ],
-  induction: [
-    "Royal Institution · Faraday’s induction ring",
-    "https://www.rigb.org/index.php/explore-science/explore/collection/michael-faradays-ring-coil-apparatus",
-  ],
-  generator: [
-    "Royal Institution · Faraday’s generator",
-    "https://www.rigb.org/explore-science/explore/collection/michael-faradays-generator",
-  ],
-  clock: [
-    "Science Museum Group · Weight-driven clock movement",
-    "https://collection.sciencemuseumgroup.org.uk/objects/co8557995/gothic-style-german-chamber-clock-lantern-clock-foliot",
-  ],
-  governor: [
-    "Science Museum Group · Boulton and Watt’s 1788 engine",
-    "https://collection.sciencemuseumgroup.org.uk/objects/co50948/rotative-steam-engine-by-boulton-and-watt-1788-beam-engine-steam-engine",
-  ],
-  mill: [
-    "American Precision Museum · Brown & Sharpe universal mill",
-    "https://americanprecision.org/learning-resources/machine-of-the-month-brown-sharpe-universal-mill/",
-  ],
-  calc: [
-    "Computer History Museum · Schickard’s calculator and the Pascaline",
-    "https://www.computerhistory.org/revolution/calculators/1/47",
-  ],
-  shannon: [
-    "Computer History Museum · How do digital computers think?",
-    "https://www.computerhistory.org/revolution/digital-logic/12/269",
-  ],
-  loom: [
-    "Computer History Museum · Punched cards and the Jacquard loom",
-    "https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/",
-  ],
-  lenses: [
-    "OpenStax · Microscopes and telescopes",
-    "https://openstax.org/books/university-physics-volume-3/pages/2-8-microscopes-and-telescopes",
-  ],
-  camera: [
-    "Harry Ransom Center · The Niépce heliograph",
-    "https://www.hrc.utexas.edu/niepce-heliograph/",
-  ],
-  trans: [
-    "Computer History Museum · The point-contact transistor",
-    "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
-  ],
-  pend: [
-    "Museo Galileo · Application of the pendulum to the clock",
-    "https://catalogue.museogalileo.it/object/ApplicationPendulumToClock.html",
-  ],
-  cold: [
-    "ASME · Perkins vapor-compression cycle",
-    "https://www.asme.org/about-asme/engineering-history/landmarks/274-perkins-vapor-compression-cycle-for-refrigeration",
-  ],
-  pump: [
-    "ASME · Newcomen engine",
-    "https://www.asme.org/about-asme/engineering-history/landmarks/70-newcomen-engine",
-  ],
-};
-
-// "documented" needs a historical apparatus or a written record of influence.
-// "technological" is a functional dependency. "conceptual" is an explanatory connection.
-function edge(from, to, type, detail, reference) {
-  const [title, url] = source[reference];
-  return { from, to, type, detail, source: { title, url } };
-}
-
 export const relationships = [
-  edge(
-    "electromagnetic-force",
-    "motor",
-    "documented",
-    "Faraday’s rotation experiment grew out of work on the interaction of current and magnetic needles.",
-    "motor",
-  ),
-  edge(
-    "battery",
-    "motor",
-    "documented",
-    "Faraday’s early apparatus used a battery to supply the current driving continuous rotation.",
-    "motor",
-  ),
-  edge(
-    "electromagnetic-force",
-    "electromagnet",
-    "conceptual",
-    "A current-carrying winding generates a field, which a magnetizable core can concentrate.",
-    "motor",
-  ),
-  edge(
-    "induction",
-    "generator",
-    "documented",
-    "Faraday developed a generator soon after demonstrating that changing magnetic flux could induce a current.",
-    "generator",
-  ),
-  edge(
-    "induction",
-    "transformer",
-    "documented",
-    "Faraday’s ring carried two windings and exhibited the mutual induction used in transformers.",
-    "induction",
-  ),
-  edge(
-    "motor",
-    "generator",
-    "conceptual",
-    "The two machines relate shaft work to electrical work in opposite directions.",
-    "generator",
-  ),
-  edge(
-    "gears",
-    "clock",
-    "technological",
-    "A clock train carries torque to its escapement and sets the rates of its indicators.",
-    "clock",
-  ),
-  edge(
-    "gears",
-    "calculator",
-    "technological",
-    "Mechanical digit wheels and carry mechanisms transmit discrete steps between place values.",
-    "calc",
-  ),
-  edge(
-    "gears",
-    "milling",
-    "technological",
-    "Geared machine-tool drives can set the ratio between a drive shaft and the spindle or feed.",
-    "mill",
-  ),
-  edge(
-    "pendulum",
-    "pendulum-clock",
-    "documented",
-    "Seventeenth-century clock designers explicitly adopted pendulum oscillation to regulate the escape wheel.",
-    "pend",
-  ),
-  edge(
-    "steam",
-    "pump",
-    "documented",
-    "Newcomen’s atmospheric engine drove mine pumps.",
-    "pump",
-  ),
-  edge(
-    "governor",
-    "steam",
-    "documented",
-    "The surviving 1788 Boulton and Watt rotative engine incorporated a centrifugal governor.",
-    "governor",
-  ),
-  edge(
-    "feedback",
-    "governor",
-    "conceptual",
-    "A rise in shaft speed moves the weights and opposes the increase in drive.",
-    "governor",
-  ),
-  edge(
-    "ray-optics",
-    "telescope",
-    "conceptual",
-    "A ray construction connects the objective’s image to the angular view through the eyepiece.",
-    "lenses",
-  ),
-  edge(
-    "ray-optics",
-    "microscope",
-    "conceptual",
-    "A short-focus objective and an eyepiece can magnify a nearby specimen in successive stages.",
-    "lenses",
-  ),
-  edge(
-    "ray-optics",
-    "camera",
-    "conceptual",
-    "Projection maps points in a scene to a light-sensitive plane.",
-    "camera",
-  ),
-  edge(
-    "camera-obscura",
-    "camera",
-    "documented",
-    "Niépce experimented with the camera obscura while seeking to fix its projected image.",
-    "camera",
-  ),
-  edge(
-    "boolean-algebra",
-    "logic-gates",
-    "documented",
-    "Shannon applied Boole’s algebra to the design of switching circuits.",
-    "shannon",
-  ),
-  edge(
-    "relay",
-    "logic-gates",
-    "documented",
-    "Shannon showed how relay contact networks could implement specified Boolean conditions.",
-    "shannon",
-  ),
-  edge(
-    "transistor",
-    "logic-gates",
-    "technological",
-    "Semiconductor switches can realize the conducting paths specified by a gate.",
-    "trans",
-  ),
-  edge(
-    "logic-gates",
-    "computer",
-    "technological",
-    "Gates combine into circuits for arithmetic, decisions and memory.",
-    "shannon",
-  ),
-  edge(
-    "loom",
-    "analytical-engine",
-    "documented",
-    "Babbage’s plan to use punched cards for control followed the example of patterned weaving.",
-    "loom",
-  ),
-  edge(
-    "refrigerator",
-    "heat-pump",
-    "documented",
-    "Vapor compression developed for refrigeration became a basis for heat pumps.",
-    "cold",
-  ),
+  {
+    from: "electromagnetic-force",
+    to: "motor",
+    type: "documented",
+    detail:
+      "آزمایش چرخش فارادی از پژوهش دربارهٔ اثر جریان برق بر عقربهٔ مغناطیسی سرچشمه گرفت.",
+    source: {
+      title: "مؤسسهٔ سلطنتی بریتانیا، چرخش الکترومغناطیسی",
+      url: "https://www.rigb.org/explore-science/explore/collection/michael-faradays-electric-magnetic-rotation-apparatus-motor",
+    },
+  },
+  {
+    from: "battery",
+    to: "motor",
+    type: "documented",
+    detail:
+      "در دستگاه اولیهٔ فارادی، باتری جریان لازم برای چرخش پیوسته را فراهم می‌کرد.",
+    source: {
+      title: "مؤسسهٔ سلطنتی بریتانیا، چرخش الکترومغناطیسی",
+      url: "https://www.rigb.org/explore-science/explore/collection/michael-faradays-electric-magnetic-rotation-apparatus-motor",
+    },
+  },
+  {
+    from: "electromagnetic-force",
+    to: "electromagnet",
+    type: "conceptual",
+    detail:
+      "سیم‌پیچ حامل جریان میدان مغناطیسی پدید می‌آورد. یک هستهٔ مغناطیس‌پذیر می‌تواند این میدان را متمرکز کند.",
+    source: {
+      title: "مؤسسهٔ سلطنتی بریتانیا، چرخش الکترومغناطیسی",
+      url: "https://www.rigb.org/explore-science/explore/collection/michael-faradays-electric-magnetic-rotation-apparatus-motor",
+    },
+  },
+  {
+    from: "induction",
+    to: "generator",
+    type: "documented",
+    detail:
+      "فارادی پس از آنکه نشان داد تغییر شار مغناطیسی می‌تواند جریان القا کند، یک مولد ساخت.",
+    source: {
+      title: "مؤسسهٔ سلطنتی بریتانیا، مولد فارادی",
+      url: "https://www.rigb.org/explore-science/explore/collection/michael-faradays-generator",
+    },
+  },
+  {
+    from: "induction",
+    to: "transformer",
+    type: "documented",
+    detail:
+      "حلقهٔ فارادی دو سیم‌پیچ داشت و القای متقابل را نشان می‌داد؛ همان پدیده‌ای که ترانسفورماتور بر آن استوار است.",
+    source: {
+      title: "مؤسسهٔ سلطنتی بریتانیا، حلقهٔ القای فارادی",
+      url: "https://www.rigb.org/index.php/explore-science/explore/collection/michael-faradays-ring-coil-apparatus",
+    },
+  },
+  {
+    from: "motor",
+    to: "generator",
+    type: "conceptual",
+    detail:
+      "موتور کار الکتریکی را به کار محور تبدیل می‌کند. در مولد جهت این تبدیل برعکس است.",
+    source: {
+      title: "مؤسسهٔ سلطنتی بریتانیا، مولد فارادی",
+      url: "https://www.rigb.org/explore-science/explore/collection/michael-faradays-generator",
+    },
+  },
+  {
+    from: "gears",
+    to: "clock",
+    type: "technological",
+    detail:
+      "مجموعهٔ چرخ‌دنده‌های ساعت گشتاور را به چرخ‌دنگ می‌رساند و سرعت عقربه‌ها را تعیین می‌کند.",
+    source: {
+      title: "گروه موزه‌های علوم بریتانیا، سازوکار ساعت وزنه‌ای",
+      url: "https://collection.sciencemuseumgroup.org.uk/objects/co8557995/gothic-style-german-chamber-clock-lantern-clock-foliot",
+    },
+  },
+  {
+    from: "gears",
+    to: "calculator",
+    type: "technological",
+    detail:
+      "چرخ‌های ارقام و سازوکار انتقال رقم، گام‌های شمارش را از یک مرتبهٔ عدد به مرتبهٔ بعد می‌برند.",
+    source: {
+      title: "موزهٔ تاریخ رایانه، ماشین‌حساب شیکارد و پاسکالین",
+      url: "https://www.computerhistory.org/revolution/calculators/1/47",
+    },
+  },
+  {
+    from: "gears",
+    to: "milling",
+    type: "technological",
+    detail:
+      "در ماشین فرز، چرخ‌دنده‌ها نسبت سرعت محور محرک به محور ابزار یا پیشروی میز را تعیین می‌کنند.",
+    source: {
+      title: "موزهٔ صنایع دقیق آمریکا، ماشین فرز همه‌کارهٔ براون و شارپ",
+      url: "https://americanprecision.org/learning-resources/machine-of-the-month-brown-sharpe-universal-mill/",
+    },
+  },
+  {
+    from: "pendulum",
+    to: "pendulum-clock",
+    type: "documented",
+    detail:
+      "ساعت‌سازان سدهٔ هفدهم از نوسان آونگ برای تنظیم رها شدن دندانه‌های چرخ فرار استفاده کردند.",
+    source: {
+      title: "موزهٔ گالیله، کاربرد آونگ در ساعت",
+      url: "https://catalogue.museogalileo.it/object/ApplicationPendulumToClock.html",
+    },
+  },
+  {
+    from: "steam",
+    to: "pump",
+    type: "documented",
+    detail:
+      "ماشین بخار جَوّی نیوکامن پمپ‌های تخلیهٔ آب معدن را به حرکت درمی‌آورد.",
+    source: {
+      title: "انجمن مهندسان مکانیک آمریکا، موتور نیوکامن",
+      url: "https://www.asme.org/about-asme/engineering-history/landmarks/70-newcomen-engine",
+    },
+  },
+  {
+    from: "governor",
+    to: "steam",
+    type: "documented",
+    detail:
+      "موتور دورانی بولتون و وات، ساختهٔ ۱۷۸۸، یک تنظیم‌کنندهٔ گریز از مرکز داشت که هنوز در نمونهٔ موزه‌ای دیده می‌شود.",
+    source: {
+      title: "گروه موزه‌های علوم بریتانیا، موتور بولتون و وات، ساختهٔ ۱۷۸۸",
+      url: "https://collection.sciencemuseumgroup.org.uk/objects/co50948/rotative-steam-engine-by-boulton-and-watt-1788-beam-engine-steam-engine",
+    },
+  },
+  {
+    from: "feedback",
+    to: "governor",
+    type: "conceptual",
+    detail:
+      "با بالا رفتن سرعت محور، وزنه‌ها جابه‌جا می‌شوند و توان ورودی را کاهش می‌دهند.",
+    source: {
+      title: "گروه موزه‌های علوم بریتانیا، موتور بولتون و وات، ساختهٔ ۱۷۸۸",
+      url: "https://collection.sciencemuseumgroup.org.uk/objects/co50948/rotative-steam-engine-by-boulton-and-watt-1788-beam-engine-steam-engine",
+    },
+  },
+  {
+    from: "ray-optics",
+    to: "telescope",
+    type: "conceptual",
+    detail:
+      "با رسم مسیر پرتوها می‌توان دید تصویر عدسی شیئی از درون عدسی چشمی چه زاویه‌ای در چشم می‌سازد.",
+    source: {
+      title: "اوپن‌استکس، میکروسکوپ‌ها و تلسکوپ‌ها",
+      url: "https://openstax.org/books/university-physics-volume-3/pages/2-8-microscopes-and-telescopes",
+    },
+  },
+  {
+    from: "ray-optics",
+    to: "microscope",
+    type: "conceptual",
+    detail:
+      "شیئیِ کوتاه‌کانون و عدسی چشمی در دو مرحله تصویر نمونهٔ نزدیک را بزرگ می‌کنند.",
+    source: {
+      title: "اوپن‌استکس، میکروسکوپ‌ها و تلسکوپ‌ها",
+      url: "https://openstax.org/books/university-physics-volume-3/pages/2-8-microscopes-and-telescopes",
+    },
+  },
+  {
+    from: "ray-optics",
+    to: "camera",
+    type: "conceptual",
+    detail:
+      "پرتوهای هر نقطهٔ صحنه در صفحهٔ حساس به نور تصویری از همان نقطه پدید می‌آورند.",
+    source: {
+      title: "مرکز هری رنسوم، تصویر ثبت‌شده به روش آفتاب‌نگاری نیپس",
+      url: "https://www.hrc.utexas.edu/niepce-heliograph/",
+    },
+  },
+  {
+    from: "camera-obscura",
+    to: "camera",
+    type: "documented",
+    detail:
+      "نیپس هنگام جست‌وجوی راهی برای ماندگار کردن تصویرِ تشکیل‌شده در اتاق تاریک، با خود این ابزار آزمایش می‌کرد.",
+    source: {
+      title: "مرکز هری رنسوم، تصویر ثبت‌شده به روش آفتاب‌نگاری نیپس",
+      url: "https://www.hrc.utexas.edu/niepce-heliograph/",
+    },
+  },
+  {
+    from: "boolean-algebra",
+    to: "logic-gates",
+    type: "documented",
+    detail: "شانون جبر بول را برای طراحی مدارهای کلیدزنی به کار گرفت.",
+    source: {
+      title: "موزهٔ تاریخ رایانه، رایانه‌های دیجیتال چگونه «فکر» می‌کنند؟",
+      url: "https://www.computerhistory.org/revolution/digital-logic/12/269",
+    },
+  },
+  {
+    from: "relay",
+    to: "logic-gates",
+    type: "documented",
+    detail:
+      "شانون نشان داد آرایش اتصال‌های رله می‌تواند شرط‌های مشخص منطق بولی را پیاده کند.",
+    source: {
+      title: "موزهٔ تاریخ رایانه، رایانه‌های دیجیتال چگونه «فکر» می‌کنند؟",
+      url: "https://www.computerhistory.org/revolution/digital-logic/12/269",
+    },
+  },
+  {
+    from: "transistor",
+    to: "logic-gates",
+    type: "technological",
+    detail:
+      "کلیدهای نیمه‌رسانا مسیرهایی را برقرار یا قطع می‌کنند که تابع منطقی دروازه تعیین کرده است.",
+    source: {
+      title: "موزهٔ تاریخ رایانه، ترانزیستور تماس‌نقطه‌ای",
+      url: "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
+    },
+  },
+  {
+    from: "logic-gates",
+    to: "computer",
+    type: "technological",
+    detail:
+      "از ترکیب دروازه‌ها می‌توان مدارهایی برای محاسبه، تصمیم‌گیری و نگهداری اطلاعات ساخت.",
+    source: {
+      title: "موزهٔ تاریخ رایانه، رایانه‌های دیجیتال چگونه «فکر» می‌کنند؟",
+      url: "https://www.computerhistory.org/revolution/digital-logic/12/269",
+    },
+  },
+  {
+    from: "loom",
+    to: "analytical-engine",
+    type: "documented",
+    detail:
+      "ببیج در طرح کنترل ماشین با کارت منگنه، از انتخاب نقش در دستگاه بافندگی ژاکار الهام گرفت.",
+    source: {
+      title: "موزهٔ تاریخ رایانه، کارت منگنه و دستگاه بافندگی ژاکار",
+      url: "https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/",
+    },
+  },
+  {
+    from: "refrigerator",
+    to: "heat-pump",
+    type: "documented",
+    detail:
+      "چرخهٔ تراکم بخاری که برای تبرید توسعه یافت، به یکی از پایه‌های پمپ حرارتی تبدیل شد.",
+    source: {
+      title: "انجمن مهندسان مکانیک آمریکا، چرخهٔ تبرید تراکمی پرکینز",
+      url: "https://www.asme.org/about-asme/engineering-history/landmarks/274-perkins-vapor-compression-cycle-for-refrigeration",
+    },
+  },
 ];

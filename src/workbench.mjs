@@ -1,4 +1,4 @@
-import { esc, fmt, defaults, sources } from "./html.mjs";
+import { esc, fmt, defaults, sources, clockNumber } from "./html.mjs";
 export const initial = (model, p) => ({ t: 0, ...model.init?.(p) });
 export function advance(model, state, p, dt) {
   if (!model.tick) {
@@ -26,7 +26,10 @@ function comparison(metrics) {
     )
     .join("");
 }
-export function mountLab(root, { entry, model, lesson, draw, related, inspectDiagram }) {
+export function mountLab(
+  root,
+  { entry, model, lesson, draw, related, inspectDiagram },
+) {
   let p = defaults(model),
     state = initial(model, p),
     playing = false,
@@ -38,30 +41,30 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
     selectedPart = "",
     lastMetrics = "";
   root.innerHTML =
-    '<header class="lab-title"><a href="#collection">Collection</a> / ' +
+    '<header class="lab-title"><a href="#collection">گنجینه</a> / ' +
     esc(entry.category) +
     "<h1>" +
     esc(entry.name) +
     "</h1><p>" +
     esc(lesson.intro) +
     "</p></header>" +
-    '<div class="bench"><section class="instrument"><div class="instrument-head"><span class="overline">Working model</span><span class="instrument-tools"><button id="enlarge" aria-pressed="false">Enlarge diagram</button><span id="sim-time"></span></span></div><div class="diagram-window" tabindex="0" role="region" aria-label="Mechanism diagram"><svg id="stage" viewBox="0 0 540 260" role="img" aria-label="' +
+    '<div class="bench"><section class="instrument"><div class="instrument-head"><span class="overline">مدل تعاملی</span><span class="instrument-tools"><button id="enlarge" aria-pressed="false">بزرگ‌نمایی شکل</button><span id="sim-time"></span></span></div><div class="diagram-window" tabindex="0" role="region" aria-label="شکل سازوکار"><svg id="stage" viewBox="0 0 540 260" role="img" aria-label="' +
     esc(entry.name) +
-    ' working diagram"></svg></div>' +
-    '<div class="transport"><button id="play">▶ Play</button><button id="step">Step</button><button id="reset">Reset</button><label>Speed <select id="speed"><option value="1">1×</option><option value=".25">¼×</option><option value=".5">½×</option></select></label></div><div class="metrics" id="metrics" role="region" aria-label="Model measurements"></div></section>' +
-    '<aside class="control-panel"><h2>Controls</h2><label class="preset">Preset <select id="preset"><option value="">Custom</option>' +
+    '، شکل تعاملی"></svg></div>' +
+    '<div class="transport"><button id="play">▶ اجرا</button><button id="step">یک گام</button><button id="reset">بازنشانی</button><label>سرعت پخش <select id="speed"><option value="1">۱×</option><option value=".25">¼×</option><option value=".5">½×</option></select></label></div><div class="metrics" id="metrics" role="region" aria-label="اندازه‌گیری‌های مدل"></div></section>' +
+    '<aside class="control-panel"><h2>تنظیمات</h2><label class="preset">حالت آماده <select id="preset"><option value="">دلخواه</option>' +
     model.presets
       .map(([n], i) => '<option value="' + i + '">' + esc(n) + "</option>")
       .join("") +
-    '</select></label><div id="knobs"></div><label class="control inspector" hidden>Inspect a component<select aria-label="Inspect a component"></select></label></aside></div>' +
-    '<div class="explain"><div><h2>What is happening?</h2><p id="cause"></p><h2>Guided experiments</h2><div id="experiments"></div></div><aside><h2>Inside the model</h2><p class="equation">' +
+    '</select></label><div id="knobs"></div><label class="control inspector" hidden>بررسی یک جزء<select aria-label="بررسی یک جزء"></select></label></aside></div>' +
+    '<div class="explain"><div><h2>چه اتفاقی می‌افتد؟</h2><p id="cause"></p><h2>آزمایش‌های راهنما</h2><div id="experiments"></div></div><aside><h2>مدل چگونه کار می‌کند؟</h2><p class="equation" dir="ltr">' +
     esc(lesson.equation) +
     "</p><p>" +
     esc(lesson.science) +
-    "</p><h3>Assumptions & limits</h3><p>" +
+    "</p><h3>فرض‌ها و محدودیت‌ها</h3><p>" +
     esc(model.limits) +
     "</p></aside></div>" +
-    '<section class="fieldnotes"><h2>Exhibit notes</h2><h3>Historical context</h3><p><strong>' +
+    '<section class="fieldnotes"><h2>دربارهٔ این اختراع</h2><h3>پیشینهٔ تاریخی</h3><p><strong>' +
     esc(entry.period) +
     "</strong></p><p>" +
     esc(entry.history) +
@@ -69,13 +72,13 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
     esc(entry.variants || "") +
     "</p><p>" +
     esc(entry.contributors.join(" · ")) +
-    "</p><h3>Energy or information flow</h3><p>" +
+    "</p><h3>مسیر انرژی یا اطلاعات</h3><p>" +
     esc(entry.flow) +
-    "</p><h3>Follow the mechanism</h3><ol>" +
+    "</p><h3>مراحل کار</h3><ol>" +
     entry.sequence.map((v) => "<li>" + esc(v) + "</li>").join("") +
-    '</ol><h3>Related inventions</h3><div class="chips">' +
+    '</ol><h3>اختراع‌های مرتبط</h3><div class="chips">' +
     related +
-    "</div><h3>Sources</h3>" +
+    "</div><h3>منابع</h3>" +
     sources([
       ...new Map(
         [...entry.sources, ...lesson.sources].map((s) => [s.url, s]),
@@ -97,22 +100,26 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
   $("#enlarge").onclick = (e) => {
     const expanded = $(".diagram-window").classList.toggle("expanded");
     e.currentTarget.setAttribute("aria-pressed", String(expanded));
-    e.currentTarget.textContent = expanded ? "Fit diagram" : "Enlarge diagram";
+    e.currentTarget.textContent = expanded ? "اندازهٔ اصلی" : "بزرگ‌نمایی شکل";
   };
   let separated = false;
-  const partsButton = document.createElement('button');
+  const partsButton = document.createElement("button");
   function assemblyMode(value) {
     separated = value;
-    partsButton.setAttribute('aria-pressed',String(value));
-    partsButton.textContent=value?'Reassemble gears':'Separate gears';
-    $('#play').disabled=value;
-    $('#step').disabled=value;
+    partsButton.setAttribute("aria-pressed", String(value));
+    partsButton.textContent = value ? "مونتاژ دوباره" : "جدا کردن چرخ‌دنده‌ها";
+    $("#play").disabled = value;
+    $("#step").disabled = value;
   }
-  if(inspectDiagram){
+  if (inspectDiagram) {
     assemblyMode(false);
-    partsButton.className='parts-button';
-    $('.control-panel').append(partsButton);
-    partsButton.onclick=()=>{pause();assemblyMode(!separated);frame();};
+    partsButton.className = "parts-button";
+    $(".control-panel").append(partsButton);
+    partsButton.onclick = () => {
+      pause();
+      assemblyMode(!separated);
+      frame();
+    };
   }
   function controls() {
     knobs.innerHTML = model.controls
@@ -187,13 +194,16 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
   function frame() {
     const m = model.read(p, state);
     stage.innerHTML =
-      "<title>" + esc(entry.name) + "</title>" + (separated ? inspectDiagram : draw)(p, state, m);
+      "<title>" +
+      esc(entry.name) +
+      "</title>" +
+      (separated ? inspectDiagram : draw)(p, state, m);
     const parts = [...stage.querySelectorAll("[data-part]")];
     const names = parts.map((g) => g.dataset.part);
     if (partSelect.dataset.names !== names.join("|")) {
       partSelect.dataset.names = names.join("|");
       partSelect.innerHTML =
-        '<option value="">All components</option>' +
+        '<option value="">همهٔ اجزا</option>' +
         names.map((n) => "<option>" + esc(n) + "</option>").join("");
       inspector.hidden = !parts.length;
       if (!names.includes(selectedPart)) selectedPart = "";
@@ -219,7 +229,7 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
       lastMetrics = readings;
     }
     if (cause.textContent !== m.cause) cause.textContent = m.cause;
-    timer.textContent = state.t.toFixed(2) + " s";
+    timer.textContent = clockNumber.format(state.t) + " ثانیه";
     return m;
   }
   function loop(now) {
@@ -235,14 +245,14 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
   function pause() {
     playing = false;
     cancelAnimationFrame(raf);
-    $("#play").textContent = "▶ Play";
+    $("#play").textContent = "▶ اجرا";
   }
   function restart() {
     state = initial(model, p);
     frame();
   }
   function apply(values) {
-    if(separated) assemblyMode(false);
+    if (separated) assemblyMode(false);
     pause();
     p = { ...defaults(model), ...values };
     controls();
@@ -256,14 +266,14 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
           esc(item.question) +
           "</h3>" +
           (activeExperiment !== i
-            ? '<button data-begin="' + i + '">Start experiment</button>'
+            ? '<button data-begin="' + i + '">شروع آزمایش</button>'
             : "<label>" +
               esc(item.prediction) +
-              '<textarea rows="2" placeholder="Write your prediction"></textarea></label><p>' +
+              '<textarea rows="2" placeholder="پیش‌بینی خود را بنویسید"></textarea></label><p>' +
               esc(item.action) +
               '</p><button data-run="' +
               i +
-              '">Run comparison</button> <button class="manual-trial" data-manual="true">Use my settings</button><div class="observation" aria-live="polite"></div>') +
+              '">اجرای مقایسه</button> <button class="manual-trial" data-manual="true">مقایسه با تنظیمات من</button><div class="observation" aria-live="polite"></div>') +
           "</article>",
       )
       .join("");
@@ -291,7 +301,7 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
     else {
       playing = true;
       previous = performance.now();
-      $("#play").textContent = "Ⅱ Pause";
+      $("#play").textContent = "Ⅱ مکث";
       raf = requestAnimationFrame(loop);
     }
   };
@@ -327,7 +337,7 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
       const box = e.target.closest("article"),
         field = box.querySelector("textarea");
       if (!field.value.trim()) {
-        field.setCustomValidity("Enter a prediction first.");
+        field.setCustomValidity("ابتدا پیش‌بینی خود را بنویسید.");
         field.reportValidity();
         field.oninput = () => field.setCustomValidity("");
         return;
@@ -344,18 +354,18 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
       box.querySelector(".observation").innerHTML =
         "<h4>" +
         (model.static
-          ? "Static comparison"
-          : "Observation at " + fmt(elapsed) + " s") +
-        '</h4><div class="compare"><b>Baseline</b>' +
+          ? "نتیجهٔ مقایسه"
+          : "مشاهده در زمان " + fmt(elapsed) + " ثانیه") +
+        '</h4><div class="compare"><b>حالت آغازین</b>' +
         comparison(model.read(base, baseline).metrics) +
-        "<b>Changed</b>" +
+        "<b>حالت تغییر‌یافته</b>" +
         comparison(result.metrics) +
         "</div><p>" +
         esc(lessonTrial.observe) +
         "</p><p>" +
         esc(
           e.target.dataset.manual
-            ? "Compare your measured change against the model equation. " +
+            ? "تغییر اندازه‌گیری‌شده را با معادلهٔ مدل مقایسه کنید. " +
                 lesson.science
             : lessonTrial.why,
         ) +
@@ -368,7 +378,7 @@ export function mountLab(root, { entry, model, lesson, draw, related, inspectDia
     $("#speed").parentElement.hidden = true;
     timer.hidden = true;
     const hint = document.createElement("span");
-    hint.textContent = "Adjust a control to update the solution.";
+    hint.textContent = "برای دیدن نتیجه، یکی از تنظیمات را تغییر دهید.";
     $(".transport").append(hint);
   }
   controls();

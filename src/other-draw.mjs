@@ -1,3 +1,4 @@
+import { fmt } from "./html.mjs";
 import {
   line,
   path,
@@ -53,8 +54,8 @@ export function telescope(p, s, m) {
     axis(20, axisY, 519) +
     lens(x1, axisY) +
     lens(x2, axisY) +
-    label(x1, 223, "Objective") +
-    label(x2, 223, "Eyepiece");
+    label(x1, 223, "شیئی") +
+    label(x2, 223, "چشمی");
   for (const [h, col] of [
     [-25, blue],
     [5, rust],
@@ -86,8 +87,8 @@ export function telescope(p, s, m) {
   return (
     d +
     circle(fx, axisY + alpha * m.image * scale, 3, rust) +
-    label(265, 24, "Paraxial ray trace") +
-    label(265, 246, "Lens spacing " + p.spacing + " mm")
+    label(265, 24, "ردگیری پرتوهای نزدیک به محور") +
+    label(265, 246, "فاصلهٔ دو عدسی " + fmt(p.spacing) + " میلی‌متر")
   );
 }
 export function camera(p, s, m) {
@@ -121,10 +122,10 @@ export function camera(p, s, m) {
     d +
     line(sensorX, 52, sensorX, 192, green, 5) +
     circle(fx, axisY, 3, ink) +
-    label(lensX, 224, "Lens & aperture") +
-    label(sensorX, 211, "Sensor") +
-    label(270, 24, "Ray cone · magnified plane offset") +
-    label(270, 246, "Shutter open for " + p.shutter + " ms")
+    label(lensX, 224, "عدسی و دیافراگم") +
+    label(sensorX, 211, "حسگر") +
+    label(270, 24, "مخروط پرتوها · فاصلهٔ صفحه‌ها بزرگ‌نمایی شده است") +
+    label(270, 246, "زمان باز بودن شاتر " + fmt(p.shutter) + " میلی‌ثانیه")
   );
 }
 export function telegraph(p, s, m) {
@@ -164,17 +165,17 @@ export function telegraph(p, s, m) {
     );
   }).join("");
   return (
-    part("Sender key", tx) +
+    part("کلید فرستنده", tx) +
     path("M125 131 H204 V78 H374 V132 H421", m.tx ? rust : ink) +
     wire +
     part(
-      "Receiver relay",
+      "رلهٔ گیرنده",
       rect(393, 132, 90, 17, green) +
         rect(423, 105, 24, 27, gold) +
         line(406, m.rx ? 102 : 91, 467, 98, ink, 4),
     ) +
-    label(82, 170, m.tx ? "Key closed" : "Key open") +
-    label(438, 170, m.rx ? "Relay on" : "Relay off") +
+    label(82, 170, m.tx ? "کلید بسته" : "کلید باز") +
+    label(438, 170, m.rx ? "رله وصل" : "رله قطع") +
     pulse +
     line(
       48 + clamp(m.remote * scale, 0, 442),
@@ -184,7 +185,7 @@ export function telegraph(p, s, m) {
       rust,
       2,
     ) +
-    label(270, 229, "Encoded marks · receiver time cursor")
+    label(270, 229, "نشانه‌های کدگذاری‌شده و نشانگر زمان گیرنده")
   );
 }
 export function refrigerator(p, s, m) {
@@ -201,16 +202,16 @@ export function refrigerator(p, s, m) {
   return (
     path("M146 170 V73 H386 V170 H146", ink, "none", 4) +
     rect(82, 105, 109, 32, "#d7e4dc") +
-    label(136, 126, "Evaporation ↑") +
+    label(136, 126, "تبخیر ↑") +
     rect(207, 53, 125, 36, gold, 7) +
-    label(270, 76, "Compression →") +
+    label(270, 76, "تراکم →") +
     rect(349, 104, 121, 34, "#e6c1a8") +
-    label(409, 126, "Condensation ↓") +
+    label(409, 126, "چگالش ↓") +
     rect(207, 151, 121, 37, "#d5dcc7") +
-    label(267, 175, "← Expansion") +
-    label(91, 41, "Cold reservoir") +
-    label(438, 41, "Warm reservoir") +
+    label(267, 175, "← انبساط") +
+    label(91, 41, "مخزن سرد") +
+    label(438, 41, "مخزن گرم") +
     circle(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 6, rust) +
-    label(270, 225, "Heat enters at the evaporator and leaves at the condenser")
+    label(270, 225, "گرما در تبخیرکننده جذب و در چگالنده دفع می‌شود")
   );
 }

@@ -14,7 +14,7 @@ async function fits(page) {
 for (const [id, model] of Object.entries(models))
   test(
     id + " controls, presets, two investigations and mobile layout",
-    async ({ page }) => {
+    async ({ page }, info) => {
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
       await page.goto("./#exhibit/" + id);
@@ -48,34 +48,39 @@ for (const [id, model] of Object.entries(models))
       }
       await page.locator("#preset").selectOption("0");
       if (!model.static) {
-        await page.getByRole("button", { name: "▶ Play" }).click();
-        await expect(page.locator("#sim-time")).not.toHaveText("0.00 s");
-        await page.getByRole("button", { name: "Ⅱ Pause" }).click();
+        await page.getByRole("button", { name: "▶ اجرا" }).click();
+        await expect(page.locator("#sim-time")).not.toHaveText("۰٫۰۰ ثانیه");
+        await page.getByRole("button", { name: "Ⅱ مکث" }).click();
         const before = await page.locator("#sim-time").innerText();
-        await page.getByText("Step", { exact: true }).click();
+        await page.getByText("یک گام", { exact: true }).click();
         await expect(page.locator("#sim-time")).not.toHaveText(before);
         await page.locator("#speed").selectOption(".25");
       }
       for (const ex of education[id].experiments) {
-        const card = page
-          .locator(".experiment")
-          .filter({
-            has: page.getByRole("heading", { name: ex.question, exact: true }),
-          });
-        await card.getByText("Start experiment").click();
+        const card = page.locator(".experiment").filter({
+          has: page.getByRole("heading", { name: ex.question, exact: true }),
+        });
+        await card.getByText("شروع آزمایش").click();
         await card
           .locator("textarea")
-          .fill("I predict the second setting changes the measured response.");
-        await card.getByText("Run comparison", { exact: true }).click();
-        await expect(card.locator(".observation")).toContainText("Baseline");
+          .fill(
+            "پیش‌بینی می‌کنم با تغییر تنظیمات، مقدار اندازه‌گیری‌شده تغییر کند.",
+          );
+        await card.getByText("اجرای مقایسه", { exact: true }).click();
+        await expect(card.locator(".observation")).toContainText("حالت آغازین");
         await expect(card.locator(".observation")).toContainText(ex.why);
       }
-      await page.getByRole("button", { name: "Reset", exact: true }).click();
+      await page.getByRole("button", { name: "بازنشانی", exact: true }).click();
       for (const [key, , , , , initial, , show] of model.controls)
         if (!show)
           await expect(page.locator("#knob-" + key)).toHaveValue(
             String(initial),
           );
+      if (process.env.MUSEUM_INSPECT_DIAGRAMS) {
+        await page
+          .locator("#stage")
+          .screenshot({ path: info.outputPath(id + ".png") });
+      }
       await page.setViewportSize(mobile);
       await fits(page);
       await expect(page.locator("svg#stage")).toBeVisible();
@@ -87,31 +92,31 @@ test("home, discovery and search on keyboard and touch-size screens", async ({
 }) => {
   await page.goto("./");
   await expect(
-    page.getByRole("heading", { name: "The mechanics of invention." }),
+    page.getByRole("heading", { name: "اختراع‌ها چگونه کار می‌کنند؟" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Optics", exact: true }).click();
+  await page.getByRole("button", { name: "نورشناسی", exact: true }).click();
   await expect(page.locator(".cards .exhibit-card")).toHaveCount(2);
-  await page.getByRole("navigation").getByText("Exhibits").click();
+  await page.getByRole("navigation").getByText("نمایشگاه‌ها").click();
   await expect(page.locator(".exhibit-card")).toHaveCount(48);
-  await page.getByLabel("Record type").selectOption("archive");
+  await page.getByLabel("نوع اثر").selectOption("archive");
   await expect(page.locator(".exhibit-card")).toHaveCount(33);
-  await page.getByLabel("Search catalog").fill("Vitruvius");
+  await page.getByLabel("جست‌وجو در گنجینه").fill("اهرم");
   await expect(page.locator(".exhibit-card").first()).toBeVisible();
-  await page.getByRole("button", { name: "Search museum" }).click();
-  await page.getByLabel("Search museum records").fill("Faraday");
+  await page.getByRole("button", { name: "جست‌وجو در موزه" }).click();
+  await page.getByLabel("جست‌وجو در آثار موزه").fill("فاراده");
   await expect(page.locator(".search-results a").first()).toBeVisible();
-  await page.getByLabel("Search museum records").press("Enter");
+  await page.getByLabel("جست‌وجو در آثار موزه").press("Enter");
   await expect(page.locator("dialog")).not.toBeVisible();
-  await page.getByRole("navigation").getByText("Timeline").click();
-  await page.getByLabel("Historical period").selectOption("1");
-  await expect(page.getByText("Lever", { exact: true })).toBeVisible();
-  await page.getByRole("navigation").getByText("Connections").click();
+  await page.getByRole("navigation").getByText("خط زمان").click();
+  await page.getByLabel("دورهٔ تاریخی").selectOption("1");
+  await expect(page.getByText("اهرم", { exact: true })).toBeVisible();
+  await page.getByRole("navigation").getByText("پیوندها").click();
   await expect(page.locator(".edge-note")).toHaveCount(2);
   await page.locator(".graph-sheet a").first().click();
   await expect(page.locator("#focus")).not.toHaveValue("induction");
-  await page.getByRole("navigation").getByText("Concepts").click();
-  await page.getByLabel("All concepts").selectOption("Pressure");
-  await expect(page.locator(".cards")).toContainText("Hydraulic press");
+  await page.getByRole("navigation").getByText("مفاهیم").click();
+  await page.getByLabel("همهٔ مفاهیم").selectOption("فشار");
+  await expect(page.locator(".cards")).toContainText("پرس هیدرولیک");
   for (const route of [
     "home",
     "collection",
@@ -157,7 +162,7 @@ test("inspect representative plates and collect reproducible browser measurement
   await page.locator("#step").click();
   await capture("steam-workbench");
   await page.goto("./#exhibit/gears");
-  await page.getByText("▶ Play", { exact: true }).click();
+  await page.getByText("▶ اجرا", { exact: true }).click();
   const perf = await page.evaluate(async () => {
     const start = performance.now(),
       gaps = [];
@@ -193,28 +198,28 @@ test("a learner can inspect a component and compare a self-chosen setting", asyn
 }) => {
   await page.setViewportSize(mobile);
   await page.goto("./#exhibit/gears");
-  await page.getByLabel("Inspect a component").selectOption("Driver");
-  await expect(page.locator('[data-part="Output"]')).toHaveAttribute(
+  await page.getByLabel("بررسی یک جزء").selectOption("محرک");
+  await expect(page.locator('[data-part="خروجی"]')).toHaveAttribute(
     "opacity",
     ".28",
   );
-  await page.getByText("Separate gears").click();
-  await expect(page.locator("#stage")).toContainText("Parts tray");
+  await page.getByText("جدا کردن چرخ‌دنده‌ها").click();
+  await expect(page.locator("#stage")).toContainText("قطعات جداشده");
   await expect(page.locator("#step")).toBeDisabled();
-  await page.getByText("Reassemble gears").click();
-  await page.getByText("Enlarge diagram").click();
+  await page.getByText("مونتاژ دوباره").click();
+  await page.getByText("بزرگ‌نمایی شکل").click();
   await expect(page.locator(".diagram-window")).toHaveClass(/expanded/);
   await fits(page);
-  await page.getByText("Fit diagram").click();
-  await page.getByText("Start experiment").first().click();
+  await page.getByText("اندازهٔ اصلی").click();
+  await page.getByText("شروع آزمایش").first().click();
   await page
     .locator("textarea")
     .fill("64 output teeth should turn more slowly.");
   await page.locator("#knob-output").focus();
   await page.locator("#knob-output").press("End");
-  await page.getByText("Use my settings").click();
+  await page.getByText("مقایسه با تنظیمات من").click();
   await expect(page.locator("#knob-output")).toHaveValue("64");
-  await expect(page.locator(".observation")).toContainText("-9.38");
+  await expect(page.locator(".observation")).toContainText("۹٫۳۸");
 });
 test("all catalog routes render their own name and source citations", async ({
   page,
@@ -225,6 +230,37 @@ test("all catalog routes render their own name and source citations", async ({
     await expect(page.locator(".sources a").first()).toHaveAttribute(
       "href",
       /^https?:/,
+    );
+  }
+});
+
+test("Persian typography, RTL navigation and normalized Persian search", async ({
+  page,
+}) => {
+  await page.goto("./");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fa");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await page.evaluate(() => document.fonts.ready);
+  expect(
+    await page.evaluate(
+      () =>
+        document.fonts.check("16px Vazirmatn") &&
+        document.fonts.check("32px Amiri"),
+    ),
+  ).toBeTruthy();
+  await page.getByRole("button", { name: "جست‌وجو در موزه" }).click();
+  await page.getByLabel("جست‌وجو در آثار موزه").fill("مكانيك");
+  await expect(page.locator(".search-results a").first()).toBeVisible();
+  await page.getByLabel("جست‌وجو در آثار موزه").fill("۱۸۳۱");
+  await expect(page.locator(".search-results a").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog")).not.toBeVisible();
+  for (const entry of catalog) {
+    await page.goto("./#exhibit/" + entry.id);
+    await expect(page.locator("h1")).toHaveText(entry.name);
+    const copy = await page.locator("main").innerText();
+    expect(copy).not.toMatch(
+      /\b(Working model|Guided experiments|Historical context|Run comparison|Collector current|Controls|Reset|Select a|Search records)\b/i,
     );
   }
 });

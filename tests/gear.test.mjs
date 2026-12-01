@@ -6,7 +6,7 @@ test("20:40 train halves speed, doubles torque and reverses direction", () => {
   const m = gearLab.read(p, { t: 0 });
   assert.equal(m.output, -15);
   assert.equal(m.torque, 2);
-  assert.match(gearDiagram(p, { t: 1 }, m), /Output · 40T/);
+  assert.match(gearDiagram(p, { t: 1 }, m), /خروجی<\/text>.*۴۰ دندانه/);
 });
 test("idler restores direction without changing speed magnitude", () =>
   assert.equal(gearLab.read({ ...p, train: 1 }, {}).output, 15));

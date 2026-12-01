@@ -1,3 +1,4 @@
+import { fmt } from "./html.mjs";
 import { signalArrival } from "./physics.mjs";
 export const alphabet = Object.fromEntries(
   "A .- B -... C -.-. D -.. E . F ..-. G --. H .... I .. J .--- K -.- L .-.. M -- N -. O --- P .--. Q --.- R .-. S ... T - U ..- V ...- W .-- X -..- Y -.-- Z --.. 0 ----- 1 .---- 2 ..--- 3 ...-- 4 ....- 5 ..... 6 -.... 7 --... 8 ---.. 9 ----."
@@ -10,12 +11,16 @@ const letters = Object.fromEntries(
 let cachedKey = "",
   cached;
 export function encode(message, wpm) {
-  const text = message
-    .toUpperCase()
-    .replace(/[^A-Z0-9 ]/g, "")
-    .trim()
-    .replace(/ +/g, " ");
-  const cacheKey = wpm + "|" + text;
+  // International Morse carries the hex digits of UTF-8 bytes for Persian
+  // messages. This is a reversible classroom encoding layered on Morse.
+  const source = message.trim();
+  const utf8 = /[^A-Za-z0-9 ]/u.test(source);
+  const text = utf8
+    ? Array.from(new TextEncoder().encode(source), (byte) =>
+        byte.toString(16).padStart(2, "0").toUpperCase(),
+      ).join(" ")
+    : source.toUpperCase().replace(/ +/g, " ");
+  const cacheKey = wpm + "|" + utf8 + "|" + text;
   if (cacheKey === cachedKey && cached) return cached;
   const unit = 1.2 / wpm,
     marks = [];
@@ -36,10 +41,10 @@ export function encode(message, wpm) {
     previous = char;
   }
   cachedKey = cacheKey;
-  cached = { unit, marks, duration: units * unit, text };
+  cached = { unit, marks, duration: units * unit, text, utf8 };
   return cached;
 }
-export function receive(signal, time) {
+function receiveSymbols(signal, time) {
   let output = "",
     code = "",
     previousEnd = 0;
@@ -61,15 +66,25 @@ export function receive(signal, time) {
       : "")
   );
 }
+export function receive(signal, time) {
+  const output = receiveSymbols(signal, time);
+  if (!signal.utf8) return output;
+  const bytes = output
+    .split(" ")
+    .filter((pair) => /^[0-9A-F]{2}$/.test(pair))
+    .map((pair) => Number.parseInt(pair, 16));
+  // Streaming mode waits for complete multi-byte characters.
+  return new TextDecoder().decode(Uint8Array.from(bytes), { stream: true });
+}
 export const telegraph = {
   controls: [
-    ["message", "Message (A–Z, 0–9)", 0, 0, 1, "SOS", "text"],
-    ["wpm", "Sending speed", 5, 30, 1, 12, "WPM"],
-    ["delay", "Line delay", 0, 1, 0.05, 0.25, "s"],
+    ["message", "پیام فارسی یا لاتین", 0, 0, 1, "سلام", "text"],
+    ["wpm", "سرعت ارسال", 5, 30, 1, 12, "واژه بر دقیقه"],
+    ["delay", "تأخیر خط", 0, 1, 0.05, 0.25, "s"],
   ],
   presets: [
-    ["Distress call", { message: "SOS" }],
-    ["Greeting", { message: "HELLO" }],
+    ["پیام درخواست کمک", { message: "SOS" }],
+    ["پیام سلام", { message: "سلام" }],
   ],
   read(p, s) {
     const seq = encode(p.message, p.wpm),
@@ -82,19 +97,21 @@ export const telegraph = {
       rx: on(remote),
       decoded: receive(seq, remote),
       metrics: [
-        ["Dot time", seq.unit, "s"],
-        ["Sender duration", seq.duration, "s"],
-        ["Received", receive(seq, remote) || "…", ""],
+        ["مدت هر نقطه", seq.unit, "s"],
+        ["زمان ارسال پیام", seq.duration, "s"],
+        ["پیام دریافتی", receive(seq, remote) || "…", ""],
       ],
-      cause: seq.text
-        ? "The key closes for each mark. The receiver follows " +
-          p.delay.toFixed(2) +
-          " s later and identifies letters from mark lengths and gaps."
-        : "Enter a message containing letters or digits to generate a pulse sequence.",
+      cause: seq.utf8
+        ? "برای فرستادن متن فارسی، ابتدا هر نویسه به بایت‌های UTF-8 و هر بایت به دو رقم مبنای شانزده تبدیل می‌شود. کلید همین رقم‌ها را با مورس می‌فرستد و گیرنده از پالس‌ها متن را بازمی‌سازد."
+        : seq.text
+          ? "کلید به‌ازای هر نقطه یا خط بسته می‌شود. گیرنده با " +
+            fmt(p.delay) +
+            " ثانیه تأخیر پاسخ می‌دهد و حروف را از مدت نشانه‌ها و فاصلهٔ میانشان تشخیص می‌دهد."
+          : "برای ساختن دنبالهٔ پالس‌ها، پیامی وارد کنید.",
     };
   },
   limits:
-    "International Morse letters and digits, PARIS speed convention. Unsupported characters are omitted. Fixed one-way delay, ideal relay, no noise. Receiver commits a letter after two quiet units, between the one- and three-unit gaps.",
+    "مدل از حروف و ارقام مورس بین‌المللی و قرارداد سرعت بر پایهٔ واژهٔ PARIS استفاده می‌کند. برای متن فارسی و نشانه‌های ویژه، موزه یک لایهٔ آموزشی UTF-8 روی مورس به کار می‌برد. این روش بازسازی خط تلگراف تاریخی ایران نیست. تأخیر یک‌طرفه ثابت است، رله آرمانی است و خط نویز ندارد. گیرنده پس از دو واحد سکوت حرف را ثبت می‌کند؛ فاصلهٔ بین دو نشانه یک واحد و فاصلهٔ بین دو حرف سه واحد است.",
   trials: [
     [{ message: "I" }, { message: "EE" }, 2],
     [{ message: "SOS", wpm: 10 }, { wpm: 20 }, 5],
@@ -102,14 +119,14 @@ export const telegraph = {
 };
 export const refrigerator = {
   controls: [
-    ["cold", "Cold reservoir", -20, 10, 1, 0, "°C"],
-    ["hot", "Warm reservoir", 20, 55, 1, 30, "°C"],
-    ["eff", "Fraction of Carnot COP", 15, 65, 1, 40, "%"],
-    ["work", "Work input", 20, 250, 5, 100, "W"],
+    ["cold", "مخزن سرد", -20, 10, 1, 0, "°C"],
+    ["hot", "مخزن گرم", 20, 55, 1, 30, "°C"],
+    ["eff", "درصدی از ضریب عملکرد کارنو", 15, 65, 1, 40, "٪"],
+    ["work", "توان ورودی", 20, 250, 5, 100, "W"],
   ],
   presets: [
-    ["Mild temperature lift", { cold: 5, hot: 25 }],
-    ["Freezer", { cold: -18, hot: 35 }],
+    ["اختلاف دمای کم", { cold: 5, hot: 25 }],
+    ["فریزر", { cold: -18, hot: 35 }],
   ],
   read(p, s) {
     const cop = ((p.eff / 100) * (p.cold + 273.15)) / (p.hot - p.cold),
@@ -118,21 +135,21 @@ export const refrigerator = {
     return {
       phase: s.t % 4,
       metrics: [
-        ["Cooling COP", cop, ""],
-        ["Heat absorbed", qc, "W"],
-        ["Heat rejected", qh, "W"],
-        ["Work input", p.work, "W"],
+        ["ضریب عملکرد سرمایشی", cop, ""],
+        ["آهنگ جذب گرما", qc, "W"],
+        ["آهنگ دفع گرما", qh, "W"],
+        ["توان ورودی", p.work, "W"],
       ],
       cause:
-        "The cold side absorbs heat at " +
-        qc.toFixed(1) +
-        " W. Compressor work joins this heat at the warm side. Viewed as a heat pump, the heating COP is " +
-        (cop + 1).toFixed(2) +
+        "بخش سرد با آهنگ " +
+        fmt(Number(qc.toFixed(1))) +
+        " وات گرما جذب می‌کند. این گرما همراه با کارِ کمپرسور به بخش گرم می‌رسد. ضریب عملکرد گرمایشیِ همین دستگاه در نقش پمپ گرمایی برابر است با " +
+        fmt(cop + 1) +
         ".",
     };
   },
   limits:
-    "Steady heat flows use a chosen fraction of reversible cooling COP. The four-stage marker advances one stage per display second for inspection. It indicates sequence only. Refrigerant properties and cycle timing are omitted.",
+    "محاسبهٔ جریان پایای گرما بر پایهٔ درصد تعیین‌شده از ضریب عملکرد سرمایشیِ چرخهٔ برگشت‌پذیر است. نشانگر برای دیدن ترتیب چهار مرحله، هر ثانیه یک مرحله جلو می‌رود. مدل، خواص مبرد و زمان واقعی مرحله‌ها را محاسبه نمی‌کند.",
   trials: [
     [{ hot: 25 }, { hot: 45 }],
     [{ work: 75 }, { work: 150 }],

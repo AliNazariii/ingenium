@@ -1,23 +1,30 @@
+import { fmt } from "./html.mjs";
 import { thinLens } from "./physics.mjs";
 export const objectDistances = [Infinity, 1000, 2000, 5000, 10000];
 export const telescope = {
   controls: [
-    ["objective", "Objective focal length", 100, 300, 5, 200, "mm"],
-    ["eye", "Eyepiece focal length", 20, 80, 5, 50, "mm"],
-    ["spacing", "Lens spacing", 120, 550, 1, 250, "mm"],
+    ["objective", "فاصلهٔ کانونی عدسی شیئی", 100, 300, 5, 200, "mm"],
+    ["eye", "فاصلهٔ کانونی عدسی چشمی", 20, 80, 5, 50, "mm"],
+    ["spacing", "فاصلهٔ دو عدسی", 120, 550, 1, 250, "mm"],
     [
       "object",
-      "Object distance",
+      "فاصلهٔ جسم",
       0,
       4,
       1,
       0,
-      ["Distant (∞)", "1 m", "2 m", "5 m", "10 m"],
+      ["بسیار دور (∞)", "۱ متر", "۲ متر", "۵ متر", "۱۰ متر"],
     ],
   ],
   presets: [
-    ["Distant focus", { objective: 200, eye: 50, spacing: 250, object: 0 }],
-    ["Near focus", { objective: 200, eye: 50, spacing: 300, object: 1 }],
+    [
+      "تنظیم برای جسم دور",
+      { objective: 200, eye: 50, spacing: 250, object: 0 },
+    ],
+    [
+      "تنظیم برای جسم نزدیک",
+      { objective: 200, eye: 50, spacing: 300, object: 1 },
+    ],
   ],
   read(p) {
     const u = objectDistances[p.object],
@@ -31,25 +38,25 @@ export const telescope = {
       exit,
       target,
       metrics: [
-        ["Objective image", image, "mm"],
-        ["Collimated spacing", target, "mm"],
-        ["Afocal gain (∞)", -p.objective / p.eye, "×"],
-        ["Final image¹", exit, "mm"],
+        ["فاصلهٔ تصویر شیئی", image, "mm"],
+        ["فاصلهٔ عدسی‌ها برای خروجی موازی", target, "mm"],
+        ["بزرگ‌نمایی زاویه‌ای (∞)", -p.objective / p.eye, "×"],
+        ["فاصلهٔ تصویر نهایی", exit, "mm"],
       ],
       cause:
-        "The objective brings parallel or diverging rays to an intermediate image. " +
+        "عدسی شیئی پرتوهای موازی یا واگرا را در یک تصویر میانی جمع می‌کند. " +
         (!Number.isFinite(exit)
-          ? "The emerging rays are parallel."
+          ? "پرتوهای خروجی موازی‌اند."
           : exit === 0
-            ? "The intermediate image lies on the eyepiece."
+            ? "تصویر میانی روی عدسی چشمی قرار دارد."
             : exit > 0
-              ? "The emerging rays meet beyond the eyepiece."
-              : "The emerging rays diverge from a virtual image.") +
-        " ¹Measured from the eyepiece.",
+              ? "پرتوهای خروجی در سوی دیگر عدسی چشمی به هم می‌رسند."
+              : "امتداد پرتوهای واگرای خروجی به تصویر مجازی می‌رسد.") +
+        " فاصلهٔ تصویر نهایی از عدسی چشمی اندازه‌گیری می‌شود.",
     };
   },
   limits:
-    "Paraxial, ideal converging thin lenses. Diagram traces an off-axis object point and clips rays at the drawing boundary. The afocal gain is the distant-object, collimated reference. Positive final image distance is downstream of the eyepiece.",
+    "عدسی‌ها نازک، همگرا و آرمانی‌اند و پرتوها زاویهٔ کوچکی با محور دارند. شکل، پرتوهای یک نقطهٔ خارج از محور را تا لبهٔ نمودار دنبال می‌کند. بزرگ‌نمایی زاویه‌ایِ مرجع برای جسم بسیار دور و پرتوهای خروجی موازی است. فاصلهٔ مثبتِ تصویر نهایی یعنی تصویر در سمت خروجی عدسی چشمی تشکیل می‌شود.",
   static: true,
   trials: [
     [
@@ -61,16 +68,16 @@ export const telescope = {
 };
 export const camera = {
   controls: [
-    ["focal", "Lens focal length", 25, 100, 5, 50, "mm"],
-    ["fnumber", "Aperture f-number", 2, 16, 0.5, 4, ""],
-    ["shutter", "Shutter duration", 1, 100, 1, 10, "ms"],
-    ["subject", "Subject distance", 0.5, 10, 0.1, 2, "m"],
-    ["focus", "Focus distance", 0.5, 10, 0.1, 2, "m"],
+    ["focal", "فاصلهٔ کانونی عدسی", 25, 100, 5, 50, "mm"],
+    ["fnumber", "عدد دیافراگم", 2, 16, 0.5, 4, ""],
+    ["shutter", "زمان باز بودن شاتر", 1, 100, 1, 10, "ms"],
+    ["subject", "فاصلهٔ سوژه", 0.5, 10, 0.1, 2, "m"],
+    ["focus", "فاصلهٔ تنظیم فوکوس", 0.5, 10, 0.1, 2, "m"],
   ],
   presets: [
-    ["Sharp subject", {}],
-    ["Defocused", { focus: 1 }],
-    ["Low light", { fnumber: 2, shutter: 40 }],
+    ["فوکوس روی سوژه", {}],
+    ["خارج از فوکوس", { focus: 1 }],
+    ["نور کم", { fnumber: 2, shutter: 40 }],
   ],
   read(p) {
     const v = thinLens(p.focal, p.subject * 1000),
@@ -92,20 +99,20 @@ export const camera = {
       near,
       far,
       metrics: [
-        ["Blur diameter", blur, "mm"],
-        ["Relative exposure", exposure, "×"],
-        ["Image plane", v, "mm"],
+        ["قطر دایرهٔ تاری", blur, "mm"],
+        ["نوردهی نسبی", exposure, "×"],
+        ["فاصلهٔ صفحهٔ تصویر", v, "mm"],
       ],
       cause:
-        "At a 0.03 mm acceptable blur circle, the modeled depth of field extends from " +
-        (near / 1000).toFixed(2) +
-        " m to " +
-        (Number.isFinite(far) ? (far / 1000).toFixed(2) + " m" : "infinity") +
-        ". Longer shutter time collects more light from this stationary scene.",
+        "اگر قطر قابل قبول دایرهٔ تاری را ۰٫۰۳ میلی‌متر بگیریم، عمق میدان از " +
+        fmt(near / 1000) +
+        " متر تا " +
+        (Number.isFinite(far) ? fmt(far / 1000) + " متر" : "بی‌نهایت") +
+        " است. با بیشتر شدن زمان باز بودن شاتر، نور بیشتری از این صحنهٔ ثابت به حسگر می‌رسد.",
     };
   },
   limits:
-    "Thin lens, monochromatic rays and a stationary subject. Exposure is relative to f/4 at 10 ms. Blur excludes diffraction, aberrations and motion. The ray inset magnifies plane separation for visibility.",
+    "عدسی نازک، پرتوها تک‌رنگ و سوژه ساکن است. مبنای مقایسهٔ نوردهی، عدد دیافراگم ۴ و زمان شاتر ۱۰ میلی‌ثانیه است. پراش، ابیراهی و حرکت در محاسبهٔ تاری منظور نمی‌شوند. فاصلهٔ بین صفحه‌ها در نمودار بزرگ‌نمایی شده تا دیده شود.",
   static: true,
   trials: [
     [{ focus: 1.5, fnumber: 4 }, { fnumber: 8 }],

@@ -1,3 +1,4 @@
+import { fmt } from "./html.mjs";
 import { tau, angularSpeed, clamp } from "./physics.mjs";
 import {
   line,
@@ -21,8 +22,8 @@ function rotor(cx, cy, angle, polarity = false) {
   let body =
     rect(cx - 97, cy - 47, 32, 94, "#ce9275") +
     rect(cx + 65, cy - 47, 32, 94, "#9cb6af") +
-    label(cx - 81, cy + 4, "N") +
-    label(cx + 81, cy + 4, "S");
+    label(cx - 81, cy + 4, "شمال") +
+    label(cx + 81, cy + 4, "جنوب");
   for (const dy of [-22, 0, 22])
     body += line(
       cx - 63,
@@ -64,29 +65,37 @@ function rotor(cx, cy, angle, polarity = false) {
 }
 export function motor(p, s, m) {
   return (
-    part("Stator and armature", rotor(165, 125, s.angle, true)) +
-    label(165, 228, "Stator · rotating armature · commutator") +
+    part("استاتور و آرمیچر", rotor(165, 125, s.angle, true)) +
+    label(165, 228, "استاتور، آرمیچر گردان و کموتاتور") +
     rect(322, 57, 156, 111, paper) +
-    label(400, 82, "Armature circuit") +
+    label(400, 82, "مدار آرمیچر") +
     path("M345 101 H362 l4 -7 7 14 7 -14 7 14 5 -7 H449 V138 H343 V110", ink) +
     line(338, 108, 352, 108, rust, 3) +
     line(341, 112, 349, 112, rust, 2) +
-    label(399, 134, "back emf") +
-    label(400, 192, "Winding current " + m.amps.toFixed(2) + " A") +
-    label(400, 218, "Field " + p.field.toFixed(2) + " T")
+    label(399, 134, "ولتاژ برگشتی") +
+    label(400, 192, "جریان سیم‌پیچ " + fmt(m.amps) + " آمپر") +
+    label(400, 218, "میدان " + fmt(p.field) + " تسلا")
   );
 }
 export function generator(p, s, m) {
+  const scale = [5, 10, 20, 40].find((limit) => limit >= m.peak) ?? 40;
   const points = Array.from({ length: 121 }, (_, i) => {
     const a = m.angle - angularSpeed(p.rpm) * 2 * (1 - i / 120);
-    return [i / 120, 0.5 + (0.5 * Math.sin(a) * m.peak) / 40];
+    return [i / 120, 0.5 + (0.5 * Math.sin(a) * m.peak) / scale];
   });
   return (
-    part("Rotating coil", rotor(122, 120, m.angle)) +
-    label(122, 215, "Coil between poles") +
-    chart(260, 62, 235, 114, points, "Voltage · ±40 V · last 2 s") +
-    circle(495, 119 - (114 * 0.5 * m.voltage) / 40, 4, rust) +
-    label(377, 39, "Open-circuit waveform")
+    part("سیم‌پیچ گردان", rotor(122, 120, m.angle)) +
+    label(122, 215, "سیم‌پیچ بین دو قطب") +
+    chart(
+      260,
+      62,
+      235,
+      114,
+      points,
+      "بازهٔ عمودی ±" + fmt(scale) + " ولت · ۲ ثانیهٔ اخیر",
+    ) +
+    circle(495, 119 - (114 * 0.5 * m.voltage) / scale, 4, rust) +
+    label(377, 39, "شکل موج مدار باز")
   );
 }
 export function transformer(p, s, m) {
@@ -119,21 +128,21 @@ export function transformer(p, s, m) {
   };
   return (
     d +
-    part("Primary winding", winding(135, p.primary, rust)) +
-    part("Secondary winding", winding(388, p.secondary, blue)) +
+    part("سیم‌پیچ اولیه", winding(135, p.primary, rust)) +
+    part("سیم‌پیچ ثانویه", winding(388, p.secondary, blue)) +
     path("M117 77 H72 V164 H117", rust) +
     path("M406 77 H459 V97 l-5 5 10 8 -10 8 10 8 -5 5 V164 H406", blue) +
     circle(72, 119, 14, paper) +
     label(72, 124, "~") +
     circle(259 + 60 * Math.sin(m.phase), 61, 5, gold) +
-    label(264, 113, "Shared core") +
+    label(264, 113, "هستهٔ مشترک") +
     label(
       264,
       137,
-      Math.cos(m.phase) >= 0 ? "Flux increasing" : "Flux decreasing",
+      Math.cos(m.phase) >= 0 ? "شار رو به افزایش" : "شار رو به کاهش",
     ) +
-    label(135, 220, "Primary · " + p.primary + " turns") +
-    label(388, 220, "Secondary · " + p.secondary + " turns")
+    label(135, 220, "اولیه · " + fmt(p.primary) + " دور") +
+    label(388, 220, "ثانویه · " + fmt(p.secondary) + " دور")
   );
 }
 export function transistor(p, s, m) {
@@ -156,7 +165,7 @@ export function transistor(p, s, m) {
     point = map(m.vce, m.amps);
   return (
     part(
-      "Base and collector circuit",
+      "مدار بیس و کلکتور",
       path(
         "M119 47 V61 l-5 4 10 8 -10 8 10 8 -5 4 V106 L92 125 M92 140 L119 157 V182 M48 131 H86 M88 111 V153",
         ink,
@@ -165,15 +174,15 @@ export function transistor(p, s, m) {
       ) +
         circle(91, 131, 32, "none") +
         label(120, 37, "+ Vcc") +
-        label(56, 119, "Base") +
-        label(130, 119, "Collector", "start") +
-        label(119, 204, "Emitter"),
+        label(56, 119, "بیس") +
+        label(149, 119, "کلکتور") +
+        label(119, 204, "امیتر"),
     ) +
     curves +
     line(...lo, ...hi, rust, 2) +
     circle(...point, 5, ink) +
-    label(365, 213, "Collector–emitter voltage (V)") +
-    label(364, 30, "Collector current vs voltage") +
-    label(365, 238, "Orange · load line     Dot · operating point")
+    label(365, 213, "ولتاژ کلکتور–امیتر (ولت)") +
+    label(364, 30, "جریان کلکتور برحسب ولتاژ") +
+    label(365, 238, "نارنجی · خط بار     نقطه · نقطهٔ کار")
   );
 }

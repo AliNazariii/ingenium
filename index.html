@@ -1,24 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#183c32" />
     <meta
       name="description"
-      content="Explore the mechanisms behind human inventions through hands-on simulations, guided experiments and illustrated museum exhibits."
+      content="موزهٔ تعاملی اختراع‌های بشر؛ از چرخ‌دنده تا تلگراف، سازوکار هر اختراع را با تغییر دادن و آزمایش کردن کشف کنید."
     />
-    <title>Ingenium — Museum of Human Invention</title>
+    <title>اینجینیوم | موزهٔ تعاملی اختراع‌ها</title>
+    <link
+      rel="preload"
+      href="./public/fonts/vazirmatn.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="icon" href="./public/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">رفتن به محتوای اصلی</a>
     <div id="shell"></div>
     <main id="main" tabindex="-1"></main>
-    <footer>
-      <span>Ingenium</span> An interactive museum of human invention
-    </footer>
+    <footer><span>اینجینیوم</span> موزهٔ تعاملی اختراع‌های بشر</footer>
     <script type="module" src="./src/app.mjs"></script>
   </body>
 </html>

@@ -1,5 +1,3 @@
-// Each experiment is a complete investigation. Phrasing of observations leaves
-// room for learners to compare the actual readout with their own prediction.
 const source = (title, url) => ({ title, url });
 const experiment = (question, prediction, action, observe, why) => ({
   question,
@@ -10,139 +8,138 @@ const experiment = (question, prediction, action, observe, why) => ({
 });
 
 const pendulums = source(
-  "OpenStax · Pendulums",
+  "اوپن‌استکس | آونگ‌ها",
   "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums",
 );
 const induction = source(
-  "OpenStax · Electric generators and back emf",
+  "اوپن‌استکس | مولدهای الکتریکی و نیروی محرکهٔ القاییِ مخالف",
   "https://openstax.org/books/university-physics-volume-2/pages/13-6-electric-generators-and-back-emf",
 );
 const lenses = source(
-  "OpenStax · Thin lenses",
+  "اوپن‌استکس | عدسی‌های نازک",
   "https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses",
 );
 const beamEngine = source(
-  "Science Museum Group · Cabinet steam engine",
+  "مجموعهٔ موزه‌های علوم بریتانیا | نمونهٔ رومیزی ماشین بخار تیرک‌دار",
   "https://collection.sciencemuseumgroup.org.uk/objects/co50983/model-of-beam-engine-cabinet-steam-engine",
 );
 
 export const education = {
   gears: {
     intro:
-      "Follow one tooth through a mesh. The contact sets both wheels’ speeds, even when their diameters differ.",
+      "یک دندانه را در محل درگیری دو چرخ دنبال کنید. حتی اگر قطر چرخ‌ها متفاوت باشد، تعداد دندانه‌هایی که در هر ثانیه از این نقطه می‌گذرند برای هر دو یکسان است.",
     equation: "ω₂ / ω₁ = −N₁ / N₂     |τ₂ / τ₁| = N₂ / N₁",
     science:
-      "Each tooth on one wheel advances the other by one tooth. A 40-tooth wheel therefore turns half a revolution when a 20-tooth driver turns once. An external mesh reverses direction. In a lossless train the slower shaft can deliver more torque at the same mechanical power.",
+      "هر دندانهٔ چرخ محرک، چرخ مقابل را یک دندانه پیش می‌برد. پس وقتی محرک ۲۰ دندانه یک دور کامل می‌زند، چرخ ۴۰ دندانه نیم‌دور می‌زند. جهت دوران در هر درگیری بیرونی معکوس می‌شود. در مجموعهٔ بی‌اتلاف، توان مکانیکی دو محور برابر است و محور کندتر می‌تواند گشتاور بیشتری منتقل کند.",
     experiments: [
       experiment(
-        "What does a larger output gear buy you?",
-        "Predict the change in speed and torque if you double the driven wheel’s teeth.",
-        "Use a simple pair. Keep the driver and its speed fixed. Double the output tooth count within the available range.",
-        "Read the output speed and torque. Check the direction of rotation against the driver.",
-        "Twice as many output teeth take twice as long to pass the contact. Ideal output speed halves and the torque magnitude doubles.",
+        "چرخ‌دندهٔ خروجیِ بزرگ‌تر چه تغییری ایجاد می‌کند؟",
+        "اگر تعداد دندانه‌های چرخ خروجی را دو برابر کنید، سرعت و گشتاور خروجی چه تغییری می‌کنند؟",
+        "یک جفت چرخ‌دنده انتخاب کنید. چرخ محرک و سرعت آن را ثابت بگذارید و تعداد دندانه‌های چرخ خروجی را دو برابر کنید.",
+        "سرعت و گشتاور خروجی را در دو حالت بخوانید. جهت گردش خروجی را هم با محرک مقایسه کنید.",
+        "حالا باید دو برابرِ قبل دندانه از محل تماس بگذرد تا چرخ خروجی یک دور بزند. در مدل بی‌اتلاف، سرعت خروجی نصف و گشتاور آن دو برابر می‌شود.",
       ),
       experiment(
-        "Can an extra wheel reverse the output without changing its speed?",
-        "Predict which output measurement an idler will change.",
-        "Compare a simple pair with the same end gears and one intermediate idler.",
-        "Trace the direction at each mesh. Compare the output speed magnitudes.",
-        "The idler reverses the direction a second time. Its tooth count cancels from the overall speed ratio. A compound shaft can change that ratio because two different wheels share its speed.",
+        "آیا یک چرخ واسطه می‌تواند فقط جهت خروجی را عوض کند؟",
+        "پیش‌بینی کنید افزودن چرخ واسطه کدام ویژگی خروجی را تغییر می‌دهد.",
+        "ابتدا یک جفت ساده را ببینید. سپس با همان چرخ‌های ورودی و خروجی، یک چرخ واسطه بین آن‌ها قرار دهید.",
+        "جهت دوران را در هر محل درگیری دنبال کنید. اندازهٔ سرعت خروجی را در دو حالت مقایسه کنید.",
+        "چرخ واسطه جهت دوران را یک بار دیگر معکوس می‌کند. تعداد دندانه‌های واسطه از نسبت نهایی حذف می‌شود. در آرایش مرکب، دو چرخ با تعداد دندانهٔ متفاوت روی یک محور می‌چرخند و می‌توانند نسبت نهایی را تغییر دهند.",
       ),
     ],
     sources: [
-      source("Bartosz Ciechanowski · Gears", "https://ciechanow.ski/gears/"),
+      source("بارتوش چیخانوفسکی | چرخ‌دنده‌ها", "https://ciechanow.ski/gears/"),
     ],
   },
   steam: {
     intro:
-      "A valve admits steam to alternating sides of a piston. Follow the connecting rod as the straight stroke turns the crank.",
-    equation:
-      "F = Δp A     W = ∫ F dx     P = W per revolution × revolutions per second",
+      "شیر، بخار را یک‌درمیان به دو سوی پیستون می‌فرستد. شاتون را دنبال کنید و ببینید حرکت رفت‌وبرگشتی پیستون چگونه میل‌لنگ را می‌چرخاند.",
+    equation: "F = Δp A     W = ∫ F dx     P = Wrev × rpm / 60",
     science:
-      "Steam pressure acts over piston area. Piston force can do shaft work while its point of application moves. A double-acting cylinder uses both strokes. Cutoff ends admission partway through a stroke. This classroom calculation prescribes shaft speed, so available power and load can be compared at the same speed.",
+      "اختلاف فشار در دو سوی پیستون، روی سطح آن نیرو ایجاد می‌کند. این نیرو در طول جابه‌جایی پیستون کار انجام می‌دهد. در سیلندر دوطرفه، هم رفت و هم برگشت می‌توانند کار تولید کنند. «قطع ورودی» نقطه‌ای از کورس است که ورود بخار تازه پایان می‌یابد. در این مدل سرعت محور را شما تعیین می‌کنید تا توان حاصل و توان موردنیاز بار را در سرعت یکسان بسنجید.",
     experiments: [
       experiment(
-        "What happens to work when modeled pressure rises?",
-        "At fixed geometry and timing, predict whether more pressure changes the travel of the piston or the work it can do.",
-        "Keep the speed, load and cutoff fixed. Raise the pressure setting.",
-        "Compare the work or power reading, then follow the piston to both ends of its stroke.",
-        "Increasing pressure difference increases piston force. The crank geometry fixes stroke length, so the piston can do more work over the same travel.",
+        "با افزایش اختلاف فشار، کار هر دور چه تغییری می‌کند؟",
+        "اگر هندسه و زمان‌بندی ثابت بمانند، با افزایش فشار، مسافت حرکت پیستون و کار آن هرکدام چه تغییری می‌کنند؟",
+        "سرعت، بار و نقطهٔ قطع ورودی را ثابت نگه دارید. اختلاف فشار را افزایش دهید.",
+        "کار یا توان را در دو حالت مقایسه کنید و موقعیت پیستون را در دو انتهای کورس ببینید.",
+        "افزایش اختلاف فشار، نیروی پیستون را بیشتر می‌کند. اندازهٔ میل‌لنگ طول کورس را تعیین می‌کند، پس پیستون در همان مسافت، کار بیشتری انجام می‌دهد.",
       ),
       experiment(
-        "Does later cutoff change the available work?",
-        "Predict whether keeping admission open for more of a stroke increases or decreases the work.",
-        "Keep pressure and speed fixed. Compare an early cutoff with a late one.",
-        "Check how long admission lasts and compare the available work or power per cycle.",
-        "Later cutoff extends the part of the stroke supplied at admission pressure. A full steam consumption or efficiency estimate would also need a thermodynamic model of expansion and exhaust.",
+        "اگر ورودی بخار دیرتر بسته شود، کار هر دور چه تغییری می‌کند؟",
+        "پیش‌بینی کنید باز ماندن ورودی در بخش طولانی‌تری از کورس، کار را بیشتر می‌کند یا کمتر.",
+        "فشار و سرعت را ثابت بگذارید. یک بار ورودی را زود و یک بار دیر قطع کنید.",
+        "ببینید شیر در چه بخشی از حرکت پیستون باز است. کار هر دور یا توان را در دو حالت مقایسه کنید.",
+        "با قطع دیرتر، پیستون مسافت بیشتری را زیر فشار ورودی طی می‌کند. برای محاسبهٔ مصرف بخار و بازده واقعی باید انبساط و تخلیهٔ بخار نیز مدل شوند.",
       ),
     ],
     sources: [
       beamEngine,
       source(
-        "OpenStax · Work by gas in a cylinder",
+        "اوپن‌استکس | کارِ گاز در سیلندر",
         "https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy",
       ),
       source(
-        "Science Museum Group · Buss governor and variable cutoff",
+        "مجموعهٔ موزه‌های علوم بریتانیا | تنظیم‌کنندهٔ بوس و زمان قطع بخار",
         "https://collection.sciencemuseumgroup.org.uk/objects/co51300/buss-governor",
       ),
     ],
   },
   clock: {
     intro:
-      "A descending weight powers the wheels. Each swing lets the escapement release a measured step towards the next minute.",
-    equation: "T ≈ 2π√(L/g)     time between beats ≈ T/2     E = mgh",
+      "وزنه در حال پایین آمدن، چرخ‌ها را به حرکت درمی‌آورد. سازوکار فرار با هر نوسان آونگ، یک گام به چرخ‌ها اجازهٔ حرکت می‌دهد.",
+    equation: "T ≈ 2π√(L/g)     Δtbeat ≈ T/2     E = mgh",
     science:
-      "The gear train transfers energy from a falling weight. The escapement meters its release in time with the pendulum. One full pendulum period spans two beats. The hands count released beats, so a change in beat duration changes the clock’s rate.",
+      "چرخ‌دنده‌ها انرژی وزنهٔ در حال سقوط را منتقل می‌کنند. سازوکار فرار با هر نیم‌نوسان آونگ یک دندانه را آزاد می‌کند. بنابراین در هر دورهٔ کامل آونگ دو ضربه ثبت می‌شود. عقربه‌ها تعداد این ضربه‌ها را می‌شمارند و هر تغییری در فاصلهٔ زمانی آن‌ها، آهنگ کار ساعت را تغییر می‌دهد.",
     experiments: [
       experiment(
-        "Will a longer pendulum make the clock gain or lose time?",
-        "Predict which way the indicated time will drift when you lengthen the pendulum.",
-        "Keep the other settings fixed and increase the pendulum length.",
-        "Compare the beat intervals and how quickly the hands advance over equal elapsed times.",
-        "A longer pendulum takes more time to complete a swing. With the same gearing, fewer beats advance the hands in each real minute.",
+        "آونگ بلندتر باعث می‌شود ساعت جلو بیفتد یا عقب بماند؟",
+        "اگر آونگ را بلندتر کنید، زمان نشان‌داده‌شده نسبت به زمان واقعی چه تغییری می‌کند؟",
+        "بقیهٔ تنظیم‌ها را ثابت بگذارید و طول آونگ را افزایش دهید.",
+        "فاصلهٔ زمانی بین ضربه‌ها را بخوانید. ببینید عقربه‌ها در مدت یکسان چه‌قدر جلو می‌روند.",
+        "آونگ بلندتر برای طی کردن یک نوسان زمان بیشتری می‌خواهد. با همان چرخ‌دنده‌ها، در هر دقیقهٔ واقعی ضربه‌های کمتری ثبت می‌شود و ساعت عقب می‌ماند.",
       ),
       experiment(
-        "Can winding the weight higher speed up the clock?",
-        "Predict which changes when you raise the weight: its energy reserve, beat interval, or both.",
-        "Keep the pendulum length fixed and compare two starting weight heights.",
-        "Compare the available energy and the interval between ticks.",
-        "The available gravitational energy rises with height. The escapement still times each release from the same pendulum, separating the energy source from the regulator.",
+        "آیا بالا بردن وزنه، ساعت را تندتر می‌کند؟",
+        "پیش‌بینی کنید بالا بردن وزنه چه اثری بر انرژی ذخیره‌شده و فاصلهٔ زمانی ضربه‌ها می‌گذارد.",
+        "طول آونگ را ثابت نگه دارید. دو ارتفاع اولیهٔ متفاوت برای وزنه انتخاب کنید.",
+        "انرژی باقی‌ماندهٔ وزنه و زمان بین ضربه‌ها را در دو حالت مقایسه کنید.",
+        "وزنه در ارتفاع بیشتر، انرژی پتانسیل گرانشی بیشتری دارد. طول آونگ همان است، پس سازوکار فرار همچنان دندانه‌ها را با همان آهنگ آزاد می‌کند.",
       ),
     ],
     sources: [
       pendulums,
       source(
-        "Science Museum Group · Coster’s early pendulum clock",
+        "مجموعهٔ موزه‌های علوم بریتانیا | ساعت آونگی اولیهٔ سالومون کوستر",
         "https://collection.sciencemuseumgroup.org.uk/objects/co1031/early-pendulum-clock-by-salomon-coster-c-1657",
       ),
     ],
   },
   motor: {
     intro:
-      "A current-carrying rotor turns in a magnetic field. The commutator reverses the winding connection each half-turn to sustain rotation.",
+      "جریان در سیم‌پیچِ روتور و میدان مغناطیسیِ استاتور گشتاور ایجاد می‌کنند. کموتاتور در هر نیم‌دور اتصال سیم‌پیچ را معکوس می‌کند تا گشتاور در جهت دوران بماند.",
     equation: "V = IR + kₑω     τ = kₜI",
     science:
-      "Rotation generates a back emf that opposes the supply. The remaining voltage drives current through the winding resistance. The average torque is proportional to current for a fixed field. At a slower speed the back emf is smaller, so more current is available to supply torque.",
+      "دوران روتور ولتاژی القا می‌کند که با ولتاژ منبع مخالفت می‌کند. اختلاف این دو ولتاژ، جریان سیم‌پیچ را تعیین می‌کند. در میدان ثابت، گشتاور متوسط با جریان متناسب است. وقتی روتور کند می‌شود، ولتاژ القایی کاهش می‌یابد و در نتیجه جریان و گشتاور می‌توانند افزایش یابند.",
     experiments: [
       experiment(
-        "What does more supply voltage do to shaft speed?",
-        "Predict the steady speed reached at a higher voltage with the same load.",
-        "Hold load and motor properties fixed. Compare two supply voltages and allow each run to settle.",
-        "Compare steady shaft speed and any change in current.",
-        "A higher supply can balance a larger back emf at the same required torque. More back emf corresponds to a faster rotor.",
+        "ولتاژ بیشتر، سرعت محور را چه‌قدر تغییر می‌دهد؟",
+        "پیش‌بینی کنید با بار ثابت، موتور در ولتاژ بیشتر به چه سرعتی می‌رسد.",
+        "بار و مشخصات موتور را ثابت بگذارید. دو ولتاژ را امتحان کنید و در هر نوبت صبر کنید تا سرعت پایدار شود.",
+        "سرعت پایدار محور و جریان سیم‌پیچ را در دو حالت مقایسه کنید.",
+        "ولتاژ بالاتر اجازه می‌دهد ولتاژ القاییِ مخالف بزرگ‌تر شود و موتور همچنان گشتاور لازم را تأمین کند. ولتاژ القایی بزرگ‌تر در میدان ثابت به معنای دوران سریع‌تر است.",
       ),
       experiment(
-        "How does the motor respond to a heavier load?",
-        "Predict changes in speed and current before increasing the load.",
-        "Start at a moderate voltage. Increase the opposing load in small steps.",
-        "Read speed and current together after the initial change and once the speed settles.",
-        "A heavier load needs more torque. A slower rotor produces less back emf, allowing more winding current and thus more torque.",
+        "موتور زیر بار سنگین‌تر چگونه واکنش نشان می‌دهد؟",
+        "پیش از افزایش بار، جهت تغییر سرعت و جریان را پیش‌بینی کنید.",
+        "یک ولتاژ میانه انتخاب کنید و گشتاور بار را کم‌کم افزایش دهید.",
+        "هم بلافاصله پس از تغییر بار و هم پس از پایدار شدن سرعت، جریان و سرعت را کنار هم بخوانید.",
+        "بار سنگین‌تر به گشتاور بیشتری نیاز دارد. با کند شدن روتور، ولتاژ القاییِ مخالف کاهش می‌یابد و جریان بیشتری می‌گذرد. این جریان، گشتاور موتور را افزایش می‌دهد.",
       ),
     ],
     sources: [
       source(
-        "MIT OpenCourseWare · DC motor equations",
+        "درس‌های آزاد ام‌آی‌تی | معادلات موتور جریان مستقیم",
         "https://ocw.mit.edu/courses/2-04a-systems-and-controls-spring-2013/4ffff321ba1041bd4f76233f5adaf614_MIT2_04AS13_Lecture9.pdf",
       ),
       induction,
@@ -150,331 +147,334 @@ export const education = {
   },
   generator: {
     intro:
-      "Turn a coil between magnetic poles and watch the induced voltage reverse every half-turn.",
+      "یک سیم‌پیچ را میان دو قطب مغناطیسی بچرخانید و ببینید ولتاژ القایی در هر نیم‌دور چگونه تغییر علامت می‌دهد.",
     equation: "Φ = BA cos θ     ε = −N dΦ/dt = NBAω sin θ",
     science:
-      "Flux measures how much of a magnetic field crosses the coil. Voltage depends on how quickly the flux changes. Flux is greatest when the coil’s normal points along the field, yet the voltage is zero at that instant. A quarter-turn later the flux crosses zero at its fastest rate.",
+      "شار مغناطیسی نشان می‌دهد چه مقدار میدان از سطح حلقه می‌گذرد. ولتاژ به آهنگ تغییر شار بستگی دارد. وقتی راستای عمود بر حلقه با میدان هم‌جهت است، شار بیشینه است اما در همان لحظه تغییر نمی‌کند و ولتاژ صفر است. یک‌چهارم دور بعد، شار با بیشترین آهنگ از صفر می‌گذرد.",
     experiments: [
       experiment(
-        "What changes when the coil turns twice as fast?",
-        "Predict the peak voltage and the time between peaks.",
-        "Keep coil and field settings fixed. Double the rotation speed.",
-        "Compare peak voltage and the time needed to complete one electrical cycle.",
-        "The same flux change now takes half the time. Peak voltage and frequency double, while the period halves.",
+        "اگر سیم‌پیچ دو برابر سریع‌تر بچرخد چه می‌شود؟",
+        "بیشینهٔ ولتاژ و فاصلهٔ زمانی میان دو قلهٔ متوالی را پیش‌بینی کنید.",
+        "سیم‌پیچ و میدان را ثابت بگذارید و سرعت دوران را دو برابر کنید.",
+        "بیشینهٔ ولتاژ و مدت یک چرخهٔ الکتریکی را در دو حالت مقایسه کنید.",
+        "همان تغییر شار در نصف زمان رخ می‌دهد. بیشینهٔ ولتاژ و بسامد دو برابر می‌شوند و دوره به نصف می‌رسد.",
       ),
       experiment(
-        "Can you increase the induced voltage without adding cycles?",
-        "Predict what happens to waveform height and frequency if the coil has more turns.",
-        "Hold rotation speed fixed and increase the number of turns.",
-        "Compare peak voltage and count cycles over equal intervals.",
-        "Series-connected turns add their induced voltages. All the turns rotate together, so the cycle frequency stays the same.",
+        "چگونه می‌توان ولتاژ را بالا برد و بسامد را ثابت نگه داشت؟",
+        "پیش‌بینی کنید با افزایش تعداد دور سیم‌پیچ، ارتفاع و بسامد موج چه تغییری می‌کنند.",
+        "سرعت دوران را ثابت نگه دارید و تعداد دور سیم‌پیچ را افزایش دهید.",
+        "بیشینهٔ ولتاژ را بخوانید و تعداد چرخه‌ها را در دو بازهٔ زمانی یکسان بشمارید.",
+        "ولتاژ القایی حلقه‌هایی که به‌صورت سری متصل‌اند با هم جمع می‌شود. همهٔ حلقه‌ها با هم می‌چرخند، پس بسامد تغییر نمی‌کند.",
       ),
     ],
     sources: [
       induction,
       source(
-        "OpenStax · Faraday’s law",
+        "اوپن‌استکس | قانون فارادی",
         "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
       ),
     ],
   },
   transformer: {
     intro:
-      "Two windings share a changing magnetic flux. Alter their turn counts to set the voltage delivered to a load.",
+      "از دو سیم‌پیچ، شار مغناطیسیِ متغیر یکسانی می‌گذرد. تعداد دورها را تغییر دهید تا ببینید چه ولتاژی به بار می‌رسد.",
     equation: "Vₛ / Vₚ = Nₛ / Nₚ     VₚIₚ = VₛIₛ",
     science:
-      "In an ideal transformer every turn links the same changing flux. Each turn develops the same induced voltage, so the winding with more turns develops a larger voltage. For a resistive load, input and output real powers match in this lossless model. Real windings and cores dissipate energy.",
+      "در ترانسفورماتور ایده‌آل، هر دور سیم‌پیچ همان شار متغیر را دربر می‌گیرد و ولتاژ القایی هر دور یکسان است. بنابراین سیم‌پیچی که دورهای بیشتری دارد، ولتاژ بیشتری می‌دهد. در این مدل بی‌اتلاف با بار مقاومتی، توان ورودی و خروجی برابرند. در دستگاه واقعی، بخشی از انرژی در سیم‌ها و هسته تلف می‌شود.",
     experiments: [
       experiment(
-        "How many turns give twice the voltage?",
-        "Choose a secondary turn count that should double the primary voltage.",
-        "Keep primary voltage fixed. Set the secondary to twice the primary turns, or use two allowed counts with the same ratio.",
-        "Compare the secondary-to-primary voltage ratio with the turn ratio.",
-        "Two secondary turns link twice the changing flux of one primary turn. With a 2:1 turn ratio the secondary voltage doubles.",
+        "برای دو برابر کردن ولتاژ، ثانویه به چند دور نیاز دارد؟",
+        "تعداد دوری برای سیم‌پیچ ثانویه انتخاب کنید که به گمانتان دو برابر ولتاژ اولیه را بدهد.",
+        "ولتاژ اولیه را ثابت نگه دارید. تعداد دور ثانویه را دو برابر اولیه قرار دهید.",
+        "نسبت ولتاژ ثانویه به اولیه را با نسبت تعداد دورها مقایسه کنید.",
+        "دو دور سیم‌پیچ دو برابر یک دور ولتاژ القا می‌کنند. اگر ثانویه دو برابر اولیه دور داشته باشد، ولتاژ آن هم دو برابر است.",
       ),
       experiment(
-        "Does winding the same ratio twice change the voltage?",
-        "Predict whether doubling both winding counts affects the output voltage.",
-        "Start with small counts. Double both while keeping their ratio and primary voltage fixed.",
-        "Compare secondary voltage at both settings.",
-        "The ideal ratio depends on relative turns. Core flux, magnetizing current and winding losses would matter in a real device.",
+        "اگر دور هر دو سیم‌پیچ را دو برابر کنید، ولتاژ تغییر می‌کند؟",
+        "پیش‌بینی کنید افزایش یکسانِ نسبی در تعداد دورهای اولیه و ثانویه چه اثری بر خروجی می‌گذارد.",
+        "با تعداد دور کم شروع کنید و تعداد دور هر دو سیم‌پیچ را دو برابر کنید. ولتاژ اولیه را ثابت بگذارید.",
+        "ولتاژ ثانویه را پیش و پس از تغییر بخوانید.",
+        "در مدل ایده‌آل نسبت تعداد دورها تعیین‌کننده است و این نسبت عوض نشده است. در دستگاه واقعی شار هسته، جریان مغناطیس‌کننده و اتلاف سیم‌پیچ نیز اهمیت دارند.",
       ),
     ],
     sources: [
       source(
-        "OpenStax · Transformers",
+        "اوپن‌استکس | ترانسفورماتورها",
         "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers",
       ),
     ],
   },
   hydraulic: {
     intro:
-      "One piston presses on a trapped liquid. Compare the force and travel at the other end of the press.",
+      "یک پیستون به مایع محبوس فشار می‌آورد. نیرو و جابه‌جاییِ پیستون دیگر را در آن سوی پرس بسنجید.",
     equation: "Δp = F₁/A₁     F₂ = Δp A₂     A₁x₁ = A₂x₂",
     science:
-      "An applied pressure change reaches both pistons when height differences and losses are negligible. The larger piston converts that same pressure into a greater force. Both pistons displace the same volume of liquid, connecting the gain in force to a shorter distance moved.",
+      "وقتی اختلاف ارتفاع و اتلاف‌ها ناچیز باشند، تغییر فشار به هر دو پیستون منتقل می‌شود. همین فشار روی پیستون بزرگ‌تر نیروی بیشتری ایجاد می‌کند. دو پیستون حجم مساوی‌ای از مایع را جابه‌جا می‌کنند، پس پیستونی که نیروی بیشتری می‌دهد مسافت کمتری طی می‌کند.",
     experiments: [
       experiment(
-        "Can one piston double the force without extra work?",
-        "Predict the output force and travel if the output piston area doubles.",
-        "Keep the input area, force and stroke fixed. Double the output area.",
-        "Compare output force and distance. Multiply them to compare work.",
-        "Twice the output area gives twice the force. The same displaced volume then moves that piston half as far.",
+        "چگونه می‌توان بدون کارِ بیشتر، نیرو را دو برابر کرد؟",
+        "پیش‌بینی کنید اگر مساحت پیستون خروجی دو برابر شود، نیرو و مسافت حرکتش چه تغییری می‌کنند.",
+        "مساحت پیستون ورودی، نیرو و کورس آن را ثابت بگذارید. مساحت پیستون خروجی را دو برابر کنید.",
+        "نیرو و جابه‌جایی خروجی را در هر حالت بخوانید و حاصل‌ضرب آن‌ها را که برابر کار است مقایسه کنید.",
+        "با دو برابر شدن مساحت خروجی، نیرو دو برابر می‌شود. همان حجم مایع اکنون پیستون بزرگ‌تر را نصف مسافت قبلی جابه‌جا می‌کند.",
       ),
       experiment(
-        "Does a longer input stroke create more pressure?",
-        "Predict which output changes when the input stroke increases at constant force.",
-        "Keep the areas and applied force fixed. Increase the input stroke.",
-        "Compare pressure, output force and output travel.",
-        "A longer stroke displaces more fluid at the same pressure. The output moves farther while its force stays constant.",
+        "آیا کورسِ بلندترِ پیستون ورودی فشار بیشتری ایجاد می‌کند؟",
+        "در نیروی ورودی ثابت، پیش‌بینی کنید افزایش کورس ورودی کدام کمیت خروجی را تغییر می‌دهد.",
+        "مساحت‌ها و نیروی واردشده را ثابت بگذارید و کورس ورودی را افزایش دهید.",
+        "فشار، نیروی خروجی و مسافت حرکت خروجی را مقایسه کنید.",
+        "پیستون با کورس بلندتر، در همان فشار حجم بیشتری از مایع را جابه‌جا می‌کند. پیستون خروجی مسافت بیشتری می‌پیماید و نیروی آن ثابت می‌ماند.",
       ),
     ],
     sources: [
       source(
-        "OpenStax · Pascal’s principle and hydraulics",
+        "اوپن‌استکس | اصل پاسکال و هیدرولیک",
         "https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics",
       ),
     ],
   },
   bicycle: {
     intro:
-      "Follow a tooth on the chainring. Count how many turns the rear wheel makes for each turn of the pedals.",
-    equation:
-      "wheel rpm = cadence × Nfront / Nrear     v = πD × wheel rpm / 60",
+      "یک دندانه از طبقِ جلو را دنبال کنید. به‌ازای هر دور کامل رکاب، چرخ عقب چند دور می‌زند؟",
+    equation: "nwheel = ncadence × Nfront / Nrear     v = πD × nwheel / 60",
     science:
-      "Each crank revolution advances the chain by one front chainring circumference. The rear sprocket turns once for every rear sprocket’s worth of chain travel. With the rear wheel engaged and rolling without slip, its circumference converts revolutions into distance.",
+      "با هر دور رکاب، به‌اندازهٔ محیط طبقِ جلو زنجیر کشیده می‌شود. هر بار که به‌اندازهٔ محیط چرخ‌زنجیر عقب، زنجیر از روی آن عبور کند، محور عقب یک دور می‌زند. وقتی چرخ عقب درگیر باشد و روی زمین نلغزد، محیط چرخ مشخص می‌کند این دوران دوچرخه را چه‌قدر پیش می‌برد.",
     experiments: [
       experiment(
-        "Which rear sprocket makes climbing easier?",
-        "Predict how a larger rear sprocket changes wheel speed and wheel torque at the same cadence and crank torque.",
-        "Hold cadence, wheel size and front tooth count fixed. Increase the rear tooth count.",
-        "Compare wheel turns for each pedal turn and the speed readout.",
-        "The larger rear sprocket needs more chain travel per revolution. The wheel turns more slowly and receives more torque from the same crank torque.",
+        "کدام چرخ‌زنجیر عقب، بالا رفتن از سربالایی را آسان‌تر می‌کند؟",
+        "اگر آهنگ رکاب‌زدن و گشتاور رکاب ثابت بمانند، چرخ‌زنجیر عقبِ بزرگ‌تر با سرعت و گشتاور چرخ چه می‌کند؟",
+        "آهنگ رکاب‌زدن، اندازهٔ چرخ و تعداد دندانه‌های طبق جلو را ثابت بگذارید. تعداد دندانه‌های چرخ‌زنجیر عقب را افزایش دهید.",
+        "تعداد دور چرخ به‌ازای هر دور رکاب و سرعت حرکت دوچرخه را مقایسه کنید.",
+        "چرخ‌زنجیر عقب بزرگ‌تر برای هر دور به زنجیر بیشتری نیاز دارد. چرخ عقب کندتر می‌چرخد و با همان گشتاور رکاب، گشتاور بیشتری دریافت می‌کند.",
       ),
       experiment(
-        "Can cadence double road speed in the same gear?",
-        "Predict the new speed if your feet turn twice as fast.",
-        "Hold both sprockets and the wheel size fixed. Double a low starting cadence.",
-        "Compare the ratio and the predicted road speed.",
-        "Gearing fixes distance per crank revolution. Doubling the number of crank revolutions per minute doubles the no-slip road speed.",
+        "آیا در یک دنده می‌توان فقط با دو برابر کردن آهنگ رکاب، سرعت را دو برابر کرد؟",
+        "پیش‌بینی کنید اگر در هر دقیقه دو برابر رکاب بزنید، سرعت حرکت چه‌قدر می‌شود.",
+        "چرخ‌زنجیرهای جلو و عقب و اندازهٔ چرخ را ثابت بگذارید. از آهنگ رکاب پایین شروع کنید و آن را دو برابر کنید.",
+        "نسبت دنده و سرعت حرکت پیش‌بینی‌شده را در دو حالت بخوانید.",
+        "نسبت دنده، مسافت طی‌شده در هر دور رکاب را ثابت نگه می‌دارد. دو برابر کردن تعداد دور رکاب در هر دقیقه، سرعت حرکتِ بدون لغزش را دو برابر می‌کند.",
       ),
     ],
     sources: [
       source(
-        "Exploratorium · History of drives and gears",
+        "اکسپلوراتوریوم | تاریخچهٔ دنده و انتقال نیرو در دوچرخه",
         "https://annex.exploratorium.edu/cycling/gears1.html",
       ),
       source(
-        "West Virginia University · Bicycle drivetrain",
+        "دانشگاه ویرجینیای غربی | سامانهٔ انتقال نیروی دوچرخه",
         "https://sciencebehindthesport.wvu.edu/cycling/drivetrain",
       ),
     ],
   },
   pendulum: {
     intro:
-      "Release a suspended bob. Compare its computed swing with the short-swing prediction as you vary gravity, length and amplitude.",
-    equation: "θ̈ + bθ̇ + (g/L) sin θ = 0     Tsmall = 2π√(L/g)",
+      "گلولهٔ آونگ را رها کنید. با تغییر طول، گرانش و زاویهٔ رهاسازی، حرکت محاسبه‌شده را با پیش‌بینی تقریبِ زاویهٔ کوچک مقایسه کنید.",
+    equation: "θ̈ + bθ̇ + (g/L) sin θ = 0     T₀ = 2π√(L/g)",
     science:
-      "Gravity pulls the bob towards the lowest point of its arc. At small angles in radians, sin θ is almost equal to θ. At larger angles gravity provides less restoring acceleration than that linear approximation predicts. Here b is damping per unit rotational inertia, in inverse seconds.",
+      "گرانش گلوله را به‌سوی پایین‌ترین نقطهٔ مسیر می‌کشد. برای زاویه‌های کوچک برحسب رادیان، سینوس زاویه تقریباً با خود زاویه برابر است. در زاویه‌های بزرگ، شتاب بازگرداننده از پیش‌بینی خطی کوچک‌تر است. در این معادله، ضریب میراییِ زاویه‌ای بر ممان اینرسی تقسیم شده و یکای آن معکوس ثانیه است.",
     experiments: [
       experiment(
-        "How far can you trust the small-angle period?",
-        "Predict which release angle will show the larger gap between the model and the small-angle prediction.",
-        "Set damping to zero. Compare a release near zero with a large release angle at the same length and gravity.",
-        "Compare the measured or computed period with the small-angle period for both runs.",
-        "At a large angle, sin θ falls further below θ. The pendulum takes longer to complete a cycle than the linear estimate predicts.",
+        "تقریب زاویهٔ کوچک تا کجا معتبر می‌ماند؟",
+        "پیش‌بینی کنید در کدام زاویهٔ رهاسازی، اختلاف دورهٔ اندازه‌گیری‌شده با تقریبِ زاویهٔ کوچک بیشتر است.",
+        "میرایی را صفر کنید. ابتدا آونگ را از زاویه‌ای کوچک و سپس با همان طول و گرانش از زاویه‌ای بزرگ رها کنید.",
+        "صبر کنید دوره اندازه‌گیری شود. در هر دو اجرا آن را با دورهٔ تقریبِ زاویهٔ کوچک بسنجید.",
+        "در زاویهٔ بزرگ، سینوس زاویه از خود زاویهٔ رادیانی کوچک‌تر است. حرکت بازگشتی کندتر از پیش‌بینی خطی است و نوسان کامل بیشتر طول می‌کشد.",
       ),
       experiment(
-        "What length gives twice the period?",
-        "Predict the length multiplier needed to make one full swing take twice as long.",
-        "Use a small angle and zero damping. Try two allowed lengths with a ratio of four to one.",
-        "Compare the periods at both lengths and divide the longer period by the shorter.",
-        "The small-angle period scales with the square root of length. Four times the length gives twice the period.",
+        "برای دو برابر شدن دوره، طول آونگ باید چند برابر شود؟",
+        "پیش‌بینی کنید طول را باید در چه عددی ضرب کنید تا هر رفت‌وبرگشت کامل دو برابر طول بکشد.",
+        "زاویهٔ کوچک و میرایی صفر را انتخاب کنید. دو طول در محدودهٔ تنظیم انتخاب کنید که یکی چهار برابر دیگری باشد.",
+        "دورهٔ آونگ بلندتر را بر دورهٔ آونگ کوتاه‌تر تقسیم کنید.",
+        "دورهٔ زاویهٔ کوچک با ریشهٔ دوم طول متناسب است. طول چهار برابر باعث می‌شود دوره دو برابر شود.",
       ),
     ],
     sources: [pendulums],
   },
   telescope: {
     intro:
-      "Trace light through an objective lens and an eyepiece. Find the spacing that sends the emerging rays out parallel.",
-    equation: "1/f = 1/u + 1/v     M∞ = −fobjective / feyepiece",
+      "مسیر نور را از عدسی شیئی تا عدسی چشمی دنبال کنید. فاصله‌ای را بیابید که پرتوهای خروجی با یکدیگر موازی شوند.",
+    equation: "1/f = 1/u + 1/v     M∞ = −fobj / feye",
     science:
-      "The objective forms an intermediate image. If that image lies in the front focal plane of the eyepiece, light from each image point leaves as a parallel bundle. For a distant object this occurs when lens spacing equals the sum of focal lengths. The minus sign in angular magnification records image inversion.",
+      "عدسی شیئی یک تصویر میانی تشکیل می‌دهد. اگر این تصویر در صفحهٔ کانونی جلوی چشمی قرار گیرد، پرتوهای هر نقطه پس از گذشتن از چشمی موازی بیرون می‌آیند. برای جسم دوردست، فاصلهٔ دو عدسی در این حالت برابر مجموع فاصله‌های کانونی آن‌هاست. علامت منفی بزرگ‌نمایی زاویه‌ای نشان می‌دهد تصویر وارونه است.",
     experiments: [
       experiment(
-        "What happens when the eyepiece focal length gets shorter?",
-        "Predict how eyepiece focal length changes the magnitude of angular magnification at distant focus.",
-        "Use a distant object. Shorten the eyepiece focal length and readjust spacing to bring the outgoing bundle back to parallel.",
-        "Compare the magnification magnitude before and after refocusing.",
-        "A shorter eyepiece focal length subtends a larger angle at the eye for the same intermediate image height.",
+        "کوتاه‌تر کردن فاصلهٔ کانونی چشمی چه اثری دارد؟",
+        "برای جسم دوردست و تلسکوپِ تنظیم‌شده، پیش‌بینی کنید با کاهش فاصلهٔ کانونی چشمی، اندازهٔ بزرگ‌نمایی زاویه‌ای چه تغییری می‌کند.",
+        "جسم دوردست را انتخاب کنید. فاصلهٔ کانونی چشمی را کوتاه کنید و فاصلهٔ دو عدسی را دوباره تنظیم کنید تا پرتوهای خروجی موازی شوند.",
+        "بزرگی بزرگ‌نمایی را پیش و پس از تنظیم مجدد مقایسه کنید.",
+        "با چشمیِ کوتاه‌کانون، همان ارتفاعِ تصویر میانی زاویهٔ بزرگ‌تری در چشم می‌سازد و جسم بزرگ‌تر دیده می‌شود.",
       ),
       experiment(
-        "Does a nearer object need the same lens spacing?",
-        "Predict how the objective’s image will move as the object approaches from a distance.",
-        "Hold focal lengths fixed. Bring the object closer while keeping it beyond the objective focal point. Follow the objective rays.",
-        "Find where the intermediate image now lies and which way the eyepiece must move to collimate the beam again.",
-        "The thin-lens equation puts the real intermediate image farther behind the objective as the object approaches. The eyepiece must follow that image to keep it at its front focal plane.",
+        "آیا برای دیدن جسم نزدیک‌تر، فاصلهٔ دو عدسی ثابت می‌ماند؟",
+        "پیش‌بینی کنید وقتی جسم از دور به عدسی شیئی نزدیک می‌شود، تصویر میانی به کدام سو می‌رود.",
+        "فاصله‌های کانونی را ثابت نگه دارید و جسم را نزدیک‌تر بیاورید. جسم باید بیرون از کانون شیئی بماند. پرتوهای خروجی از شیئی را دنبال کنید.",
+        "جای تازهٔ تصویر میانی را پیدا کنید. چشمی را به کدام سو باید برد تا پرتوهای خروجی دوباره موازی شوند؟",
+        "طبق معادلهٔ عدسی نازک، با نزدیک شدن جسم، تصویر حقیقی در فاصلهٔ بیشتری پشت شیئی تشکیل می‌شود. چشمی هم باید در همان جهت حرکت کند تا تصویر میانی همچنان در صفحهٔ کانونی جلوی آن قرار گیرد.",
       ),
     ],
     sources: [
       lenses,
       source(
-        "OpenStax · Microscopes and telescopes",
+        "اوپن‌استکس | میکروسکوپ‌ها و تلسکوپ‌ها",
         "https://openstax.org/books/university-physics-volume-3/pages/2-8-microscopes-and-telescopes",
       ),
     ],
   },
   camera: {
     intro:
-      "Set a lens, an opening and an exposure time. Watch where the rays meet and how much light reaches the sensor.",
-    equation: "1/f = 1/u + 1/v     N = f/D     relative exposure ∝ t/N²",
+      "عدسی، دیافراگم و زمان نوردهی را تنظیم کنید. ببینید پرتوها کجا به هم می‌رسند و چه مقدار نور روی حسگر جمع می‌شود.",
+    equation: "1/f = 1/u + 1/v     N = f/D     H ∝ t/N²",
     science:
-      "A thin lens sends light from a point on the subject towards a corresponding point in its image. If the sensor cuts across that bundle before or after focus, the point spreads into a disk. A smaller aperture narrows that disk. At the same scene brightness and focus, exposure also scales with shutter time and opening area.",
+      "عدسی نازک، پرتوهای یک نقطه از سوژه را به نقطه‌ای متناظر در تصویر می‌رساند. اگر حسگر کمی جلوتر یا عقب‌تر از آن نقطه قرار بگیرد، به‌جای نقطه، لکه‌ای روی حسگر تشکیل می‌شود. بستن دیافراگم این لکه را کوچک‌تر می‌کند. اگر روشنایی صحنه و فوکوس ثابت باشند، نور ثبت‌شده با زمان باز بودن شاتر و مساحت دهانه متناسب است.",
     experiments: [
       experiment(
-        "Can a smaller aperture hide a focus error?",
-        "Predict how a larger f-number affects both a defocused point and the amount of light recorded.",
-        "Set focus distance slightly away from the subject distance. Increase the f-number while holding shutter time fixed.",
-        "Compare the blur and relative exposure readings.",
-        "A larger f-number narrows the opening. The defocused cone makes a smaller disk at the sensor, and less light enters during the exposure.",
+        "آیا بستن دیافراگم، خطای فوکوس را کمتر به چشم می‌آورد؟",
+        "اگر عدد دیافراگم بزرگ‌تر شود، اندازهٔ لکهٔ یک نقطهٔ خارج از فوکوس و نور ثبت‌شده چه تغییری می‌کنند؟",
+        "فاصلهٔ فوکوس را کمی با فاصلهٔ سوژه متفاوت بگذارید. زمان شاتر را ثابت نگه دارید و عدد دیافراگم را افزایش دهید.",
+        "قطر لکهٔ محوشدگی و نوردهی نسبی را در دو حالت مقایسه کنید.",
+        "عدد دیافراگم بزرگ‌تر یعنی دهانهٔ باریک‌تر. مخروط پرتوهای خارج از فوکوس، لکهٔ کوچک‌تری روی حسگر می‌سازد و در همان مدت، نور کمتری وارد می‌شود.",
       ),
       experiment(
-        "How much extra shutter time cancels a smaller opening?",
-        "Predict the shutter-time change needed to keep exposure when the f-number doubles.",
-        "Hold subject and focus fixed. Double the f-number, then try four times the original exposure duration where the ranges allow.",
-        "Compare relative exposure with the starting value.",
-        "Doubling the f-number cuts opening area by four. Four times the shutter duration restores the original exposure for a steady scene.",
+        "چگونه می‌توان با زمان شاتر، اثر کوچک شدن دهانه را جبران کرد؟",
+        "اگر عدد دیافراگم دو برابر شود، زمان شاتر برای ثابت ماندن نوردهی باید چند برابر شود؟",
+        "سوژه و فوکوس را ثابت بگذارید. عدد دیافراگم را دو برابر کنید و زمان نوردهی را به چهار برابر مقدار آغازین برسانید.",
+        "نوردهی نسبی را با مقدار اولیه مقایسه کنید.",
+        "با دو برابر شدن عدد دیافراگم، مساحت دهانه به یک‌چهارم می‌رسد. برای یک صحنهٔ ثابت، چهار برابر کردن زمان شاتر همان نوردهی اولیه را بازمی‌گرداند.",
       ),
     ],
     sources: [
       lenses,
       source(
-        "Bartosz Ciechanowski · Cameras and lenses",
+        "بارتوش چیخانوفسکی | دوربین‌ها و عدسی‌ها",
         "https://ciechanow.ski/cameras-and-lenses/",
       ),
     ],
   },
   telegraph: {
     intro:
-      "Send a message by opening and closing a circuit. Watch the receiver recover letters from timed marks and gaps.",
+      "با قطع و وصل مدار پیام بفرستید. ببینید گیرنده چگونه از مدت پالس‌ها و مکث‌ها، حروف را بازمی‌سازد.",
     equation:
-      "dot = 1 unit     dash = 3     gaps within letter / between letters / between words = 1 / 3 / 7",
+      "· = 1u     − = 3u     Δtintra = 1u     Δtletter = 3u     Δtword = 7u",
     science:
-      "International Morse encodes letters using both pulse lengths and the gaps between them. The receiver needs silence to distinguish a character boundary from another mark in the same character. A fixed line delay shifts the entire sequence without changing the intervals used to decode it.",
+      "در مورس بین‌المللی، هم طول علامت‌ها و هم مکث بین آن‌ها معنا دارد. گیرنده از روی مدت سکوت، مرز دو حرف را از فاصلهٔ میان دو علامتِ یک حرف تشخیص می‌دهد. تأخیر ثابت خط، کل الگو را دیرتر به مقصد می‌رساند ولی نسبت زمان‌هایی را که برای رمزگشایی لازم‌اند تغییر نمی‌دهد.",
     experiments: [
       experiment(
-        "Can the same two marks spell different messages?",
-        "Predict what the receiver needs to distinguish I from two E letters.",
-        "Send I, then send EE at the same speed. Compare the two pulse sequences.",
-        "Count the marks and compare the silence between them. Check the decoded letters.",
-        "I uses two dots separated by one unit. Two E letters use the same two dots with a three-unit letter gap.",
+        "آیا دو نقطه می‌توانند دو پیام متفاوت بسازند؟",
+        "گیرنده برای تشخیص حرف لاتین I از دو حرف E پشت‌سرهم، علاوه بر شمارش نقطه‌ها به چه چیزی نیاز دارد؟",
+        "ابتدا I و سپس EE را با همان سرعت بفرستید. شکل دو دنبالهٔ پالس را مقایسه کنید.",
+        "نقطه‌ها را بشمارید و مکث میان آن‌ها را مقایسه کنید. نتیجه را با حروفی که گیرنده نشان می‌دهد بسنجید.",
+        "در حرف I، دو نقطه با مکثی به طول یک واحد می‌آیند. در EE نیز دو نقطه داریم، اما مکثِ بین دو حرف سه واحد است.",
       ),
       experiment(
-        "Does a faster sender change the letter pattern?",
-        "Predict what doubles and what halves if the word-rate doubles.",
-        "Transmit the same short message at two speeds, with the second set to twice the first if possible. Keep line delay fixed.",
-        "Compare the mark durations, message duration at the sender and decoded text.",
-        "All Morse units shrink together as sending speed rises. Their ratios still identify the same letters. The fixed propagation delay is added separately.",
+        "آیا افزایش سرعت فرستنده، الگوی حروف را عوض می‌کند؟",
+        "اگر تعداد واژه در دقیقه دو برابر شود، پیش‌بینی کنید کدام زمان‌ها به نصف می‌رسند و آیا متن دریافتی عوض می‌شود.",
+        "یک پیام کوتاه را با دو سرعت بفرستید و سرعت دوم را دو برابر اول بگذارید. تأخیر خط را تغییر ندهید.",
+        "مدت نقطه‌ها، کل زمان ارسال و متن دریافتی را در دو اجرا مقایسه کنید.",
+        "با افزایش سرعت، طول همهٔ واحدهای مورس با یک نسبت کم می‌شود. نسبت زمان‌ها سر جای خود می‌ماند و همان حروف تشخیص داده می‌شوند. تأخیر ثابت خط جداگانه به زمان رسیدن پیام اضافه می‌شود.",
       ),
     ],
     sources: [
       source(
-        "International Telecommunication Union · International Morse code",
+        "استاندارد کدگذاری UTF-8 برای نمایش متن فارسی",
+        "https://www.rfc-editor.org/rfc/rfc3629",
+      ),
+      source(
+        "اتحادیهٔ بین‌المللی مخابرات | کد مورس بین‌المللی",
         "https://www.itu.int/rec/R-REC-M.1677-1-200910-I/",
       ),
       source(
-        "Library of Congress · Invention of the telegraph",
+        "کتابخانهٔ کنگرهٔ آمریکا | اختراع تلگراف",
         "https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/invention-of-the-telegraph/",
       ),
     ],
   },
   transistor: {
     intro:
-      "Move a transistor’s operating point from cutoff through amplification to saturation, where the collector circuit limits current.",
-    equation: "Ic ≈ β × Ib in the active region     Vce = Vcc − Ic × Rc",
+      "نقطهٔ کار ترانزیستور را از قطع تا تقویت و سپس اشباع جابه‌جا کنید. در اشباع، مدار کلکتور حد جریان را تعیین می‌کند.",
+    equation: "Ic ≈ β × Ib     Vce = Vcc − Ic × Rc",
     science:
-      "A small base current controls a larger collector current while the transistor is active. The supply and collector resistance restrict the allowed current and voltage combinations along a load line. When the base requests more current than the load permits, the operating point reaches saturation.",
+      "در ناحیهٔ فعال، جریان کوچکی در پایه می‌تواند جریان بزرگ‌تری را در کلکتور کنترل کند. منبع تغذیه و مقاومت کلکتور، ترکیب‌های ممکن جریان و ولتاژ را روی «خط بار» تعیین می‌کنند. وقتی جریان پایه برای ایجاد جریانی بیش از ظرفیت مدار کلکتور کافی باشد، نقطهٔ کار به اشباع می‌رسد.",
     experiments: [
       experiment(
-        "How can you measure current gain?",
-        "Predict how much the collector current changes for a small increase in base current while the device is active.",
-        "Start with low base drive and increase it in small steps, staying in the active region.",
-        "Compare the change in collector current with the change in base current, using matching units.",
-        "Their ratio is the model’s current gain β. Saturation places an upper bound on this proportional relationship.",
+        "چگونه می‌توانید بهرهٔ جریان را اندازه بگیرید؟",
+        "پیش‌بینی کنید در ناحیهٔ فعال، افزایش کوچکی در جریان پایه چه تغییری در جریان کلکتور ایجاد می‌کند.",
+        "با جریان پایهٔ کم شروع کنید و آن را در چند گام کوچک بالا ببرید. نقطهٔ کار باید در ناحیهٔ فعال بماند.",
+        "تغییر جریان کلکتور را بر تغییر جریان پایه تقسیم کنید. پیش از تقسیم، هر دو را به یک واحد تبدیل کنید.",
+        "در این مدل، حاصل تقسیم همان بهرهٔ جریان β است. این تناسب تا جایی برقرار است که مدار وارد اشباع شود.",
       ),
       experiment(
-        "What limits the on-state current?",
-        "Predict whether a larger base drive keeps increasing collector current after saturation.",
-        "Raise the base drive until the operating point saturates. Raise it one more step.",
-        "Compare collector current and collector-emitter voltage before and after the last step.",
-        "The collector resistor and supply set the current ceiling. Extra base drive has little effect after the switch reaches the model’s saturation voltage.",
+        "چه چیزی جریان حالت روشن را محدود می‌کند؟",
+        "پیش‌بینی کنید پس از اشباع، بالا بردن جریان پایه باز هم جریان کلکتور را بیشتر می‌کند یا نه.",
+        "جریان پایه را آن‌قدر زیاد کنید که نقطهٔ کار به اشباع برسد. سپس یک گام دیگر آن را بالا ببرید.",
+        "جریان کلکتور و ولتاژ کلکتور–امیتر را پیش و پس از گام آخر مقایسه کنید.",
+        "مقاومت کلکتور و ولتاژ منبع سقف جریان را تعیین می‌کنند. پس از رسیدن به ولتاژ اشباع مدل، افزایش جریان پایه دیگر جریان کلکتور را بالا نمی‌برد.",
       ),
     ],
     sources: [
       source(
-        "University of Colorado Boulder · Transistor lab and load lines",
+        "دانشگاه کلرادو بولدر | آزمایش ترانزیستور و خط بار",
         "https://physicslabs.colorado.edu/courses/phys-3330/lab-guides/lab7/",
       ),
     ],
   },
   refrigerator: {
     intro:
-      "Follow energy around a refrigeration cycle. Read the same machine as a refrigerator at its cold side or a heat pump at its warm side.",
-    equation: "COPcool,ideal = Tcold / (Thot − Tcold)     Q̇hot = Q̇cold + Ẇin",
+      "انرژی را در چرخهٔ تبرید دنبال کنید. همین دستگاه از دید سمت سرد یک یخچال است و از دید سمت گرم یک پمپ گرمایی.",
+    equation: "COPcold,ideal = Tcold / (Thot − Tcold)     Q̇hot = Q̇cold + Ẇin",
     science:
-      "The evaporator absorbs heat at the cold side. Compression requires work, the condenser rejects heat at the warm side, and expansion lowers refrigerant pressure before evaporation. The reversible limit uses absolute temperatures in kelvins. This exhibit scales the cooling limit to represent losses and balances energy between the two reservoirs.",
+      "اواپراتور یا تبخیرکننده از سمت سرد گرما می‌گیرد. کمپرسور با دریافت کار، سیال را متراکم می‌کند. کندانسور یا چگالنده گرما را در سمت گرم پس می‌دهد و سپس انبساط، فشار سیال را پیش از تبخیر پایین می‌آورد. حد بازگشت‌پذیر با دمای مطلق برحسب کلوین محاسبه می‌شود. مدل، کسری از ضریب عملکرد سرمایشیِ ایده‌آل را در نظر می‌گیرد و تراز انرژی دو مخزن را حفظ می‌کند.",
     experiments: [
       experiment(
-        "Which is easier: cooling across a small or a large temperature gap?",
-        "Predict how raising the hot-side temperature affects cooling per unit of work.",
-        "Keep cold-side temperature and the performance setting fixed. Raise the hot-side temperature.",
-        "Compare the cooling coefficient of performance at the two temperature differences.",
-        "A larger temperature lift lowers the reversible cooling obtainable per unit of work. The modeled cooling coefficient falls as well.",
+        "پمپاژ گرما میان دو دمای نزدیک آسان‌تر است یا دو دمای دور؟",
+        "پیش‌بینی کنید بالا بردن دمای سمت گرم، به‌ازای هر واحد کار چه اثری بر سرمایش می‌گذارد.",
+        "دمای سمت سرد و درصد ضریب عملکرد کارنو را ثابت بگذارید. دمای سمت گرم را افزایش دهید.",
+        "ضریب عملکرد سرمایشی را در دو اختلاف دما مقایسه کنید.",
+        "با افزایش فاصلهٔ دمایی، حتی دستگاه بازگشت‌پذیر نیز به‌ازای کار یکسان گرمای کمتری از سمت سرد می‌گیرد. ضریب عملکرد مدل هم کاهش می‌یابد.",
       ),
       experiment(
-        "Can the warm side receive more heat than the machine takes from the cold side?",
-        "Predict the difference between heat rejected and heat removed for a known work input.",
-        "Hold both temperatures fixed. Compare cold-side heat, warm-side heat and work input at one setting, then change the work input.",
-        "Subtract cooling power from heating power at each setting.",
-        "The difference equals the work supplied. Each watt of input work joins the heat carried from the cold side when energy reaches the warm reservoir.",
+        "آیا گرمای تحویلی به سمت گرم می‌تواند از گرمای گرفته‌شده از سمت سرد بیشتر باشد؟",
+        "برای یک توان ورودی مشخص، اختلاف میان آهنگ دفع گرما و آهنگ جذب گرما را پیش‌بینی کنید.",
+        "دمای دو مخزن را ثابت بگذارید. آهنگ جذب و دفع گرما و توان ورودی را بخوانید و این کار را با توان ورودی دیگری تکرار کنید.",
+        "در هر حالت، توان سرمایشی را از توان گرمایشی کم کنید.",
+        "اختلاف، برابر توان ورودی است. در سمت گرم، گرمایی که از سمت سرد آمده با انرژی حاصل از کارِ داده‌شده به دستگاه جمع می‌شود.",
       ),
     ],
     sources: [
       source(
-        "OpenStax · Refrigerators and heat pumps",
+        "اوپن‌استکس | یخچال‌ها و پمپ‌های گرمایی",
         "https://openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps",
       ),
       source(
-        "OpenStax · The Carnot cycle",
+        "اوپن‌استکس | چرخهٔ کارنو",
         "https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle",
       ),
     ],
   },
   governor: {
     intro:
-      "Give a running engine a disturbance. Follow the governor’s response as changing speed feeds back to the throttle.",
-    equation: "J dω/dt = drive torque − load torque − drag",
+      "ناگهان بارِ موتور در حال کار را تغییر دهید. ببینید تنظیم‌کنندهٔ گریز از مرکز چگونه تغییر سرعت را به اصلاح نیروی محرک برمی‌گرداند.",
+    equation: "J dω/dt = τdrive − τload − τdrag",
     science:
-      "As a governor spins faster, its flyweights move outward and a linkage reduces the drive. A decrease in speed calls for more drive. Gain controls how strongly a speed error moves the regulator. Inertia and delay allow a correction to arrive after the shaft has already passed its target.",
+      "با افزایش سرعت، وزنه‌های گردان از محور دور می‌شوند و اهرم‌بندی میزان نیروی محرک را کم می‌کند. افت سرعت باعث می‌شود تنظیم‌کننده نیروی محرک بیشتری درخواست کند. بهره تعیین می‌کند فرمان اصلاحی در برابر یک خطای سرعت چه‌قدر بزرگ باشد. به‌دلیل لَختی و تأخیر، گاهی اصلاح تا پس از گذشتن محور از سرعت هدف ادامه پیدا می‌کند.",
     experiments: [
       experiment(
-        "What happens immediately after the engine takes on more load?",
-        "Predict which responds first, shaft speed or the drive correction.",
-        "Let the governor settle. Increase the load while the simulation runs.",
-        "Follow the initial speed change, the control response and the eventual running speed.",
-        "An increased load initially leaves a torque deficit. Falling speed then produces a correction through negative feedback. A proportional regulator can settle with some speed error.",
+        "در نخستین لحظهٔ افزایش بارِ موتور چه رخ می‌دهد؟",
+        "فکر می‌کنید سرعت محور زودتر تغییر می‌کند یا فرمان اصلاح نیروی محرک؟",
+        "صبر کنید تنظیم‌کننده به حالت پایدار برسد. سپس در حالی که شبیه‌سازی در حال اجراست بار را افزایش دهید.",
+        "افت یا افزایش اولیهٔ سرعت، واکنش تنظیم‌کننده و سرعت نهایی محور را دنبال کنید.",
+        "با افزایش بار، ابتدا گشتاور محرک از گشتاور مقاوم کمتر می‌شود. سرعت افت می‌کند و بازخورد منفی این افت را به فرمان افزایش گشتاور تبدیل می‌کند. در تنظیم‌کنندهٔ تناسبی ممکن است مقداری خطا در حالت پایدار باقی بماند.",
       ),
       experiment(
-        "Does more aggressive feedback always recover smoothly?",
-        "Predict whether stronger gain makes the speed approach its new steady value directly or overshoot it.",
-        "Compare two gains using the same change in load and the same damping. Repeat from the same starting settings.",
-        "Compare the size of the first swing and the number of crossings as the response settles.",
-        "A stronger correction can reduce steady error. With a lagging regulator it can also carry the speed past its new equilibrium. Damping dissipates energy and changes how strongly the response rings.",
+        "آیا بازخورد قوی‌تر همیشه سرعت را نرم‌تر به مقدار نهایی می‌رساند؟",
+        "با بهرهٔ بالاتر، سرعت مستقیم به مقدار نهایی نزدیک می‌شود یا از آن می‌گذرد؟",
+        "دو بهره را با تغییر بار یکسان و میرایی ثابت امتحان کنید. هر بار از همان وضعیت آغازین شروع کنید.",
+        "دامنهٔ نخستین نوسان و تعداد دفعات عبور از سرعت تعادل تازه را تا زمان آرام گرفتن مقایسه کنید.",
+        "فرمان اصلاحی قوی‌تر می‌تواند خطای نهایی را کم کند. اگر پاسخ تنظیم‌کننده تأخیر داشته باشد، همین فرمان ممکن است سرعت را از تعادل تازه عبور دهد. میرایی با اتلاف انرژی بر شدت نوسان اثر می‌گذارد.",
       ),
     ],
     sources: [
       source(
-        "James Clerk Maxwell · On Governors (1868)",
+        "جیمز کلرک ماکسول | دربارهٔ تنظیم‌کننده‌ها، ۱۸۶۸",
         "https://www.damtp.cam.ac.uk/user/gold/pdfs/teaching/old_literature/Maxwell1868.pdf",
       ),
       beamEngine,

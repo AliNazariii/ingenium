@@ -1,6 +1,6 @@
 import { catalog } from "./catalog.mjs";
 import { knowledgeNodes, relationships } from "./relationships.mjs";
-import { byId, cards, exhibitLink, yearLabel } from "./collection.mjs";
+import { byId, cards, exhibitLink } from "./collection.mjs";
 import { esc } from "./html.mjs";
 const allNodes = new Map([...catalog, ...knowledgeNodes].map((e) => [e.id, e]));
 const head = (tag, title, copy) =>
@@ -13,22 +13,22 @@ const head = (tag, title, copy) =>
   "</p></header>";
 export function timeline(root) {
   const entries = [...catalog, ...knowledgeNodes].sort(
-    (a, b) => a.year - b.year || a.name.localeCompare(b.name),
+    (a, b) => a.year - b.year || a.name.localeCompare(b.name, "fa"),
   );
   const eras = [
-    ["All periods", -Infinity, Infinity],
-    ["Before 1500", -Infinity, 1499],
-    ["1500–1799", 1500, 1799],
-    ["1800–1899", 1800, 1899],
-    ["Since 1900", 1900, Infinity],
+    ["همهٔ دوره‌ها", -Infinity, Infinity],
+    ["پیش از ۱۵۰۰ میلادی", -Infinity, 1499],
+    ["۱۵۰۰ تا ۱۷۹۹ میلادی", 1500, 1799],
+    ["۱۸۰۰ تا ۱۸۹۹ میلادی", 1800, 1899],
+    ["از ۱۹۰۰ میلادی", 1900, Infinity],
   ];
   root.innerHTML =
     head(
-      "Historical timeline",
-      "Inventions through time",
-      "Browse dated objects, written accounts and discoveries. Each date identifies the milestone described in its record.",
+      "خط زمان",
+      "اختراع‌ها در گذر زمان",
+      "تاریخ‌ها زمان ساخت یک نمونه، ثبت یک کشف یا انتشار یک نوشته را نشان می‌دهند. در معرفی هر اثر می‌توانید دربارهٔ آن رویداد بخوانید.",
     ) +
-    '<label class="picker">Historical period <select>' +
+    '<label class="picker">دورهٔ تاریخی <select>' +
     eras
       .map(([x], i) => '<option value="' + i + '">' + x + "</option>")
       .join("") +
@@ -58,23 +58,25 @@ export function timeline(root) {
   render(0);
 }
 export function concepts(root, selected) {
-  const terms = [...new Set(catalog.flatMap((e) => e.principles))].sort();
+  const terms = [...new Set(catalog.flatMap((e) => e.principles))].sort(
+    (a, b) => a.localeCompare(b, "fa"),
+  );
   const notable = [
-    "Conservation of energy",
-    "Mechanical advantage",
-    "Electromagnetic induction",
-    "Feedback control",
-    "Pressure",
-    "Oscillation",
-    "Heat transfer",
-    "Information encoding",
+    "پایستگی انرژی",
+    "مزیت مکانیکی",
+    "القای الکترومغناطیسی",
+    "کنترل بازخوردی",
+    "فشار",
+    "نوسان",
+    "انتقال گرما",
+    "کدگذاری اطلاعات",
   ].filter((c) => terms.includes(c));
-  selected = terms.includes(selected) ? selected : notable[0];
+  selected = terms.includes(selected) ? selected : notable[0] || terms[0];
   root.innerHTML =
     head(
-      "Concept explorer",
-      "One idea, many inventions",
-      "Follow a scientific principle across the collection. Select a concept to see where it appears.",
+      "کاوش مفاهیم",
+      "یک اصل، چند اختراع",
+      "یک مفهوم علمی را انتخاب کنید تا ببینید در کدام اختراع‌ها به کار رفته است.",
     ) +
     '<div class="concept-tabs">' +
     notable
@@ -89,7 +91,7 @@ export function concepts(root, selected) {
           "</a>",
       )
       .join("") +
-    '</div><label class="picker">All concepts <select>' +
+    '</div><label class="picker">همهٔ مفاهیم <select>' +
     terms
       .map(
         (c) =>
@@ -109,9 +111,9 @@ export function concepts(root, selected) {
     (location.hash = "concepts/" + encodeURIComponent(e.target.value));
 }
 const types = {
-  documented: "Documented history",
-  technological: "Technology dependency",
-  conceptual: "Shared concept",
+  documented: "پیوند تاریخی مستند",
+  technological: "وابستگی فناورانه",
+  conceptual: "اصل علمی مشترک",
 };
 const colors = {
   documented: "#9b542e",
@@ -153,17 +155,17 @@ function nodeText(x, y, name) {
 export function connections(root, focus) {
   const options = [...new Set(relationships.flatMap((e) => [e.from, e.to]))]
     .map((id) => allNodes.get(id))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => a.name.localeCompare(b.name, "fa"));
   if (!options.some((e) => e.id === focus)) focus = "induction";
   const node = allNodes.get(focus),
     edges = relationships.filter((r) => r.to === focus || r.from === focus);
   root.innerHTML =
     head(
-      "Invention connections",
-      "Trace an idea",
-      "Choose a node to follow its connections. Arrows run from an idea or enabling technology to the invention it helps explain.",
+      "پیوند میان اختراع‌ها",
+      "رد یک ایده را بگیرید",
+      "یک اختراع یا کشف را انتخاب کنید. پیکان از ایده یا فناوریِ زمینه‌ساز به اختراعی می‌رسد که از آن بهره می‌گیرد.",
     ) +
-    '<div class="graph-controls"><label class="picker">Focus <select id="focus">' +
+    '<div class="graph-controls"><label class="picker">نقطهٔ آغاز <select id="focus">' +
     options
       .map(
         (e) =>
@@ -176,7 +178,7 @@ export function connections(root, focus) {
           "</option>",
       )
       .join("") +
-    '</select></label><label class="picker">Connection type <select id="edge-type"><option value="">All connections</option>' +
+    '</select></label><label class="picker">نوع پیوند <select id="edge-type"><option value="">همهٔ پیوندها</option>' +
     Object.entries(types)
       .map(([v, n]) => '<option value="' + v + '">' + n + "</option>")
       .join("") +
@@ -212,7 +214,7 @@ export function connections(root, focus) {
           (r.type === "conceptual" ? 'stroke-dasharray="4 4"' : "") +
           ' marker-end="url(#arrow)"/><a href="#connections/' +
           other +
-          '" aria-label="Trace ' +
+          '" aria-label="دنبال کردن ' +
           esc(n.name) +
           '"><rect x="332" y="' +
           (y - 25) +
@@ -227,7 +229,7 @@ export function connections(root, focus) {
       (links.length
         ? '<svg viewBox="0 0 530 ' +
           h +
-          '" aria-label="Connections for ' +
+          '" aria-label="پیوندهای ' +
           esc(node.name) +
           '"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#426451"/></marker></defs>' +
           plot +
@@ -236,10 +238,10 @@ export function connections(root, focus) {
           '" width="166" height="56" rx="4"/>' +
           nodeText(cx, cy + 4, node.name) +
           "</g></svg>"
-        : '<p class="empty">This node has no connections of the selected type.</p>') +
+        : '<p class="empty">برای این مورد، پیوندی از نوع انتخاب‌شده ثبت نشده است.</p>') +
       "</div>" +
       (byId.has(focus)
-        ? '<p class="focus-link">Open the museum record for ' +
+        ? '<p class="focus-link">مشاهدهٔ اثر در گنجینه: ' +
           exhibitLink(focus) +
           ".</p>"
         : '<p class="focus-link">' + esc(node.period) + "</p>") +
@@ -252,7 +254,7 @@ export function connections(root, focus) {
             r.from +
             '">' +
             esc(allNodes.get(r.from).name) +
-            '</a> → <a href="#connections/' +
+            '</a> ← <a href="#connections/' +
             r.to +
             '">' +
             esc(allNodes.get(r.to).name) +

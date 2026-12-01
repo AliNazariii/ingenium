@@ -2,27 +2,27 @@ import { catalog } from "./catalog.mjs";
 import { icon, matches } from "./collection.mjs";
 import { esc } from "./html.mjs";
 const links = [
-  ["collection", "Exhibits"],
-  ["timeline", "Timeline"],
-  ["connections", "Connections"],
-  ["concepts", "Concepts"],
+  ["collection", "نمایشگاه‌ها"],
+  ["timeline", "خط زمان"],
+  ["connections", "پیوندها"],
+  ["concepts", "مفاهیم"],
 ];
 export function setupShell() {
   const shell = document.querySelector("#shell");
   shell.innerHTML =
-    '<header class="masthead"><div class="nav-inner"><a class="brand" href="#home" aria-label="Ingenium home"><img src="./public/mark.svg" height="36" width="36" alt="">Ingenium</a><nav aria-label="Museum">' +
+    '<header class="masthead"><div class="nav-inner"><a class="brand" href="#home" aria-label="خانهٔ اینجینیوم"><img src="./public/mark.svg" height="36" width="36" alt="">اینجینیوم</a><nav aria-label="موزه">' +
     links
       .map(
         ([id, n]) =>
           '<a data-nav="' + id + '" href="#' + id + '">' + n + "</a>",
       )
       .join("") +
-    '</nav><button class="search-open" aria-label="Search museum">' +
+    '</nav><button class="search-open" aria-label="جست‌وجو در موزه">' +
     icon("search") +
-    "<span>Search</span><kbd>/</kbd></button></div></header>" +
-    '<dialog id="search-dialog"><div class="dialog-head"><h2>Search the museum</h2><button aria-label="Close search">×</button></div><label class="query-field">' +
+    "<span>جست‌وجو</span><kbd>/</kbd></button></div></header>" +
+    '<dialog id="search-dialog"><div class="dialog-head"><h2>جست‌وجو در موزه</h2><button aria-label="بستن جست‌وجو">×</button></div><label class="query-field">' +
     icon("search") +
-    '<input type="search" aria-label="Search museum records" placeholder="Invention, person, period or principle"></label><p class="search-status" role="status"></p><div class="search-results"></div></dialog>';
+    '<input type="search" aria-label="جست‌وجو در آثار موزه" placeholder="نام اختراع، شخص، دوره یا اصل علمی"></label><p class="search-status" role="status"></p><div class="search-results"></div></dialog>';
   const dlg = shell.querySelector("dialog"),
     input = dlg.querySelector("input");
   const results = () => {
@@ -33,8 +33,8 @@ export function setupShell() {
             ["steam", "gears", "telescope", "motor"].includes(e.id),
           );
     dlg.querySelector(".search-status").textContent = q
-      ? items.length + " matching records"
-      : "Suggested exhibits";
+      ? items.length.toLocaleString("fa-IR") + " اثر پیدا شد"
+      : "نمایشگاه‌های پیشنهادی";
     dlg.querySelector(".search-results").innerHTML =
       items
         .map(
@@ -47,7 +47,8 @@ export function setupShell() {
             esc(e.category) +
             "</small></a>",
         )
-        .join("") || "<p>Try a broader term, such as pressure or Faraday.</p>";
+        .join("") ||
+      "<p>واژه‌ای عمومی‌تر، مانند «فشار» یا «فاراده»، را جست‌وجو کنید.</p>";
   };
   function open() {
     if (dlg.open) return;
@@ -62,6 +63,16 @@ export function setupShell() {
   dlg.addEventListener("click", (e) => {
     if (e.target === dlg || e.target.closest("a")) dlg.close();
   });
+  dlg.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        dlg.close();
+      }
+    },
+    true,
+  );
   input.onkeydown = (e) => {
     if (e.key === "Enter") {
       e.preventDefault();

@@ -1,3 +1,4 @@
+import { fmt } from "./html.mjs";
 import {
   tau,
   angleAt,
@@ -9,16 +10,16 @@ import {
 } from "./physics.mjs";
 export const motor = {
   controls: [
-    ["volts", "Supply voltage", 1, 9, 0.5, 4, "V"],
-    ["load", "Load torque", 0, 0.12, 0.005, 0.025, "N·m"],
-    ["field", "Magnetic field", 0.2, 0.8, 0.05, 0.5, "T"],
+    ["volts", "ولتاژ تغذیه", 1, 9, 0.5, 4, "V"],
+    ["load", "گشتاور بار", 0, 0.12, 0.005, 0.025, "N·m"],
+    ["field", "میدان مغناطیسی", 0.2, 0.8, 0.05, 0.5, "T"],
   ],
   presets: [
-    ["Light load", { load: 0.01 }],
-    ["High load", { load: 0.1 }],
-    ["Weak field", { field: 0.25 }],
+    ["بار سبک", { load: 0.01 }],
+    ["بار سنگین", { load: 0.1 }],
+    ["میدان ضعیف", { field: 0.25 }],
   ],
-  init: () => ({ omega: 0, angle: 0 }),
+  init: () => ({ omega: 0, angle: Math.PI / 4 }),
   live: ["volts", "field", "load"],
   tick(p, s, h) {
     const k = magneticMoment(100, 1, 0.002) * p.field,
@@ -40,18 +41,18 @@ export const motor = {
     return {
       amps,
       metrics: [
-        ["Shaft speed", (s.omega * 60) / tau, "rpm"],
-        ["Current", amps, "A"],
-        ["Motor torque", k * amps, "N·m"],
+        ["سرعت محور", (s.omega * 60) / tau, "دور بر دقیقه"],
+        ["جریان", amps, "A"],
+        ["گشتاور موتور", k * amps, "N·m"],
       ],
       cause:
         s.omega < 0.01
-          ? "At rest the back emf is zero. Shaft motion begins when motor torque exceeds the opposing load."
-          : "Rotation creates a back emf. The commutator swaps the rotor connections every half turn to sustain the torque direction.",
+          ? "وقتی موتور ساکن است، نیروی محرکهٔ الکتریکیِ برگشتی صفر است. محور زمانی شروع به چرخش می‌کند که گشتاور موتور از گشتاور بار بیشتر شود."
+          : "چرخش سیم‌پیچ یک نیروی محرکهٔ الکتریکیِ برگشتی پدید می‌آورد. کموتاتور در هر نیم‌دور، اتصال‌های روتور را جابه‌جا می‌کند تا جهت گشتاور ثابت بماند.",
     };
   },
   limits:
-    "Average DC motor with kₜ = kₑ = NBA, 100 turns, 0.002 m² coil, 4 Ω winding and linear viscous drag. Ideal commutation, no inductance or cogging. Opposing load can stall the shaft. Diagram shows a representative turn.",
+    "موتور جریان مستقیم با رابطهٔ میانگین kₜ = kₑ = NBA مدل می‌شود. سیم‌پیچ ۱۰۰ دور دارد، مساحت هر دور ۰٫۰۰۲ متر مربع و مقاومت آن ۴ اهم است. اصطکاک لزج خطی و کموتاسیون آرمانی‌اند. خودالقایی و گشتاور دندانه‌ای در مدل وارد نمی‌شوند. بارِ مقاوم می‌تواند محور را متوقف کند. شکل یک دور نماینده از سیم‌پیچ را نشان می‌دهد.",
   trials: [
     [{ volts: 3 }, { volts: 6 }, 8],
     [{ volts: 5, load: 0.02 }, { load: 0.07 }, 8],
@@ -59,15 +60,15 @@ export const motor = {
 };
 export const generator = {
   controls: [
-    ["rpm", "Rotation speed", 5, 120, 1, 30, "rpm"],
-    ["turns", "Coil turns", 10, 200, 5, 100, "turns"],
-    ["field", "Field strength", 0.1, 1, 0.05, 0.5, "T"],
-    ["phase", "Starting coil angle", 0, 355, 5, 0, "°"],
+    ["rpm", "سرعت چرخش", 5, 120, 1, 30, "دور بر دقیقه"],
+    ["turns", "تعداد دور سیم‌پیچ", 10, 200, 5, 100, "دور"],
+    ["field", "شدت میدان مغناطیسی", 0.1, 1, 0.05, 0.5, "T"],
+    ["phase", "زاویهٔ آغازین سیم‌پیچ", 0, 355, 5, 30, "°"],
   ],
   presets: [
-    ["Slow rotation", { rpm: 15 }],
-    ["Fast rotation", { rpm: 90 }],
-    ["Quarter turn", { phase: 90 }],
+    ["چرخش آهسته", { rpm: 15 }],
+    ["چرخش سریع", { rpm: 90 }],
+    ["یک‌چهارم دور", { phase: 90 }],
   ],
   read(p, s) {
     const omega = angularSpeed(p.rpm),
@@ -79,16 +80,16 @@ export const generator = {
       peak,
       voltage,
       metrics: [
-        ["Induced voltage", voltage, "V"],
-        ["Peak voltage", peak, "V"],
-        ["Frequency", p.rpm / 60, "Hz"],
+        ["ولتاژ القایی", voltage, "V"],
+        ["ولتاژ اوج", peak, "V"],
+        ["بسامد", p.rpm / 60, "Hz"],
       ],
       cause:
-        "The coil sweeps through a uniform field. A faster change in linked flux produces a larger voltage. The signed trace shows the past two seconds at this speed.",
+        "سیم‌پیچ در میدان یکنواخت می‌چرخد. هرچه شار مغناطیسی پیوندی سریع‌تر تغییر کند، ولتاژ القایی بزرگ‌تر می‌شود. نمودار، مقدار و علامت ولتاژ را در دو ثانیهٔ گذشته با همین سرعت نشان می‌دهد.",
     };
   },
   limits:
-    "Open-circuit sinusoidal emf in a uniform magnetic field. Coil area 0.015 m². Ideal slip rings. Wire resistance, electrical loading and field distortion are omitted.",
+    "نیروی محرکهٔ الکتریکیِ مدار باز در میدان یکنواخت، سینوسی است. مساحت هر دور سیم‌پیچ ۰٫۰۱۵ متر مربع است و حلقه‌های لغزان آرمانی‌اند. مدل از مقاومت سیم، بار الکتریکی و تغییر شکل میدان صرف‌نظر می‌کند.",
   trials: [
     [{ rpm: 30 }, { rpm: 60 }],
     [{ turns: 50 }, { turns: 100 }],
@@ -96,14 +97,14 @@ export const generator = {
 };
 export const transformer = {
   controls: [
-    ["primary", "Primary turns", 10, 100, 5, 40, "turns"],
-    ["secondary", "Secondary turns", 10, 150, 5, 80, "turns"],
-    ["volts", "Primary AC voltage", 1, 6, 0.5, 3, "V RMS"],
-    ["resistance", "Load resistance", 10, 100, 5, 40, "Ω"],
+    ["primary", "تعداد دور سیم‌پیچ اولیه", 10, 100, 5, 40, "دور"],
+    ["secondary", "تعداد دور سیم‌پیچ ثانویه", 10, 150, 5, 80, "دور"],
+    ["volts", "ولتاژ متناوب اولیه", 1, 6, 0.5, 3, "V RMS"],
+    ["resistance", "مقاومت بار", 10, 100, 5, 40, "Ω"],
   ],
   presets: [
-    ["Step up", { primary: 30, secondary: 90 }],
-    ["Step down", { primary: 80, secondary: 20 }],
+    ["افزایندهٔ ولتاژ", { primary: 30, secondary: 90 }],
+    ["کاهندهٔ ولتاژ", { primary: 80, secondary: 20 }],
   ],
   read(p, s) {
     const volts = (p.volts * p.secondary) / p.primary,
@@ -114,18 +115,18 @@ export const transformer = {
       amps,
       phase: tau * s.t,
       metrics: [
-        ["Secondary voltage", volts, "V RMS"],
-        ["Secondary current", amps, "A RMS"],
-        ["Input / output power", power, "W"],
+        ["ولتاژ ثانویه", volts, "V RMS"],
+        ["جریان ثانویه", amps, "A RMS"],
+        ["توان ورودی و خروجی", power, "W"],
       ],
       cause:
-        "Each turn links the same changing flux. At " +
-        (p.secondary / p.primary).toFixed(2) +
-        " times the primary turns, the secondary has the same multiple of the primary voltage.",
+        "از هر دور سیم‌پیچ، شار متغیر یکسانی می‌گذرد. تعداد دورهای ثانویه " +
+        fmt(p.secondary / p.primary) +
+        " برابر اولیه است و ولتاژ ثانویه نیز به همین نسبت تغییر می‌کند.",
     };
   },
   limits:
-    "Ideal coupling, resistive load and sinusoidal 1 Hz input for viewing. No winding resistance, core saturation, magnetizing current or eddy-current losses. Winding drawing is schematic.",
+    "سیم‌پیچ‌ها کوپل مغناطیسی کامل دارند و بار کاملاً مقاومتی است. برای دیده شدن تغییرات، ورودی سینوسی با بسامد یک هرتز انتخاب شده است. مقاومت سیم‌پیچ‌ها، اشباع هسته، جریان مغناطیس‌کننده و تلفات جریان گردابی لحاظ نمی‌شوند. شکل سیم‌پیچ‌ها شماتیک است.",
   trials: [
     [{ primary: 40, secondary: 40 }, { secondary: 80 }],
     [
@@ -136,15 +137,15 @@ export const transformer = {
 };
 export const transistor = {
   controls: [
-    ["base", "Base current", 0, 250, 1, 40, "µA"],
-    ["beta", "Current gain β", 40, 200, 5, 100, ""],
-    ["volts", "Collector supply", 2, 9, 0.5, 5, "V"],
-    ["resistance", "Collector resistance", 100, 2000, 50, 500, "Ω"],
+    ["base", "جریان بیس", 0, 250, 1, 40, "µA"],
+    ["beta", "بهرهٔ جریان β", 40, 200, 5, 100, ""],
+    ["volts", "ولتاژ تغذیهٔ کلکتور", 2, 9, 0.5, 5, "V"],
+    ["resistance", "مقاومت کلکتور", 100, 2000, 50, 500, "Ω"],
   ],
   presets: [
-    ["Cutoff", { base: 0 }],
-    ["Amplifying", { base: 30 }],
-    ["Saturated", { base: 180 }],
+    ["قطع", { base: 0 }],
+    ["تقویت", { base: 30 }],
+    ["اشباع", { base: 180 }],
   ],
   read(p) {
     const ceiling = (p.volts - 0.2) / p.resistance,
@@ -158,20 +159,24 @@ export const transistor = {
       ceiling,
       region,
       metrics: [
-        ["Collector current", amps * 1000, "mA"],
-        ["Collector voltage", vce, "V"],
-        ["Region", region, ""],
+        ["جریان کلکتور", amps * 1000, "mA"],
+        ["ولتاژ کلکتور", vce, "V"],
+        [
+          "ناحیهٔ کار",
+          { Cutoff: "قطع", Saturation: "اشباع", Active: "فعال" }[region],
+          "",
+        ],
       ],
       cause:
         region === "Cutoff"
-          ? "Zero base drive leaves the collector path open in this model."
+          ? "در این مدل، وقتی جریان بیس صفر است، مسیر جریان کلکتور باز می‌ماند."
           : region === "Active"
-            ? "Collector current follows β times base current. The load resistor converts that current change into an inverted voltage change."
-            : "The collector circuit limits current. Additional base drive cannot lower the modeled collector voltage below 0.2 V.",
+            ? "جریان کلکتور برابر با β برابرِ جریان بیس است. با افزایش جریان، افت ولتاژ روی مقاومت بار بیشتر می‌شود و ولتاژ کلکتور کاهش می‌یابد."
+            : "مدار کلکتور جریان را محدود می‌کند. در این مدل، افزایش بیشتر جریان بیس نمی‌تواند ولتاژ کلکتور را از ۰٫۲ ولت پایین‌تر ببرد.",
     };
   },
   limits:
-    "A static piecewise NPN approximation with constant gain and 0.2 V saturation voltage. The load line and characteristic family are schematic DC solutions. No charge storage, leakage or thermal effects.",
+    "این تقریب ایستا برای ترانزیستور NPN، بهره را ثابت و ولتاژ اشباع را ۰٫۲ ولت می‌گیرد. خط بار و خانوادهٔ منحنی‌های مشخصه از حل تقریبی مدار جریان مستقیم به دست می‌آیند. ذخیرهٔ بار، نشتی و اثر دما در نظر گرفته نمی‌شوند.",
   static: true,
   trials: [
     [{ base: 20 }, { base: 40 }],

@@ -6,15 +6,19 @@ export const esc = (value) =>
         c
       ],
   );
+const displayNumber = new Intl.NumberFormat("fa-IR", {
+  maximumFractionDigits: 3,
+});
+export const clockNumber = new Intl.NumberFormat("fa-IR", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
 export const fmt = (value) =>
   typeof value === "string"
     ? value
-    : !Number.isFinite(value)
-      ? "∞"
-      : Number(value.toFixed(Math.abs(value) < 1 ? 3 : 2)).toLocaleString(
-          "en-US",
-          { maximumFractionDigits: 3 },
-        );
+    : Number.isFinite(value)
+      ? displayNumber.format(Number(value.toFixed(Math.abs(value) < 1 ? 3 : 2)))
+      : "∞";
 export const defaults = (model) =>
   Object.fromEntries(model.controls.map((c) => [c[0], c[5]]));
 export const sources = (entries) =>
