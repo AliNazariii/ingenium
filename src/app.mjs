@@ -1,5 +1,27 @@
+import {setupShell} from './shell.mjs';
+import {byId,collection,record,exhibitLink} from './collection.mjs';
+import {timeline,concepts,connections} from './explore.mjs';
 import {mountLab} from './workbench.mjs';
-import {gearLab,gearDiagram} from './gear.mjs';
-document.querySelector('#shell').innerHTML='<nav><b>Ingenium</b></nav>';
-mountLab(document.querySelector('main'),{entry:{name:'Gear train',category:'Mechanical systems',sequence:['Turn the driver.','Meshing teeth turn the output.'],history:'Geared mechanisms survive from the Hellenistic period.',sources:[]},model:gearLab,draw:gearDiagram,related:'',lesson:{intro:'Trace motion through a train of meshing wheels.',science:'The speed of the two rims at the pitch point is equal.',equation:'ω₂ / ω₁ = −N₁ / N₂',sources:[{title:'Gears · Bartosz Ciechanowski',url:'https://ciechanow.ski/gears/'}],experiments:[{question:'What happens when the output gear doubles in size?',prediction:'Predict the output speed.',action:'Compare 20 teeth with 40 teeth.',observe:'Read the speed and torque on both shafts.',why:'Twice the radius halves speed and doubles torque.'},{question:'What changes when you insert an idler?',prediction:'Predict the direction.',action:'Insert one wheel between the shafts.',observe:'Compare the output directions in the live drawing.',why:'Two meshes reverse direction twice.'}]}});
-
+import {models,diagrams} from './labs.mjs';
+import {education} from './education.mjs';
+const main=document.querySelector('main'),nav=setupShell();
+let unmount=()=>{},navigated=false;
+function route(){
+  unmount();unmount=()=>{};
+  const [view='home',raw='']=location.hash.slice(1).split('/');
+  let key;try{key=decodeURIComponent(raw);}catch{key='';}
+  const entry=byId.get(key);
+  nav(view);
+  if(!view||view==='home'||view==='collection')collection(main,view!=='collection');
+  else if(view==='exhibit'&&entry){
+    if(models[key])unmount=mountLab(main,{entry,model:models[key],lesson:education[key],draw:diagrams[key],related:entry.related.map(exhibitLink).join('')});
+    else record(main,entry);
+  }else if(view==='timeline')timeline(main);
+  else if(view==='concepts')concepts(main,key);
+  else if(view==='connections')connections(main,key);
+  else main.innerHTML='<header class="page-head"><h1>Record unavailable</h1><a href="#collection">Browse the collection</a></header>';
+  const title=main.querySelector('h1')?.textContent;
+  document.title=(!view||view==='home'?'Museum of Human Invention':title)+' · Ingenium';
+  if(navigated){main.focus({preventScroll:true});window.scrollTo(0,0);}navigated=true;
+}
+window.addEventListener('hashchange',route);route();

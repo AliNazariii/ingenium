@@ -10,7 +10,7 @@ export const gearLab={
   presets:[['Reduction',{driver:20,output:40}],['Speed increase',{driver:40,output:20}],['Compound',{train:2}]],
   read(p,s) {
     const m=gearTrain(p);
-    return {...m,metrics:[['Output speed',Math.abs(m.output),'rpm'],['Output torque',m.torque,'N·m'],['Reduction ratio',m.ratio,':1']],
+    return {...m,metrics:[['Output speed',m.output,'rpm'],['Output torque',m.torque,'N·m'],['Reduction ratio',m.ratio,':1']],
       cause:'The output rotates '+(m.output<0?'opposite to':'in the same direction as')+' the driver. Each external mesh reverses direction. For the same power, a slower shaft delivers proportionally more torque.'};
   },
   limits:'Rigid external gears share one tooth pitch. The model omits backlash, bearing friction, inertia and tooth deformation. Torque is the magnitude delivered at steady speed.',

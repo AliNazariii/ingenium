@@ -71,5 +71,6 @@ export function mountLab(root,{entry,model,lesson,draw,related}){
       box.querySelector('.observation').innerHTML='<h4>Observation at '+fmt(elapsed)+' s</h4><div class="compare"><b>Baseline</b>'+comparison(model.read(base,baseline).metrics)+'<b>Changed</b>'+comparison(result.metrics)+'</div><p>'+esc(lessonTrial.observe)+'</p><p>'+esc(lessonTrial.why)+'</p>';
     }
   };
+  if(model.static){root.querySelector('.transport').innerHTML='<button id="static-reset">Reset</button><span>Static optical or circuit solution</span>';root.querySelector('#static-reset').onclick=()=>{apply({});$('#preset').value='';activeExperiment=null;experiments();};timer.hidden=true;}
   controls();experiments();frame();return pause;
 }
