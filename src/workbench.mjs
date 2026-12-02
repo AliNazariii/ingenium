@@ -28,7 +28,7 @@ function comparison(metrics) {
 }
 export function mountLab(
   root,
-  { entry, model, lesson, draw, related, inspectDiagram },
+  { entry, model, lesson, draw, related, inspection },
 ) {
   let p = defaults(model),
     state = initial(model, p),
@@ -104,17 +104,26 @@ export function mountLab(
   };
   let separated = false;
   const partsButton = document.createElement("button");
+  const assembledViewBox = stage.getAttribute("viewBox");
   function assemblyMode(value) {
     separated = value;
     partsButton.setAttribute("aria-pressed", String(value));
-    partsButton.textContent = value ? "مونتاژ دوباره" : "جدا کردن چرخ‌دنده‌ها";
+    partsButton.textContent = value ? "مونتاژ دوباره" : inspection.action;
+    stage.setAttribute(
+      "viewBox",
+      (value && inspection.viewBox) || assembledViewBox,
+    );
+    stage.setAttribute(
+      "aria-label",
+      entry.name + (value ? "، قطعات جداشده" : "، شکل تعاملی"),
+    );
     $("#play").disabled = value;
     $("#step").disabled = value;
   }
-  if (inspectDiagram) {
+  if (inspection) {
     assemblyMode(false);
-    partsButton.className = "parts-button";
-    $(".control-panel").append(partsButton);
+    partsButton.setAttribute("aria-controls", "stage");
+    $("#step").after(partsButton);
     partsButton.onclick = () => {
       pause();
       assemblyMode(!separated);
@@ -197,7 +206,7 @@ export function mountLab(
       "<title>" +
       esc(entry.name) +
       "</title>" +
-      (separated ? inspectDiagram : draw)(p, state, m);
+      (separated ? inspection.draw : draw)(p, state, m);
     const parts = [...stage.querySelectorAll("[data-part]")];
     const names = parts.map((g) => g.dataset.part);
     if (partSelect.dataset.names !== names.join("|")) {

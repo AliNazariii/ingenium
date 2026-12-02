@@ -1,9 +1,8 @@
-import { gearParts } from "./gear.mjs";
 import { setupShell } from "./shell.mjs";
 import { byId, collection, record, exhibitLink } from "./collection.mjs";
 import { timeline, concepts, connections } from "./explore.mjs";
 import { mountLab } from "./workbench.mjs";
-import { models, diagrams } from "./labs.mjs";
+import { models, diagrams, inspections } from "./labs.mjs";
 import { education } from "./education.mjs";
 const main = document.querySelector("main"),
   nav = setupShell();
@@ -30,7 +29,7 @@ function route() {
         model: models[key],
         lesson: education[key],
         draw: diagrams[key],
-        inspectDiagram: key === "gears" ? gearParts : undefined,
+        inspection: inspections[key],
         related: entry.related.map(exhibitLink).join(""),
       });
     else record(main, entry);

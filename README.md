@@ -22,7 +22,7 @@ The collection has **48 sourced records** in six disciplines. **15 working exhib
 
 Choose **شروع آزمایش** (start experiment), write a prediction, then use **اجرای مقایسه** for the suggested configurations or **مقایسه با تنظیمات من** to test a configuration you set yourself. The workbench compares the two model outputs at the same simulated time. Dynamic exhibits support playback, single steps and slower playback. The camera, telescope and transistor update immediately when their controls change.
 
-The gear workbench lets you separate the modeled wheels, inspect individual parts and reassemble the train. Other sectional views include a component inspector where the drawing supports it. **بزرگ‌نمایی شکل** (enlarge diagram) provides a scrollable close view on smaller screens.
+The gear train, steam engine and mechanical clock can be taken apart on screen. In the steam engine and clock, choose **جدا کردن قطعات** (separate parts) beside the playback controls. The engine shows eight components, including its slide valve and connecting rod. The clock shows nine, including the escape wheel and its anchor. Select a part in the inspector to highlight it, then choose **مونتاژ دوباره** (reassemble) to return to the same instant. Press play or step to continue. **بزرگ‌نمایی شکل** (enlarge diagram) provides a scrollable close view on smaller screens.
 
 The timeline dates specific objects, publications or experiments. The connections view follows **23 sourced relationships**, distinguishing documented history, technological dependencies and shared principles. The concept index and museum search connect the historical records with relevant labs. Press `/` to search by invention, contributor, principle, period or application.
 
@@ -49,13 +49,13 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-The Node suite checks reference cases, individual parameter effects, conservation laws, nonlinear periods, signal timing and parameter-range extremes. Playwright serves the built application and exercises all 15 labs, all 30 experiments and all 48 record routes. The suite also checks keyboard search, mobile overflow, manual comparisons and part inspection. Set `MUSEUM_SCREENSHOTS=1` when running the browser suite to refresh the committed screenshots. Set `MUSEUM_URL` to a deployed site with a trailing slash to run the same suite there.
+The Node suite checks reference cases, individual parameter effects, conservation laws, nonlinear periods, signal timing and parameter-range extremes. Playwright serves the built application and exercises all 15 labs, all 30 experiments and all 48 record routes. The suite also checks keyboard search, mobile overflow, manual comparisons and part inspection, including restoration of the steam engine and clock to their exact pre-disassembly poses. Set `MUSEUM_SCREENSHOTS=1` when running the browser suite to refresh the committed screenshots. Set `MUSEUM_URL` to a deployed site with a trailing slash to run the same suite there.
 
 ## Implementation
 
 - `src/catalog.mjs`, `src/relationships.mjs` and `src/education.mjs` contain the invention records, typed graph and lessons.
 - `src/physics.mjs` supplies shared equations and RK4 integration. Subject modules define controls, initialization, state evolution, measured outputs and comparison settings.
-- `src/*-draw.mjs`, `src/drawing.mjs` and the gear renderer translate model state into SVG. Collection plates are separate original drawings in `public/plates/`.
+- `src/*-draw.mjs`, `src/drawing.mjs` and the gear renderer translate model state into SVG. The steam engine and clock share their component geometry between the working and separated views in `src/assemblies.mjs`. Collection plates are separate original drawings in `public/plates/`.
 - `src/workbench.mjs` runs the simulation clock, parameter controls and investigations. Hash-based routes preserve shareable exhibit links under the GitHub Pages project path.
 - `scripts/build.mjs` stages the site in `dist/`. The GitHub Actions workflow runs the scientific and browser suites before publishing to Pages on pushes to `main`.
 
@@ -63,7 +63,7 @@ The Node suite checks reference cases, individual parameter effects, conservatio
 
 [Research and design findings](docs/RESEARCH.md) · [Catalog source registry](docs/CATALOG_SOURCES.md) · [Equations, ranges and numerical results](docs/MODEL_VALIDATION.md) · [Progress and prioritized roadmap](docs/PROGRESS.md)
 
-The models support classroom investigations. The steam engine prescribes crank speed, the thermal loop estimates steady heat flows from a fraction of Carnot performance, the motor uses averaged magnetic torque and the lenses use paraxial optics. Each workbench specifies the effects it omits. Disassembly is available for the gear train. Expansion towards the long-term catalog target of roughly 100 records is tracked in the roadmap.
+The models support classroom investigations. The steam engine prescribes crank speed, the thermal loop estimates steady heat flows from a fraction of Carnot performance, the motor uses averaged magnetic torque and the lenses use paraxial optics. Each workbench specifies the effects it omits. Expansion towards the long-term catalog target of roughly 100 records is tracked in the roadmap.
 
 The museum runs right to left with Persian prose, labels, measurements and search. SI symbols and equations retain their scientific conventions. The telegraph also carries Persian text by transmitting UTF-8 bytes as hexadecimal Morse groups, a modern classroom extension.
 

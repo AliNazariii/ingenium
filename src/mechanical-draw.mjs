@@ -1,4 +1,4 @@
-import { angleAt, degrees, radians, tau, period, clamp } from "./physics.mjs";
+import { degrees, radians, tau, period, clamp } from "./physics.mjs";
 import { wheel } from "./gear.mjs";
 import {
   line,
@@ -13,126 +13,9 @@ import {
   green,
   gold,
   rust,
-  blue,
   paper,
   part,
 } from "./drawing.mjs";
-export function steam(p, s, m) {
-  const cx = 388,
-    cy = 137,
-    r = 46,
-    rod = 165.6,
-    px =
-      cx -
-      Math.cos(m.angle) * r -
-      Math.sqrt(rod ** 2 - (r * Math.sin(m.angle)) ** 2),
-    kx = cx - r * Math.cos(m.angle),
-    ky = cy + r * Math.sin(m.angle);
-  const head = px - 64,
-    left = 104,
-    right = 222;
-  return (
-    part(
-      "منبع بخار",
-      rect(14, 79, 51, 53, green, 12) +
-        path("M25 79V68H55V79", ink, gold) +
-        path("M45 68V47H161V77", rust, "none", 5) +
-        label(42, 153, "بخار"),
-    ) +
-    part(
-      "محفظهٔ شیر",
-      rect(116, 76, 88, 24, gold) +
-        rect(m.rightward ? 125 : 164, 80, 30, 15, m.admission ? rust : green) +
-        label(163, 64, m.admission ? "ورود بخار" : "قطع بخار"),
-    ) +
-    part(
-      "سیلندر و پیستون",
-      rect(left, 102, right - left, 70, paper) +
-        rect(
-          m.rightward ? left : head + 7,
-          105,
-          Math.max(1, m.rightward ? head - left : right - head - 7),
-          64,
-          m.admission ? "#e7be91" : "#d4dfcb",
-        ) +
-        rect(head, 103, 7, 67, ink) +
-        line(head + 7, cy, px, cy, ink, 7) +
-        label(148, 200, "سیلندر و پیستون"),
-    ) +
-    part(
-      "چرخ طیار",
-      spokes(cx, cy, 72, m.angle, 10) + label(cx, 240, "چرخ طیار"),
-    ) +
-    part(
-      "شاتون و میل‌لنگ",
-      line(px, cy, kx, ky, ink, 8) +
-        line(px, cy, kx, ky, gold, 4) +
-        line(cx, cy, kx, ky, rust, 8) +
-        circle(kx, ky, 5, paper) +
-        circle(px, cy, 5, paper) +
-        label(270, 78, "شاتون"),
-    ) +
-    path("M82 176 H235 M330 214 H448", ink, "none", 5)
-  );
-}
-export function clock(p, s, m) {
-  const a = m.angle,
-    L = 65 + 55 * p.length,
-    x = 272 + L * Math.sin(a),
-    y = 81 + L * Math.cos(a),
-    weightY = 127 - (m.height / p.height) * 40;
-  const hand = (m.beats * tau) / 60 - Math.PI / 2;
-  return (
-    part(
-      "وزنهٔ در حال سقوط",
-      spokes(77, 52, 21, m.beats * 0.08) +
-        line(60, 63, 60, weightY) +
-        rect(47, weightY, 26, 57, gold, 8) +
-        label(60, 208, "وزنهٔ محرک"),
-    ) +
-    part(
-      "قطار چرخ‌دنده",
-      wheel(145, 90, 25, 16, (m.beats * 360) / 32, green) +
-        wheel(203, 90, 32, 20, (-m.beats * 360) / 40, gold),
-    ) +
-    part(
-      "سازوکار گریز",
-      wheel(249, 63, 22, 15, (m.beats * 360) / 15, green) +
-        path("M222 50 Q244 16 269 45 L263 52", ink, "none", 5) +
-        label(202, 22, "سازوکار گریز"),
-    ) +
-    part(
-      "آونگ",
-      line(272, 81, x, y, ink, 4) +
-        circle(x, y, 14, gold) +
-        circle(272, 81, 4, paper) +
-        label(272, 235, "تنظیم‌کننده"),
-    ) +
-    part(
-      "صفحهٔ ساعت",
-      circle(418, 110, 66, paper) +
-        Array.from({ length: 12 }, (_, i) => {
-          const a = (i * tau) / 12;
-          return line(
-            418 + 54 * Math.cos(a),
-            110 + 54 * Math.sin(a),
-            418 + 60 * Math.cos(a),
-            110 + 60 * Math.sin(a),
-          );
-        }).join("") +
-        line(
-          418,
-          110,
-          418 + 49 * Math.cos(hand),
-          110 + 49 * Math.sin(hand),
-          rust,
-          3,
-        ) +
-        circle(418, 110, 4, ink) +
-        label(418, 200, "ثانیه‌شمار"),
-    )
-  );
-}
 export function hydraulic(p, s, m) {
   const width1 = 12 * Math.sqrt(p.a1),
     width2 = 12 * Math.sqrt(p.a2);

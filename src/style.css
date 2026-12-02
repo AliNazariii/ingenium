@@ -1183,8 +1183,17 @@ dialog::backdrop {
   outline-offset: -2px;
 }
 
-.parts-button {
-  margin-top: 12px;
+.part-cell {
+  fill: #f7f4e8;
+  stroke: #b9c5b7;
+}
+.instrument svg .parts-sheet text {
+  font-size: 15px;
+}
+@media (max-width: 600px) {
+  .instrument svg .parts-sheet text {
+    font-size: 18px;
+  }
 }
 button:disabled {
   opacity: 0.55;

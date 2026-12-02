@@ -1,4 +1,11 @@
-import { gearLab, gearDiagram } from "./gear.mjs";
+import { gearLab, gearDiagram, gearParts } from "./gear.mjs";
+import {
+  clock,
+  clockParts,
+  steam,
+  steamParts,
+  partsViewBox,
+} from "./assemblies.mjs";
 import * as mechanical from "./mechanics.mjs";
 import * as electrical from "./electric.mjs";
 import { camera, telescope } from "./optics.mjs";
@@ -17,7 +24,14 @@ export const models = {
 };
 export const diagrams = {
   gears: gearDiagram,
+  steam,
+  clock,
   ...mechanicalDraw,
   ...electricDraw,
   ...otherDraw,
+};
+export const inspections = {
+  gears: { draw: gearParts, action: "جدا کردن چرخ‌دنده‌ها" },
+  steam: { draw: steamParts, action: "جدا کردن قطعات", viewBox: partsViewBox },
+  clock: { draw: clockParts, action: "جدا کردن قطعات", viewBox: partsViewBox },
 };
